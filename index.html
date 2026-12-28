@@ -1,0 +1,3027 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Planet of the Eliters | خريطة كوكب الإيليترز التفاعلية</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cairo (Arabic) & Space Grotesk (Sci-Fi English) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-dark: #0b0a0a;
+      --neon-cyan: #00f0ff;
+      --neon-purple: #b026ff;
+      --neon-magenta: #ff00aa;
+      --neon-gold: #ffd700;
+
+      --brand-primary: #22d3ee;
+      --brand-primary-strong: #0891b2;
+      --brand-secondary: #8b5cf6;
+      --brand-accent: #d946ef;
+      --bg-main: #080a12;
+      --bg-elevated: #111827;
+      --surface: rgba(17, 24, 39, 0.94);
+      --surface-soft: rgba(30, 41, 59, 0.82);
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-default: rgba(148, 163, 184, 0.22);
+      --border-brand: rgba(34, 211, 238, 0.38);
+      --success: #34d399;
+      --success-bg: rgba(52, 211, 153, 0.12);
+      --warning: #fbbf24;
+      --warning-bg: rgba(251, 191, 36, 0.12);
+      --error: #fda4af;
+      --error-bg: rgba(159, 18, 57, 0.22);
+      --disabled: #64748b;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 42%, #131126 0%, #0b0a0a 65%, #050408 100%);
+      color: var(--text-primary);
+      font-family: 'Cairo', 'Space Grotesk', sans-serif;
+      overflow-x: hidden;
+      user-select: none;
+    }
+    html[lang="ar"] body,
+    html[lang="ar"] .signin-card {
+      font-family: 'Cairo', 'Noto Kufi Arabic', 'Segoe UI', sans-serif;
+    }
+    html[lang="en"] body,
+    html[lang="en"] .signin-card {
+      font-family: 'Space Grotesk', 'Segoe UI', sans-serif;
+    }
+
+    .font-en {
+      font-family: 'Space Grotesk', 'Cairo', sans-serif;
+    }
+
+    /* Animated Starfield Canvas */
+    #starfield {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Tactical Grid Overlay */
+    .tactical-grid {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(34, 211, 238, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(139, 92, 246, 0.025) 1px, transparent 1px);
+      background-size: 46px 46px;
+      mask-image: radial-gradient(circle at 50% 50%, rgba(0,0,0,0.95) 35%, rgba(0,0,0,0.12) 100%);
+      -webkit-mask-image: radial-gradient(circle at 50% 50%, rgba(0,0,0,0.95) 35%, rgba(0,0,0,0.12) 100%);
+    }
+
+    /* HUD Glass Panels */
+    .hud-glass {
+      background: rgba(11, 10, 18, 0.76);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(0, 240, 255, 0.28);
+      box-shadow: 0 0 28px rgba(0, 240, 255, 0.08), inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+
+    /* Custom Background Image Layer */
+    .custom-bg-layer {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      opacity: 0.48;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+
+    /* ================= LANDING PLANET ANIMATIONS ================= */
+    .planet-stage {
+      position: relative;
+      width: min(76vw, 310px);
+      height: min(76vw, 310px);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .planet-sphere {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 30% 28%, rgba(34, 211, 238, 0.38) 0%, rgba(139, 92, 246, 0.28) 32%, rgba(217, 70, 239, 0.14) 55%, #111827 82%),
+        linear-gradient(135deg, rgba(34, 211, 238, 0.14), rgba(139, 92, 246, 0.18));
+      box-shadow:
+        0 0 55px rgba(0, 240, 255, 0.35),
+        0 0 95px rgba(176, 38, 255, 0.3),
+        inset -22px -22px 45px rgba(0, 0, 0, 0.9),
+        inset 12px 12px 35px rgba(0, 240, 255, 0.28);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Radar Sweep Overlay */
+    .radar-sweep {
+      position: absolute;
+      inset: -10%;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, transparent 0deg, transparent 295deg, rgba(0, 240, 255, 0.38) 360deg);
+      animation: spinSlow 6s linear infinite;
+      pointer-events: none;
+    }
+
+    .planet-ring {
+      position: absolute;
+      width: 138%;
+      height: 36%;
+      border-radius: 50%;
+      border: 3px solid rgba(0, 240, 255, 0.55);
+      box-shadow: 0 0 22px rgba(176, 38, 255, 0.55), inset 0 0 18px rgba(255, 0, 170, 0.45);
+      transform: rotateX(70deg) rotateZ(-14deg);
+      pointer-events: none;
+    }
+
+    .planet-ring-outer {
+      position: absolute;
+      width: 156%;
+      height: 44%;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(255, 0, 170, 0.5);
+      transform: rotateX(70deg) rotateZ(-14deg);
+      animation: ringPulse 4s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .orbit-track {
+      position: absolute;
+      width: 146%;
+      height: 146%;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      animation: spinSlow 14s linear infinite;
+      pointer-events: none;
+    }
+
+    .satellite-dot {
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--neon-cyan);
+      box-shadow: 0 0 14px var(--neon-cyan), 0 0 26px var(--neon-purple);
+    }
+
+    .satellite-dot-2 {
+      top: auto;
+      bottom: -5px;
+      background: var(--neon-magenta);
+      box-shadow: 0 0 14px var(--neon-magenta), 0 0 26px var(--neon-gold);
+      width: 9px;
+      height: 9px;
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    @keyframes ringPulse {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 0.95; }
+    }
+
+    /* Dashed Energy Routes Animation */
+    .energy-line {
+      stroke-dasharray: 8 8;
+      animation: dashFlow 16s linear infinite;
+    }
+    .energy-line-fast {
+      stroke-dasharray: 6 6;
+      animation: dashFlow 9s linear infinite;
+    }
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -240; }
+    }
+
+    /* Continent SVG Interactive States */
+    .continent-group {
+      cursor: pointer;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+      transform-origin: center;
+      transform-box: fill-box;
+    }
+    .continent-group:hover { transform: scale(1.045); }
+    .continent-accounting:hover { filter: drop-shadow(0 0 24px rgba(255, 215, 0, 0.78)); }
+    .continent-hr:hover         { filter: drop-shadow(0 0 24px rgba(176, 38, 255, 0.78)); }
+    .continent-marketing:hover  { filter: drop-shadow(0 0 24px rgba(255, 0, 170, 0.78)); }
+    .continent-pr:hover         { filter: drop-shadow(0 0 24px rgba(192, 132, 252, 0.78)); }
+
+    /* Central EA Compass Pulse */
+    .ea-compass-ring {
+      animation: slowSpin 26s linear infinite;
+      transform-origin: 500px 300px;
+    }
+    .ea-compass-ring-rev {
+      animation: slowSpinRev 19s linear infinite;
+      transform-origin: 500px 300px;
+    }
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    @keyframes slowSpinRev {
+      from { transform: rotate(360deg); }
+      to   { transform: rotate(0deg); }
+    }
+
+    /* Landmark Node Pulse */
+    .node-pulse-ring {
+      animation: nodePing 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+      transform-origin: center;
+      transform-box: fill-box;
+    }
+    @keyframes nodePing {
+      0%   { transform: scale(0.9); opacity: 0.9; }
+      75%  { transform: scale(1.9); opacity: 0; }
+      100% { transform: scale(2.0); opacity: 0; }
+    }
+
+    /* View Transitions */
+    .view-section {
+      transition: opacity 0.4s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .view-hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.96);
+      position: absolute;
+      inset: 0;
+      visibility: hidden;
+    }
+    .view-active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1);
+      position: relative;
+      visibility: visible;
+    }
+
+    /* Shake & Success Animations */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+    .animate-shake { animation: shake 0.42s ease-in-out; }
+
+    @keyframes successPop {
+      0% { transform: scale(0.96); box-shadow: 0 0 0 rgba(16, 185, 129, 0); }
+      50% { transform: scale(1.02); box-shadow: 0 0 36px rgba(16, 185, 129, 0.65); }
+      100% { transform: scale(1); box-shadow: 0 0 18px rgba(16, 185, 129, 0.3); }
+    }
+    .animate-success { animation: successPop 0.55s ease-out; }
+
+    /* Glow Button */
+    .btn-neon-enter {
+      background: linear-gradient(90deg, #00f0ff, #b026ff, #ff00aa);
+      background-size: 200% auto;
+      transition: all 0.35s ease;
+      box-shadow: 0 0 26px rgba(0, 240, 255, 0.35), 0 0 42px rgba(255, 0, 170, 0.25);
+    }
+    .btn-neon-enter:hover {
+      background-position: right center;
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 0 34px rgba(0, 240, 255, 0.55), 0 0 54px rgba(255, 0, 170, 0.4);
+    }
+
+    /* Shared production button states */
+    button {
+      position: relative;
+      -webkit-tap-highlight-color: transparent;
+    }
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid #67e8f9;
+      outline-offset: 3px;
+    }
+    .btn-neon-enter {
+      min-height: 48px;
+      border: 1px solid rgba(34, 211, 238, 0.48);
+      border-radius: 14px;
+      background: #0369a1;
+      background-size: 100% auto;
+      color: #ffffff;
+      font-weight: 800;
+      letter-spacing: 0;
+      box-shadow: 0 8px 22px rgba(8, 145, 178, 0.22);
+    }
+    .btn-neon-enter:hover {
+      background: #075985;
+      box-shadow: 0 10px 26px rgba(8, 145, 178, 0.28);
+    }
+    .btn-neon-enter:active {
+      transform: translateY(1px) scale(0.985);
+      box-shadow: 0 5px 16px rgba(109, 40, 217, 0.22);
+    }
+    .btn-neon-enter:disabled,
+    button:disabled {
+      cursor: not-allowed;
+      opacity: 0.48;
+      filter: saturate(0.65);
+    }
+
+    /* True glassmorphism button system */
+    button:not(.custom-select-option):not(.spot):not(.custom-select-trigger) {
+      overflow: hidden;
+      isolation: isolate;
+      backdrop-filter: blur(14px) saturate(118%);
+      -webkit-backdrop-filter: blur(14px) saturate(118%);
+      box-shadow:
+        0 10px 24px rgba(2, 6, 23, 0.26),
+        inset 0 1px 0 rgba(255, 255, 255, 0.24),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+      transition:
+        background-color .18s ease,
+        border-color .18s ease,
+        box-shadow .18s ease,
+        transform .14s ease,
+        filter .18s ease;
+    }
+    button:not(.custom-select-option):not(.spot):not(.custom-select-trigger)::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background:
+        linear-gradient(145deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,.06) 28%, transparent 46%),
+        radial-gradient(circle at 18% 0%, rgba(255,255,255,.18), transparent 38%);
+      opacity: .72;
+    }
+    button:not(.custom-select-option):not(.spot):not(.custom-select-trigger):hover:not(:disabled) {
+      box-shadow:
+        0 14px 30px rgba(2, 6, 23, 0.32),
+        inset 0 1px 0 rgba(255, 255, 255, 0.34),
+        0 0 0 1px rgba(103, 232, 249, 0.10);
+      filter: brightness(1.06) saturate(1.04);
+    }
+    button:not(.custom-select-option):not(.spot):not(.custom-select-trigger):active:not(:disabled) {
+      transform: translateY(1px) scale(.988);
+      box-shadow:
+        0 5px 14px rgba(2, 6, 23, 0.24),
+        inset 0 2px 5px rgba(2, 6, 23, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+    .btn-neon-enter {
+      background:
+        linear-gradient(135deg, rgba(34, 211, 238, 0.24), rgba(8, 145, 178, 0.34)),
+        rgba(14, 116, 144, 0.54) !important;
+      border-color: rgba(165, 243, 252, 0.48) !important;
+    }
+    .btn-neon-enter:hover:not(:disabled) {
+      background:
+        linear-gradient(135deg, rgba(103, 232, 249, 0.30), rgba(14, 165, 233, 0.38)),
+        rgba(14, 116, 144, 0.66) !important;
+      border-color: rgba(207, 250, 254, 0.62) !important;
+    }
+    #languageToggle,
+    #soundToggle,
+    #headerControls > button:not(.btn-neon-enter),
+    #showPlanetButton,
+    #signinPrev,
+    #closeSignIn,
+    #worldMapView button,
+    #continentView button,
+    #imageDrawer button,
+    #landmarkModal button,
+    #victoryModal button {
+      background-color: rgba(30, 41, 59, 0.42) !important;
+      border: 1px solid rgba(203, 213, 225, 0.22) !important;
+      backdrop-filter: blur(16px) saturate(125%);
+      -webkit-backdrop-filter: blur(16px) saturate(125%);
+    }
+    #worldMapView button,
+    #continentView button,
+    #landmarkModal button,
+    #victoryModal button {
+      background-color: rgba(15, 23, 42, 0.48) !important;
+    }
+    #clearCustomImagesButton,
+    button[onclick*="clearCustomImages"],
+    #imageDrawer button[onclick*="clear"] {
+      background:
+        linear-gradient(135deg, rgba(251, 113, 133, 0.18), rgba(159, 18, 57, 0.24)),
+        rgba(30, 41, 59, 0.42) !important;
+      border-color: rgba(253, 164, 175, 0.38) !important;
+      color: #fecdd3 !important;
+    }
+    #languageToggle,
+    #soundToggle,
+    #showPlanetButton,
+    #signinPrev,
+    #closeSignIn {
+      min-height: 40px;
+      border-radius: 12px;
+      font-weight: 700;
+    }
+    #signinPrev {
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      color: #e2e8f0;
+    }
+    #signinPrev:not(:disabled):hover {
+      border-color: rgba(103, 232, 249, 0.48);
+      background: rgba(30, 41, 59, 0.92);
+      color: #67e8f9;
+    }
+    #backToWorldMapText,
+    #mainHeader button,
+    #worldMapView button,
+    #continentView button {
+      text-align: start;
+    }
+
+    /* Consistent progress tracks */
+    #progressBar {
+      min-width: 0;
+      background: linear-gradient(90deg, #0891b2 0%, #8b5cf6 100%);
+      box-shadow: 0 0 10px rgba(34, 211, 238, 0.14);
+    }
+    #progressText {
+      min-width: 42px;
+      text-align: end;
+      font-variant-numeric: tabular-nums;
+    }
+    #headerProgressTrack {
+      height: 10px;
+      padding: 0;
+      background: #111827;
+      border: 1px solid rgba(34, 211, 238, 0.28);
+    }
+    #signinProgress {
+      background: linear-gradient(90deg, #0891b2 0%, #8b5cf6 100%);
+      box-shadow: 0 0 10px rgba(139, 92, 246, 0.18);
+    }
+
+    /* Integrated Sign-in / Google Form Gateway */
+    .orbit-signin {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(139, 92, 246, 0.10), transparent 38%),
+        rgba(8, 10, 18, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .orbit-signin.hidden { display: none; }
+    .signin-card {
+      width: min(720px, 100%);
+      max-height: calc(100vh - 28px);
+      overflow-y: auto;
+      direction: rtl;
+    }
+    .signin-field {
+      width: 100%;
+      min-height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--border-default);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      padding: 10px 12px;
+      outline: none;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .signin-field:focus {
+      border-color: var(--brand-primary);
+      box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.10);
+    }
+    .signin-field option { background: #0f172a; }
+    .signin-select-shell {
+      position: relative;
+      display: block;
+      margin-top: 0.25rem;
+    }
+    .signin-select-shell select {
+      appearance: none;
+      -webkit-appearance: none;
+      padding-inline-end: 42px;
+      cursor: pointer;
+    }
+    .signin-select-shell::after {
+      content: "";
+      position: absolute;
+      inset-inline-end: 16px;
+      top: 50%;
+      width: 8px;
+      height: 8px;
+      border-inline-end: 2px solid #94a3b8;
+      border-bottom: 2px solid #94a3b8;
+      transform: translateY(-70%) rotate(45deg);
+      pointer-events: none;
+      transition: border-color .2s, transform .2s;
+    }
+    html[dir="rtl"] .signin-select-shell::after {
+      transform: translateY(-70%) rotate(45deg);
+    }
+    .signin-select-shell:focus-within::after {
+      border-color: #67e8f9;
+    }
+    .signin-select-shell:has(select option:checked:not([value=""]))::after {
+      border-color: #67e8f9;
+    }
+    .custom-select {
+      position: relative;
+      display: block;
+      margin-top: 0.25rem;
+    }
+    .custom-select-trigger {
+      width: 100%;
+      min-height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      padding-inline-end: 42px;
+      border: 1px solid var(--border-default);
+      border-radius: 12px;
+      background: rgba(17, 24, 39, 0.62);
+      backdrop-filter: blur(18px) saturate(125%);
+      -webkit-backdrop-filter: blur(18px) saturate(125%);
+      color: var(--text-primary);
+      text-align: start;
+      line-height: 1.25;
+      cursor: pointer;
+      box-shadow:
+        0 8px 20px rgba(2, 6, 23, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+      overflow: hidden;
+      isolation: isolate;
+    }
+    .custom-select-trigger.placeholder {
+      color: #94a3b8;
+    }
+    .custom-select-trigger::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background:
+        linear-gradient(145deg, rgba(255,255,255,.12), transparent 42%),
+        radial-gradient(circle at 12% 0%, rgba(103,232,249,.12), transparent 34%);
+    }
+    .custom-select-trigger:focus-visible,
+    .custom-select.open .custom-select-trigger {
+      border-color: #22d3ee;
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.10);
+    }
+    .custom-select-trigger::after {
+      content: "";
+      position: absolute;
+      inset-inline-end: 16px;
+      top: calc(50% - 4px);
+      width: 8px;
+      height: 8px;
+      border-inline-end: 2px solid #94a3b8;
+      border-bottom: 2px solid #94a3b8;
+      transform: rotate(45deg);
+      transition: transform .18s ease, border-color .18s ease;
+    }
+    .custom-select.open .custom-select-trigger::after {
+      top: calc(50% - 2px);
+      transform: rotate(225deg);
+      border-color: #67e8f9;
+    }
+    .custom-select-menu {
+      position: absolute;
+      z-index: 30;
+      inset-inline: 0;
+      top: calc(100% + 6px);
+      max-height: 220px;
+      overflow-y: auto;
+      padding: 6px;
+      border: 1px solid rgba(34, 211, 238, 0.34);
+      border-radius: 12px;
+      background: rgba(17, 24, 39, 0.82);
+      backdrop-filter: blur(22px) saturate(130%);
+      -webkit-backdrop-filter: blur(22px) saturate(130%);
+      box-shadow:
+        0 18px 44px rgba(2, 6, 23, 0.58),
+        inset 0 1px 0 rgba(255,255,255,.12);
+      display: none;
+    }
+    .custom-select-menu.fixed-position {
+      position: absolute;
+      z-index: 100;
+      inset-inline: auto;
+      margin: 0;
+      max-width: calc(100vw - 16px);
+      display: grid;
+      gap: 3px;
+    }
+    .custom-select.open .custom-select-menu {
+      display: grid;
+      gap: 3px;
+    }
+    .custom-select-option {
+      min-height: 42px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: #cbd5e1;
+      padding: 9px 12px;
+      text-align: start;
+      line-height: 1.25;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .custom-select-option:hover,
+    .custom-select-option.active,
+    .custom-select-option:focus-visible {
+      background: #1e3a52;
+      color: #f8fafc;
+      outline: none;
+    }
+    .custom-select-option.selected {
+      background: #0c4a6e;
+      color: #ffffff;
+    }
+    .custom-select.error .custom-select-trigger {
+      border-color: #fb7185;
+      box-shadow: 0 0 0 3px rgba(251, 113, 133, 0.10);
+    }
+    select.signin-field:disabled {
+      color: #64748b;
+      background: #111827;
+      cursor: not-allowed;
+      opacity: 0.72;
+    }
+    .signin-stepper {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: start;
+      margin: 0 0 18px;
+      padding: 0;
+      list-style: none;
+      direction: inherit;
+    }
+    .signin-stepper-item {
+      position: relative;
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      color: #94a3b8;
+      text-align: center;
+    }
+    .signin-stepper-item:not(:last-child)::before {
+      content: "";
+      position: absolute;
+      top: 16px;
+      inset-inline-start: calc(50% + 17px);
+      width: calc(100% - 34px);
+      height: 2px;
+      background: #334155;
+      transition: background .25s ease;
+    }
+    .signin-stepper-item.completed:not(:last-child)::before,
+    .signin-stepper-item.current:not(:last-child)::before {
+      background: #0891b2;
+    }
+    .signin-stepper-circle {
+      position: relative;
+      z-index: 1;
+      width: 34px;
+      height: 34px;
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      flex: 0 0 34px;
+      border-radius: 50%;
+      border: 1px solid #475569;
+      background: #111827;
+      color: #94a3b8;
+      font: 700 12px/1 'Space Grotesk', 'Cairo', sans-serif;
+      font-variant-numeric: tabular-nums;
+      box-sizing: border-box;
+    }
+    .signin-stepper-item.current .signin-stepper-circle {
+      border-color: #22d3ee;
+      background: #0c4a6e;
+      color: #ffffff;
+      box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.10);
+    }
+    .signin-stepper-item.completed .signin-stepper-circle {
+      border-color: #34d399;
+      background: #064e3b;
+      color: #d1fae5;
+    }
+    .signin-stepper-label {
+      max-width: 98px;
+      font-size: 11px;
+      line-height: 1.35;
+      font-weight: 700;
+    }
+    .signin-intro-number {
+      width: 24px;
+      height: 24px;
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      flex: 0 0 24px;
+      border-radius: 50%;
+      border: 1px solid currentColor;
+      font: 700 11px/1 'Space Grotesk', 'Cairo', sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+    .signin-stepper-item.current .signin-stepper-label {
+      color: #67e8f9;
+    }
+    .signin-radio:checked + span {
+      border-color: rgba(0, 240, 255, 0.75);
+      background: rgba(0, 240, 255, 0.12);
+      color: #67e8f9;
+    }
+    .signin-step { display: none; animation: rise .32s cubic-bezier(.22,1,.36,1); }
+    .signin-step.active { display: grid; }
+    .signin-progress-fill { transition: width .35s cubic-bezier(.22,1,.36,1); }
+    .signin-nav-btn:disabled { opacity: .45; cursor: not-allowed; }
+    .signin-field-error { border-color: rgba(251,113,133,.85) !important; box-shadow: 0 0 0 3px rgba(251,113,133,.08) !important; }
+    .field-error-copy { color: #fda4af; font-size: 11px; margin-top: 5px; }
+
+    /* Color-system overrides: clean hierarchy, controlled accents */
+    #languageToggle,
+    #soundToggle,
+    #headerControls > button:not(.btn-neon-enter),
+    #showPlanetButton {
+      background: rgba(30, 41, 59, 0.46) !important;
+      border-color: rgba(165, 243, 252, 0.32);
+      color: #e2e8f0;
+    }
+    #headerControls > button:not(.btn-neon-enter):hover,
+    #languageToggle:hover,
+    #soundToggle:hover,
+    #showPlanetButton:hover {
+      background: #334155;
+      border-color: rgba(34, 211, 238, 0.58);
+      color: #ffffff;
+    }
+    #closeSignIn {
+      background: #1e293b;
+      border-color: var(--border-default);
+      color: var(--text-secondary);
+    }
+    #closeSignIn:hover,
+    #closeSignIn:focus-visible {
+      background: #334155;
+      border-color: rgba(34, 211, 238, 0.48);
+      color: #ffffff;
+    }
+    #signinProgress {
+      background: linear-gradient(90deg, #0369a1 0%, #7c3aed 100%);
+    }
+    #progressBar {
+      background: linear-gradient(90deg, #0369a1 0%, #7c3aed 100%);
+    }
+    .signin-field-error {
+      border-color: #fb7185 !important;
+      box-shadow: 0 0 0 3px rgba(251, 113, 133, 0.10) !important;
+    }
+    .field-error-copy {
+      color: #fecdd3;
+    }
+    #signinSubmitError {
+      background: rgba(159, 18, 57, 0.24);
+      border-color: rgba(251, 113, 133, 0.48);
+      color: #fecdd3;
+    }
+    #victoryModal .hud-glass {
+      background: rgba(17, 24, 39, 0.98);
+      border-color: rgba(251, 191, 36, 0.42);
+      box-shadow: 0 20px 60px rgba(2, 6, 23, 0.48);
+    }
+    #victoryTitle {
+      background: none;
+      color: #fcd34d;
+      -webkit-text-fill-color: #fcd34d;
+    }
+    #landmarkModalCard,
+    #imageDrawer .hud-glass {
+      background: var(--surface);
+      border-color: var(--border-brand);
+    }
+    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      button:not(.spot):not(.custom-select-option),
+      .custom-select-trigger,
+      .custom-select-menu {
+        background-color: rgba(30, 41, 59, 0.94) !important;
+        border-color: rgba(203, 213, 225, 0.30) !important;
+      }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0b0a0a; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #00f0ff; }
+  </style>
+<link rel="stylesheet" href="css/enhance.css">
+</head>
+<body class="flex flex-col min-h-screen">
+
+  <!-- Background Layers -->
+  <canvas id="starfield"></canvas>
+  <div class="tactical-grid"></div>
+
+  <!-- Top HUD Navigation Bar -->
+  <header id="mainHeader" class="relative z-30 w-full px-3 sm:px-6 pt-3 pb-2">
+    <div id="mainHeaderInner" class="hud-glass rounded-2xl max-w-7xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand / Title -->
+      <div id="headerBrand" class="flex items-center gap-3 cursor-pointer" onclick="goToLanding()">
+        <img src="assets/images/logo.png" alt="Elite Accountants logo" draggable="false"
+             class="w-10 h-10 rounded-xl object-contain select-none" />
+        <div>
+          <h1 id="headerTitle" class="font-en font-bold text-sm sm:text-base tracking-wider text-cyan-200 leading-tight">
+            PLANET OF THE ELITERS
+          </h1>
+          <p id="subtitle" class="text-[11px] sm:text-xs text-slate-300 font-semibold">خريطة كوكب الإيليترز التفاعلية</p>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div id="headerProgress" class="flex-1 min-w-[160px] max-w-xs mx-auto sm:mx-2">
+        <div class="flex items-center justify-between text-xs mb-1">
+          <span id="progressLabel" class="text-cyan-300 font-semibold">تقدم الاستكشاف</span>
+          <span id="progressText" class="font-en font-bold text-white">0 / 12</span>
+        </div>
+        <div id="headerProgressTrack" class="w-full h-2.5 bg-slate-950/90 rounded-full overflow-hidden border border-cyan-400/30">
+          <div id="progressBar" class="h-full rounded-full transition-all duration-500" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <!-- Right Controls: Badges, Custom Images, Sound -->
+      <div id="headerControls" class="flex items-center gap-2">
+        <button id="languageToggle" type="button" onclick="toggleLanguage()" class="p-2 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-white/15 text-cyan-300 transition text-xs font-en font-bold" aria-label="Switch language" title="Switch language">
+          <span id="languageToggleText">EN</span>
+        </button>
+        <div id="headerBadges" class="hidden lg:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-950/75 border border-white/10">
+          <span id="badge-accounting" class="w-6 h-6 rounded-lg flex items-center justify-center text-[10px] font-en font-bold bg-slate-800/90 text-slate-500 border border-slate-700 transition-all" title="Accounting">AC</span>
+          <span id="badge-hr" class="w-6 h-6 rounded-lg flex items-center justify-center text-[10px] font-en font-bold bg-slate-800/90 text-slate-500 border border-slate-700 transition-all" title="HR">HR</span>
+          <span id="badge-marketing" class="w-6 h-6 rounded-lg flex items-center justify-center text-[10px] font-en font-bold bg-slate-800/90 text-slate-500 border border-slate-700 transition-all" title="Marketing">MK</span>
+          <span id="badge-pr" class="w-6 h-6 rounded-lg flex items-center justify-center text-[10px] font-en font-bold bg-slate-800/90 text-slate-500 border border-slate-700 transition-all" title="PR">PR</span>
+        </div>
+
+        <button onclick="openSignIn()" class="p-2 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-purple-500/30 text-purple-200 transition flex items-center gap-1.5 text-xs font-semibold">
+          <span id="headerUserName">Sign in</span>
+        </button>
+
+        <button id="soundToggle" onclick="toggleSound()" class="p-2 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-cyan-500/30 text-cyan-300 transition flex items-center gap-1.5 text-xs font-semibold" title="تشغيل/كتم الصوت">
+          <svg id="soundIconOn" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"></path>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"></path>
+          </svg>
+          <svg id="soundIconOff" class="w-4 h-4 hidden text-rose-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"></path>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M23 9l-6 6M17 9l6 6"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Integrated Orbit 27 Sign-in -->
+  <div id="orbitSignIn" class="orbit-signin hidden" role="dialog" aria-modal="true" aria-labelledby="orbitWelcomeTitle">
+    <div class="signin-card hud-glass rounded-3xl p-4 sm:p-6 border border-cyan-400/35">
+      <div class="flex items-start justify-between gap-4 mb-5">
+        <div>
+          <div class="inline-flex items-center gap-2 text-cyan-300 text-[11px] font-en tracking-[0.22em] mb-2">
+            <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+            ORBIT 27 // ACCESS
+          </div>
+        </div>
+        <button id="closeSignIn" type="button" onclick="closeSignIn()" class="hidden w-9 h-9 shrink-0 rounded-xl bg-slate-950/80 border border-white/10 text-slate-300 hover:text-white">×</button>
+      </div>
+
+      <section id="orbitWelcome" class="text-center py-2 sm:py-5">
+        <img src="assets/images/logo.png" alt="Elite Accountants logo" draggable="false"
+             class="w-20 h-20 mx-auto mb-5 rounded-3xl object-contain select-none" />
+        <h2 id="orbitWelcomeTitle" class="text-2xl sm:text-3xl font-extrabold text-white">مرحبًا بك في Elite Accountants 💜</h2>
+        <p id="orbitWelcomeDescription" class="text-sm sm:text-base text-slate-300 max-w-lg mx-auto mt-3 leading-relaxed">سجّل بياناتك للانضمام إلى Orbit 27، وخليك جاهزًا لاستكشاف المعالم الـ12 داخل الكوكب.</p>
+        <ol id="orbitWelcomeSteps" class="grid grid-cols-3 gap-2 max-w-md mx-auto mt-5 mb-6 list-none p-0" aria-label="خطوات التسجيل">
+          <li class="rounded-xl bg-slate-950/60 border border-cyan-400/20 py-2 px-1 text-[11px] text-cyan-300 font-bold flex items-center justify-center gap-1.5">
+            <span class="signin-intro-number">1</span><span>بياناتك</span>
+          </li>
+          <li class="rounded-xl bg-slate-950/60 border border-purple-400/20 py-2 px-1 text-[11px] text-slate-300 font-bold flex items-center justify-center gap-1.5">
+            <span class="signin-intro-number">2</span><span>اختيار القارة</span>
+          </li>
+          <li class="rounded-xl bg-slate-950/60 border border-pink-400/20 py-2 px-1 text-[11px] text-slate-300 font-bold flex items-center justify-center gap-1.5">
+            <span class="signin-intro-number">3</span><span>التوقعات والتقييم</span>
+          </li>
+        </ol>
+        <button id="orbitStartButton" type="button" onclick="startOrbitRegistration()" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl btn-neon-enter text-white font-extrabold text-sm">ابدأ التسجيل</button>
+      </section>
+
+      <section id="orbitRegistration" class="hidden">
+        <ol id="signinStepper" class="signin-stepper" aria-label="خطوات التسجيل">
+          <li class="signin-stepper-item current" data-step="1" aria-current="step">
+            <span class="signin-stepper-circle">1</span>
+            <span class="signin-stepper-label">بياناتك</span>
+          </li>
+          <li class="signin-stepper-item" data-step="2">
+            <span class="signin-stepper-circle">2</span>
+            <span class="signin-stepper-label">اختيار القارة</span>
+          </li>
+          <li class="signin-stepper-item" data-step="3">
+            <span class="signin-stepper-circle">3</span>
+            <span class="signin-stepper-label">التوقعات والتقييم</span>
+          </li>
+        </ol>
+        <div class="mb-4">
+          <div class="flex items-center justify-between text-xs mb-2">
+            <span id="signinStepText" class="text-cyan-300 font-bold">الخطوة 1 من 3</span>
+            <span id="signinStepTitle" class="text-slate-300 font-bold">بياناتك</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-slate-950/90 border border-cyan-400/20 overflow-hidden">
+            <div id="signinProgress" class="signin-progress-fill h-full rounded-full bg-gradient-to-r from-cyan-400 via-purple-500 to-pink-500" style="width:33.333%"></div>
+          </div>
+        </div>
+
+        <form id="orbitSignInForm" novalidate>
+          <div id="signinStep1" class="signin-step active grid-cols-1 sm:grid-cols-2 gap-3">
+            <label class="text-xs text-slate-300 font-bold">الإسم ثلاثي *
+              <input name="fullName" class="signin-field mt-1" required autocomplete="name" dir="auto" placeholder="اكتب اسمك الثلاثي"><span class="field-error-copy hidden">اكتب الإسم الثلاثي.</span>
+            </label>
+            <label class="text-xs text-slate-300 font-bold">الجامعة *
+              <div class="custom-select" data-custom-select data-name="university" data-placeholder-ar="اختار الجامعة" data-placeholder-en="Choose a university" data-required="true">
+                <input type="hidden" name="university" value="">
+                <button type="button" class="custom-select-trigger placeholder" role="combobox" aria-haspopup="listbox" aria-expanded="false">
+                  <span class="custom-select-value">اختار الجامعة</span>
+                </button>
+                <div class="custom-select-menu" role="listbox">
+                  <button type="button" class="custom-select-option" role="option" data-value="Al-Azhar University" data-label-ar="Al-Azhar University" data-label-en="Al-Azhar University">Al-Azhar University</button>
+                  <button type="button" class="custom-select-option" role="option" data-value="__other_option__" data-label-ar="أخرى" data-label-en="Other">أخرى</button>
+                </div>
+              </div><span class="field-error-copy hidden">اختار الجامعة.</span>
+            </label>
+            <label id="otherUniversityLabel" class="hidden text-xs text-slate-300 font-bold sm:col-span-2">اسم الجامعة *
+              <input id="otherUniversityInput" name="otherUniversity" class="signin-field mt-1" dir="auto" autocomplete="organization" placeholder="اكتب اسم الجامعة"><span class="field-error-copy hidden">اكتب اسم الجامعة.</span>
+            </label>
+            <label class="text-xs text-slate-300 font-bold">الكلية *
+              <input name="faculty" class="signin-field mt-1" required dir="auto" placeholder="مثال: التجارة"><span class="field-error-copy hidden">اكتب اسم الكلية.</span>
+            </label>
+            <label class="text-xs text-slate-300 font-bold">السنة الدراسية *
+              <div class="custom-select" data-custom-select data-name="year" data-placeholder-ar="اختيار" data-placeholder-en="Choose" data-required="true">
+                <input type="hidden" name="year" value="">
+                <button type="button" class="custom-select-trigger placeholder" role="combobox" aria-haspopup="listbox" aria-expanded="false"><span class="custom-select-value">اختيار</span></button>
+                <div class="custom-select-menu" role="listbox">
+                  <button type="button" class="custom-select-option" role="option" data-value="1st">1st</button>
+                  <button type="button" class="custom-select-option" role="option" data-value="2nd">2nd</button>
+                  <button type="button" class="custom-select-option" role="option" data-value="3rd">3rd</button>
+                  <button type="button" class="custom-select-option" role="option" data-value="4th">4th</button>
+                  <button type="button" class="custom-select-option" role="option" data-value="Graduate">Graduate</button>
+                </div>
+              </div><span class="field-error-copy hidden">اختار السنة الدراسية.</span>
+            </label>
+          </div>
+
+          <div id="signinStep2" class="signin-step grid-cols-1 sm:grid-cols-2 gap-3">
+            <label class="text-xs text-slate-300 font-bold">رقم الموبايل (واتساب) *
+              <input name="phone" class="signin-field mt-1" required inputmode="tel" dir="ltr" autocomplete="tel" placeholder="01xxxxxxxxx"><span class="field-error-copy hidden">اكتب رقم واتساب صحيح.</span>
+            </label>
+            <label class="text-xs text-slate-300 font-bold">الميل
+              <input name="email" class="signin-field mt-1" type="email" dir="ltr" autocomplete="email" placeholder="name@example.com"><span class="field-error-copy hidden">اكتب ميلًا صحيحًا.</span>
+            </label>
+            <label class="text-xs text-slate-300 font-bold sm:col-span-2">حابب تستكشف قارة إيه؟ *
+              <div class="custom-select" data-custom-select data-name="continent" data-placeholder-ar="اختيار" data-placeholder-en="Choose" data-required="true">
+                <input type="hidden" name="continent" value="">
+                <button type="button" class="custom-select-trigger placeholder" role="combobox" aria-haspopup="listbox" aria-expanded="false"><span class="custom-select-value">اختيار</span></button>
+                <div class="custom-select-menu" role="listbox">
+                  <button type="button" class="custom-select-option" role="option" data-value="Accounting">Accounting</button>
+                  <button type="button" class="custom-select-option" role="option" data-value="HR">HR</button>
+                  <button type="button" class="custom-select-option" role="option" data-value="Marketing">Marketing</button>
+                  <button type="button" class="custom-select-option" role="option" data-value="PR">PR</button>
+                </div>
+              </div><span class="field-error-copy hidden">اختار القارة اللي حابب تستكشفها.</span>
+            </label>
+            <label class="text-xs text-slate-300 font-bold sm:col-span-2">ليه اختارت القارة دي؟ *
+              <textarea name="why" class="signin-field mt-1 min-h-[84px] resize-y" required dir="auto" placeholder="اكتب السبب بإيجاز"></textarea><span class="field-error-copy hidden">اكتب سبب اختيارك للقارة.</span>
+            </label>
+          </div>
+
+          <div id="signinStep3" class="signin-step grid-cols-1 gap-3">
+            <fieldset>
+              <legend id="ratingLabel" class="text-xs text-slate-300 font-bold mb-2">تقييم معلوماتك عن القارة *</legend>
+              <div class="grid grid-cols-5 gap-2">
+                <label class="cursor-pointer text-center"><input class="signin-radio sr-only" type="radio" name="rating" value="1" required><span class="flex min-h-11 items-center justify-center rounded-xl border border-white/10 bg-slate-950/70 text-sm font-en font-bold text-slate-300 transition">1</span></label>
+                <label class="cursor-pointer text-center"><input class="signin-radio sr-only" type="radio" name="rating" value="2" required><span class="flex min-h-11 items-center justify-center rounded-xl border border-white/10 bg-slate-950/70 text-sm font-en font-bold text-slate-300 transition">2</span></label>
+                <label class="cursor-pointer text-center"><input class="signin-radio sr-only" type="radio" name="rating" value="3" required><span class="flex min-h-11 items-center justify-center rounded-xl border border-white/10 bg-slate-950/70 text-sm font-en font-bold text-slate-300 transition">3</span></label>
+                <label class="cursor-pointer text-center"><input class="signin-radio sr-only" type="radio" name="rating" value="4" required><span class="flex min-h-11 items-center justify-center rounded-xl border border-white/10 bg-slate-950/70 text-sm font-en font-bold text-slate-300 transition">4</span></label>
+                <label class="cursor-pointer text-center"><input class="signin-radio sr-only" type="radio" name="rating" value="5" required><span class="flex min-h-11 items-center justify-center rounded-xl border border-white/10 bg-slate-950/70 text-sm font-en font-bold text-slate-300 transition">5</span></label>
+              </div><span class="field-error-copy hidden">اختار تقييمًا من 1 إلى 5.</span>
+            </fieldset>
+            <label class="text-xs text-slate-300 font-bold">متوقع تطلع بإيه من الكامب دا؟ *
+              <textarea name="expectation" class="signin-field mt-1 min-h-[84px] resize-y" required dir="auto" placeholder="اكتب توقعاتك"></textarea><span class="field-error-copy hidden">اكتب توقعاتك من الكامب.</span>
+            </label>
+            <label class="text-xs text-slate-300 font-bold">حساب لينكد إن (اختياري)
+              <input name="linkedin" class="signin-field mt-1" type="url" dir="ltr" placeholder="https://linkedin.com/in/...">
+            </label>
+            <label class="text-xs text-slate-300 font-bold">أي أسئلة؟
+              <input name="questions" class="signin-field mt-1" dir="auto" placeholder="اسألنا أي حاجة">
+            </label>
+          </div>
+
+          <div id="signinSubmitError" class="hidden mt-3 p-3 rounded-xl bg-rose-500/10 border border-rose-400/35 text-rose-200 text-xs text-center"></div>
+          <div class="grid grid-cols-2 gap-2.5 mt-4">
+            <button id="signinPrev" type="button" onclick="previousOrbitStep()" class="signin-nav-btn py-3 rounded-2xl bg-slate-950/80 border border-white/15 text-slate-200 font-bold text-sm" disabled>السابق</button>
+            <button id="signinNext" type="button" onclick="nextOrbitStep()" class="py-3 rounded-2xl btn-neon-enter text-white font-extrabold text-sm">التالي</button>
+            <button id="submitSignIn" type="submit" class="hidden col-span-2 py-3 rounded-2xl btn-neon-enter text-white font-extrabold text-sm">إرسال التسجيل</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="orbitSuccess" class="hidden text-center py-5">
+        <div id="orbitSuccessCheck" class="w-20 h-20 mx-auto mb-5 rounded-full aspect-square bg-emerald-500/15 border border-emerald-400/50 flex items-center justify-center shadow-[0_0_38px_rgba(16,185,129,.24)]"><span class="text-4xl leading-none text-emerald-300">✓</span></div>
+        <h2 id="orbitSuccessTitle" class="text-2xl font-extrabold text-white">تم استلام تسجيلك</h2>
+        <p id="orbitSuccessCopy" class="text-sm text-slate-300 max-w-md mx-auto mt-3 leading-relaxed">أهلاً بك في Orbit 27. تم استلام بياناتك، وبيتم مراجعتها بواسطة فريق Elite Accountants.</p>
+        <button id="orbitSuccessButton" type="button" onclick="finishOrbitRegistration()" class="mt-6 w-full sm:w-auto px-8 py-3 rounded-2xl btn-neon-enter text-white font-extrabold text-sm">ادخل الكوكب</button>
+      </section>
+      <iframe id="orbitFormTarget" name="orbitFormTarget" class="hidden" title="Google Form response"></iframe>
+    </div>
+  </div>
+
+  <!-- Main Content Stage -->
+  <main class="relative z-20 flex-1 w-full max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-col justify-center">
+
+    <!-- ======================= 1. LANDING / PLANET VIEW ======================= -->
+    <section id="landingView" class="view-section view-active w-full">
+      <div class="hud-glass rounded-3xl p-6 sm:p-10 relative overflow-hidden border border-cyan-400/25 text-center">
+        <!-- Optional Custom Planet Background Image -->
+        <div id="bg-planet" class="custom-bg-layer"></div>
+
+        <div class="relative z-10 flex flex-col items-center justify-center py-2 sm:py-4">
+          <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-cyan-500/10 border border-cyan-400/35 text-cyan-300 text-xs font-en tracking-widest mb-5">
+            <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+            INTERACTIVE SCI-FI LORE MAP
+          </div>
+
+          <!-- Animated Neon Planet with Rings & Satellites -->
+          <div class="planet-stage mb-8">
+            <div class="orbit-track">
+              <div class="satellite-dot"></div>
+              <div class="satellite-dot satellite-dot-2"></div>
+            </div>
+            <div class="planet-ring-outer"></div>
+            <div class="planet-ring"></div>
+            <div class="planet-sphere">
+              <div class="radar-sweep"></div>
+              <!-- Subtle Latitude Lines inside planet -->
+              <div class="absolute inset-0 rounded-full border border-cyan-400/20" style="transform: scaleY(0.45);"></div>
+              <div class="absolute inset-0 rounded-full border border-purple-400/20" style="transform: scaleX(0.45);"></div>
+              <!-- Stylized EA Neon Logo -->
+              <div class="relative z-10 flex flex-col items-center">
+                <span class="font-en font-extrabold text-6xl sm:text-7xl tracking-tight bg-gradient-to-br from-cyan-300 via-white to-pink-400 bg-clip-text text-transparent drop-shadow-[0_0_24px_rgba(0,240,255,0.8)]">
+                  EA
+                </span>
+                <span class="font-en text-[10px] tracking-[0.35em] text-cyan-200/90 mt-1">ELITERS</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Main Title -->
+          <h2 id="landingTitle" class="font-en font-extrabold text-2xl sm:text-4xl tracking-wider text-cyan-100">
+            PLANET OF THE ELITERS
+          </h2>
+          <p id="landingSubtitle" class="text-lg sm:text-2xl font-extrabold text-white mt-1 mb-3">
+            كوكب الإيليترز
+          </p>
+          <p id="landingDescription" class="text-xs sm:text-sm text-slate-300 max-w-xl mx-auto leading-relaxed mb-7">
+            استكشف 4 قارات متكاملة (الحسابات، الموارد البشرية، التسويق، والعلاقات العامة)، افتح جميع الـ 12 معلمًا مضيئًا، وأثبت جدارتك لتحصل على وسام مستكشف الكوكب.
+          </p>
+
+          <!-- Enter Map CTA Button -->
+          <button onclick="enterWorldMap()" class="btn-neon-enter px-8 sm:px-10 py-3.5 sm:py-4 rounded-2xl text-white font-extrabold text-sm sm:text-base flex items-center gap-3 cursor-pointer border border-white/25">
+            <span id="enterMapText">ادخل الخريطة التفاعلية</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= 2. WORLD TACTICAL MAP VIEW ======================= -->
+    <section id="worldMapView" class="view-section view-hidden w-full">
+      <div class="hud-glass rounded-3xl p-2 sm:p-4 relative overflow-hidden border border-cyan-500/25">
+        <!-- Optional Custom World Map Background Image -->
+        <div id="bg-world" class="custom-bg-layer"></div>
+
+        <!-- Helper Subtitle -->
+        <div class="relative z-10 flex flex-wrap items-center justify-between gap-2 px-3 pt-1 pb-2 text-xs sm:text-sm">
+          <span id="worldMapHint" class="inline-flex items-center gap-2 text-cyan-200 font-semibold">
+            <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+            اضغط على أي قارة لعمل Zoom-in واستكشاف معالمها الثلاثة
+          </span>
+          <div class="flex items-center gap-2">
+            <button id="showPlanetButton" onclick="goToLanding()" class="text-[11px] font-bold text-slate-300 hover:text-cyan-300 bg-slate-900/80 px-2.5 py-1 rounded-lg border border-white/10 transition">
+              عرض الكوكب
+            </button>
+            <span id="timerDisplay" class="font-en text-xs text-cyan-300 bg-slate-900/80 px-3 py-1 rounded-lg border border-cyan-500/30">00:00</span>
+          </div>
+        </div>
+
+        <!-- Tactical SVG World Map -->
+        <div class="relative z-10 w-full aspect-[16/10] sm:aspect-[16/9] max-h-[68vh] mx-auto">
+          <svg id="worldSvg" viewBox="0 0 1000 600" class="w-full h-full select-none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <filter id="glowCyan" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="5" result="blur" />
+                <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+              </filter>
+              <filter id="glowGold" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="6" result="blur" />
+                <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+              </filter>
+              <filter id="glowPurple" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="6" result="blur" />
+                <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+              </filter>
+              <filter id="glowPink" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="6" result="blur" />
+                <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+              </filter>
+
+              <linearGradient id="gradAccounting" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ffd700" stop-opacity="0.32" />
+                <stop offset="100%" stop-color="#00f0ff" stop-opacity="0.18" />
+              </linearGradient>
+              <linearGradient id="gradHR" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#b026ff" stop-opacity="0.35" />
+                <stop offset="100%" stop-color="#00f0ff" stop-opacity="0.18" />
+              </linearGradient>
+              <linearGradient id="gradMarketing" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ff00aa" stop-opacity="0.35" />
+                <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.22" />
+              </linearGradient>
+              <linearGradient id="gradPR" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#c084fc" stop-opacity="0.35" />
+                <stop offset="100%" stop-color="#ff00aa" stop-opacity="0.22" />
+              </linearGradient>
+              <radialGradient id="compassCore" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#00f0ff" stop-opacity="0.48" />
+                <stop offset="65%" stop-color="#b026ff" stop-opacity="0.2" />
+                <stop offset="100%" stop-color="#0b0a0a" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+
+            <!-- Background Latitude / Longitude Ellipses -->
+            <g opacity="0.22" stroke="#00f0ff" stroke-width="1" fill="none">
+              <ellipse cx="500" cy="300" rx="450" ry="240" />
+              <ellipse cx="500" cy="300" rx="340" ry="180" />
+              <ellipse cx="500" cy="300" rx="220" ry="115" />
+              <line x1="50" y1="300" x2="950" y2="300" stroke-dasharray="4 6" />
+              <line x1="500" y1="30" x2="500" y2="570" stroke-dasharray="4 6" />
+            </g>
+
+            <!-- Animated Energy Routes Connecting Continents to Central EA Compass -->
+            <g fill="none" stroke-width="2.5">
+              <path d="M275 185 Q 380 210 500 300" stroke="#ffd700" class="energy-line" opacity="0.72" />
+              <path d="M725 185 Q 620 210 500 300" stroke="#b026ff" class="energy-line" opacity="0.72" />
+              <path d="M275 425 Q 380 390 500 300" stroke="#ff00aa" class="energy-line" opacity="0.72" />
+              <path d="M725 425 Q 620 390 500 300" stroke="#c084fc" class="energy-line" opacity="0.72" />
+              <path d="M295 155 Q 500 95 705 155" stroke="#00f0ff" stroke-width="1.5" class="energy-line-fast" opacity="0.32" />
+              <path d="M295 450 Q 500 515 705 450" stroke="#ff00aa" stroke-width="1.5" class="energy-line-fast" opacity="0.32" />
+            </g>
+
+            <!-- CONTINENT 1: ACCOUNTING (Top-Left) -->
+            <g class="continent-group continent-accounting" onclick="openContinent('accounting')"
+               onmouseenter="showTooltip(event, 'accounting')" onmousemove="moveTooltip(event)" onmouseleave="hideTooltip()">
+              <path d="M115 110 L185 82 L270 90 L335 125 L350 172 L300 218 L245 232 L180 215 L125 230 L90 190 L98 145 Z"
+                    fill="url(#gradAccounting)" stroke="#ffd700" stroke-width="2.5" filter="url(#glowGold)" />
+              <path d="M140 135 L205 115 L285 130 L265 185 L175 185 Z" fill="none" stroke="#00f0ff" stroke-width="1" opacity="0.55" stroke-dasharray="4 4" />
+              <circle cx="170" cy="145" r="4" fill="#00f0ff" />
+              <circle cx="245" cy="135" r="4" fill="#ffd700" />
+              <circle cx="218" cy="182" r="4" fill="#00f0ff" />
+              <rect x="132" y="198" width="166" height="44" rx="10" fill="rgba(11,10,18,0.88)" stroke="#ffd700" stroke-width="1.5" />
+              <text x="215" y="216" text-anchor="middle" fill="#ffd700" font-family="Space Grotesk" font-weight="700" font-size="13">ACCOUNTING</text>
+              <text id="mapAccountingName" x="215" y="233" text-anchor="middle" fill="#f1f5f9" font-family="Cairo" font-weight="700" font-size="11">قارة الحسابات</text>
+              <text id="map-prog-accounting" x="215" y="99" text-anchor="middle" fill="#00f0ff" font-family="Space Grotesk" font-weight="700" font-size="12">0 / 3</text>
+            </g>
+
+            <!-- CONTINENT 2: HR (Top-Right) -->
+            <g class="continent-group continent-hr" onclick="openContinent('hr')"
+               onmouseenter="showTooltip(event, 'hr')" onmousemove="moveTooltip(event)" onmouseleave="hideTooltip()">
+              <path d="M670 115 L735 78 L830 88 L895 132 L908 188 L860 226 L775 235 L705 212 L652 175 Z"
+                    fill="url(#gradHR)" stroke="#b026ff" stroke-width="2.5" filter="url(#glowPurple)" />
+              <path d="M705 145 L775 112 L855 135 L825 190 L735 190 Z" fill="none" stroke="#00f0ff" stroke-width="1" opacity="0.55" stroke-dasharray="4 4" />
+              <circle cx="725" cy="148" r="4" fill="#00f0ff" />
+              <circle cx="790" cy="128" r="4" fill="#b026ff" />
+              <circle cx="835" cy="168" r="4" fill="#00f0ff" />
+              <rect x="698" y="198" width="166" height="44" rx="10" fill="rgba(11,10,18,0.88)" stroke="#b026ff" stroke-width="1.5" />
+              <text x="781" y="216" text-anchor="middle" fill="#d8b4fe" font-family="Space Grotesk" font-weight="700" font-size="13">HR CONTINENT</text>
+              <text id="mapHrName" x="781" y="233" text-anchor="middle" fill="#f1f5f9" font-family="Cairo" font-weight="700" font-size="11">قارة الموارد البشرية</text>
+              <text id="map-prog-hr" x="781" y="99" text-anchor="middle" fill="#00f0ff" font-family="Space Grotesk" font-weight="700" font-size="12">0 / 3</text>
+            </g>
+
+            <!-- CONTINENT 3: MARKETING (Bottom-Left) -->
+            <g class="continent-group continent-marketing" onclick="openContinent('marketing')"
+               onmouseenter="showTooltip(event, 'marketing')" onmousemove="moveTooltip(event)" onmouseleave="hideTooltip()">
+              <path d="M105 385 L175 352 L265 365 L340 400 L330 462 L270 508 L185 518 L120 482 L92 430 Z"
+                    fill="url(#gradMarketing)" stroke="#ff00aa" stroke-width="2.5" filter="url(#glowPink)" />
+              <path d="M135 420 L215 390 L295 415 L265 468 L175 468 Z" fill="none" stroke="#3b82f6" stroke-width="1" opacity="0.55" stroke-dasharray="4 4" />
+              <circle cx="155" cy="422" r="4" fill="#ff00aa" />
+              <circle cx="225" cy="400" r="4" fill="#3b82f6" />
+              <circle cx="275" cy="442" r="4" fill="#ff00aa" />
+              <rect x="132" y="468" width="166" height="44" rx="10" fill="rgba(11,10,18,0.88)" stroke="#ff00aa" stroke-width="1.5" />
+              <text x="215" y="486" text-anchor="middle" fill="#ff66cc" font-family="Space Grotesk" font-weight="700" font-size="13">MARKETING</text>
+              <text id="mapMarketingName" x="215" y="503" text-anchor="middle" fill="#f1f5f9" font-family="Cairo" font-weight="700" font-size="11">قارة التسويق</text>
+              <text id="map-prog-marketing" x="215" y="378" text-anchor="middle" fill="#60a5fa" font-family="Space Grotesk" font-weight="700" font-size="12">0 / 3</text>
+            </g>
+
+            <!-- CONTINENT 4: PR (Bottom-Right) -->
+            <g class="continent-group continent-pr" onclick="openContinent('pr')"
+               onmouseenter="showTooltip(event, 'pr')" onmousemove="moveTooltip(event)" onmouseleave="hideTooltip()">
+              <path d="M665 390 L740 355 L835 362 L898 405 L888 468 L825 512 L742 518 L675 478 L648 432 Z"
+                    fill="url(#gradPR)" stroke="#c084fc" stroke-width="2.5" filter="url(#glowPurple)" />
+              <path d="M695 422 L775 390 L852 418 L820 468 L735 468 Z" fill="none" stroke="#ff00aa" stroke-width="1" opacity="0.55" stroke-dasharray="4 4" />
+              <circle cx="718" cy="424" r="4" fill="#c084fc" />
+              <circle cx="790" cy="402" r="4" fill="#ff00aa" />
+              <circle cx="835" cy="442" r="4" fill="#c084fc" />
+              <rect x="698" y="468" width="166" height="44" rx="10" fill="rgba(11,10,18,0.88)" stroke="#c084fc" stroke-width="1.5" />
+              <text x="781" y="486" text-anchor="middle" fill="#e9d5ff" font-family="Space Grotesk" font-weight="700" font-size="13">PR CONTINENT</text>
+              <text id="mapPrName" x="781" y="503" text-anchor="middle" fill="#f1f5f9" font-family="Cairo" font-weight="700" font-size="11">قارة العلاقات العامة</text>
+              <text id="map-prog-pr" x="781" y="378" text-anchor="middle" fill="#ff66cc" font-family="Space Grotesk" font-weight="700" font-size="12">0 / 3</text>
+            </g>
+
+            <!-- CENTRAL GLOWING EA COMPASS -->
+            <g>
+              <circle cx="500" cy="300" r="88" fill="url(#compassCore)" />
+              <circle cx="500" cy="300" r="64" fill="rgba(11,10,18,0.88)" stroke="#00f0ff" stroke-width="2" class="ea-compass-ring" stroke-dasharray="14 8" />
+              <circle cx="500" cy="300" r="50" fill="none" stroke="#ff00aa" stroke-width="1.5" class="ea-compass-ring-rev" stroke-dasharray="8 6" />
+              <polygon points="500,224 508,244 492,244" fill="#00f0ff" />
+              <polygon points="500,376 508,356 492,356" fill="#ff00aa" />
+              <polygon points="424,300 444,292 444,308" fill="#ffd700" />
+              <polygon points="576,300 556,292 556,308" fill="#b026ff" />
+              <text x="500" y="309" text-anchor="middle" fill="#ffffff" font-family="Space Grotesk" font-weight="700" font-size="28" filter="url(#glowCyan)">EA</text>
+              <text x="500" y="328" text-anchor="middle" fill="#94a3b8" font-family="Space Grotesk" font-weight="600" font-size="8.5" letter-spacing="2">ELITERS</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Quick Continent Cards (Mobile Friendly) -->
+        <div class="relative z-10 grid grid-cols-2 lg:grid-cols-4 gap-2.5 mt-2 px-1 pb-1">
+          <button onclick="openContinent('accounting')" class="p-2.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-400/35 transition text-start flex items-center justify-between">
+            <div>
+              <div class="font-en font-bold text-xs text-amber-300">Accounting</div>
+              <div id="quickAccountingName" class="text-xs text-slate-200 font-semibold">قارة الحسابات</div>
+            </div>
+            <span id="card-prog-accounting" class="font-en text-xs font-bold px-2 py-0.5 rounded-md bg-slate-950/85 text-cyan-300">0/3</span>
+          </button>
+
+          <button onclick="openContinent('hr')" class="p-2.5 rounded-xl bg-purple-500/10 hover:bg-purple-500/20 border border-purple-400/35 transition text-start flex items-center justify-between">
+            <div>
+              <div class="font-en font-bold text-xs text-purple-300">HR</div>
+              <div id="quickHrName" class="text-xs text-slate-200 font-semibold">الموارد البشرية</div>
+            </div>
+            <span id="card-prog-hr" class="font-en text-xs font-bold px-2 py-0.5 rounded-md bg-slate-950/85 text-cyan-300">0/3</span>
+          </button>
+
+          <button onclick="openContinent('marketing')" class="p-2.5 rounded-xl bg-pink-500/10 hover:bg-pink-500/20 border border-pink-400/35 transition text-start flex items-center justify-between">
+            <div>
+              <div class="font-en font-bold text-xs text-pink-300">Marketing</div>
+              <div id="quickMarketingName" class="text-xs text-slate-200 font-semibold">قارة التسويق</div>
+            </div>
+            <span id="card-prog-marketing" class="font-en text-xs font-bold px-2 py-0.5 rounded-md bg-slate-950/85 text-blue-300">0/3</span>
+          </button>
+
+          <button onclick="openContinent('pr')" class="p-2.5 rounded-xl bg-fuchsia-500/10 hover:bg-fuchsia-500/20 border border-fuchsia-400/35 transition text-start flex items-center justify-between">
+            <div>
+              <div class="font-en font-bold text-xs text-fuchsia-300">PR</div>
+              <div id="quickPrName" class="text-xs text-slate-200 font-semibold">العلاقات العامة</div>
+            </div>
+            <span id="card-prog-pr" class="font-en text-xs font-bold px-2 py-0.5 rounded-md bg-slate-950/85 text-pink-300">0/3</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= 3. CONTINENT CLOSE-UP VIEW ======================= -->
+    <section id="continentView" class="view-section view-hidden w-full">
+      <div class="hud-glass rounded-3xl p-4 sm:p-6 border border-cyan-500/25 relative overflow-hidden">
+        <!-- Top Bar -->
+        <div class="relative z-10 flex flex-wrap items-center justify-between gap-3 mb-3">
+          <div class="flex items-center gap-3">
+            <button onclick="backToWorldMap()" class="px-4 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-cyan-400/40 text-cyan-300 text-xs sm:text-sm font-bold flex items-center gap-2 transition">
+              <span id="backArrow">←</span>
+              <span id="backToWorldMapText">العودة لخريطة الكوكب</span>
+            </button>
+            <div>
+              <h2 id="closeUpTitleEn" class="font-en font-bold text-lg sm:text-xl tracking-wide text-white leading-tight">ACCOUNTING</h2>
+              <p id="closeUpTitleAr" class="text-xs sm:text-sm text-slate-300 font-semibold">قارة الحسابات</p>
+            </div>
+          </div>
+          <div id="closeUpBadge" class="px-3.5 py-1.5 rounded-xl bg-slate-950/85 border border-white/15 font-en text-xs font-bold text-cyan-300">
+            0 / 3 SIGNALS UNLOCKED
+          </div>
+        </div>
+
+        <p id="closeUpLore" class="relative z-10 text-xs sm:text-sm text-slate-300 mb-3 max-w-3xl leading-relaxed"></p>
+
+        <!-- Zoomed Continent Interactive Stage (with optional custom image behind hotspots) -->
+        <div class="relative z-10 w-full aspect-[16/9] max-h-[58vh] rounded-2xl bg-slate-950/70 border border-white/10 overflow-hidden">
+          <div id="bg-continent" class="custom-bg-layer" style="opacity: 0.6;"></div>
+          <svg id="closeUpSvg" viewBox="0 0 900 460" class="relative z-10 w-full h-full select-none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Rendered dynamically by JS -->
+          </svg>
+        </div>
+
+        <!-- 3 Landmark Quick Buttons Below Map -->
+        <div id="landmarkButtonsRow" class="relative z-10 grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4">
+          <!-- Rendered dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Floating Tooltip for World Map -->
+  <div id="mapTooltip" class="fixed z-50 pointer-events-none hidden px-3.5 py-2.5 rounded-xl hud-glass border border-cyan-400/40 text-start shadow-2xl">
+    <div id="tooltipTitleEn" class="font-en font-bold text-xs text-cyan-300"></div>
+    <div id="tooltipTitleAr" class="text-xs font-bold text-white"></div>
+    <div id="tooltipProgress" class="font-en text-[11px] text-amber-300 mt-1"></div>
+  </div>
+
+  <!-- ======================= CUSTOM IMAGES UPLOAD DRAWER ======================= -->
+  <div id="imageDrawer" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="hud-glass rounded-3xl w-full max-w-lg p-5 sm:p-6 border border-purple-400/40 relative max-h-[90vh] overflow-y-auto">
+      <button onclick="closeImageDrawer()" class="absolute top-4 end-4 w-8 h-8 rounded-lg bg-slate-900/80 hover:bg-slate-800 border border-white/15 text-slate-300 flex items-center justify-center text-sm" aria-label="Close">&times;</button>
+      <h3 class="text-lg font-extrabold text-white mb-1">تخصيص صور الكوكب والقارات</h3>
+      <p class="text-xs text-slate-300 mb-4">ارفع صورك الخاصة (الكوكب، الخريطة، أو صور الـ Close-up) لتظهر مباشرة كخلفيات تفاعلية خلف النقاط المضيئة.</p>
+
+      <div class="space-y-3 text-xs">
+        <label class="flex items-center justify-between p-3 rounded-xl bg-slate-950/75 border border-white/10 cursor-pointer hover:border-cyan-400/50">
+          <span class="font-bold text-cyan-300">1. صورة الكوكب (Landing View)</span>
+          <input type="file" accept="image/*" class="hidden" onchange="uploadCustomImage(event, 'planet')" />
+          <span id="up-status-planet" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200">اختر صورة</span>
+        </label>
+
+        <label class="flex items-center justify-between p-3 rounded-xl bg-slate-950/75 border border-white/10 cursor-pointer hover:border-cyan-400/50">
+          <span class="font-bold text-cyan-300">2. صورة الخريطة الشاملة (World Map)</span>
+          <input type="file" accept="image/*" class="hidden" onchange="uploadCustomImage(event, 'world')" />
+          <span id="up-status-world" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200">اختر صورة</span>
+        </label>
+
+        <label class="flex items-center justify-between p-3 rounded-xl bg-slate-950/75 border border-amber-400/20 cursor-pointer hover:border-amber-400/60">
+          <span class="font-bold text-amber-300">3. قارة Accounting Close-up</span>
+          <input type="file" accept="image/*" class="hidden" onchange="uploadCustomImage(event, 'accounting')" />
+          <span id="up-status-accounting" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200">اختر صورة</span>
+        </label>
+
+        <label class="flex items-center justify-between p-3 rounded-xl bg-slate-950/75 border border-purple-400/20 cursor-pointer hover:border-purple-400/60">
+          <span class="font-bold text-purple-300">4. قارة HR Close-up</span>
+          <input type="file" accept="image/*" class="hidden" onchange="uploadCustomImage(event, 'hr')" />
+          <span id="up-status-hr" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200">اختر صورة</span>
+        </label>
+
+        <label class="flex items-center justify-between p-3 rounded-xl bg-slate-950/75 border border-pink-400/20 cursor-pointer hover:border-pink-400/60">
+          <span class="font-bold text-pink-300">5. قارة Marketing Close-up</span>
+          <input type="file" accept="image/*" class="hidden" onchange="uploadCustomImage(event, 'marketing')" />
+          <span id="up-status-marketing" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200">اختر صورة</span>
+        </label>
+
+        <label class="flex items-center justify-between p-3 rounded-xl bg-slate-950/75 border border-fuchsia-400/20 cursor-pointer hover:border-fuchsia-400/60">
+          <span class="font-bold text-fuchsia-300">6. قارة PR Close-up</span>
+          <input type="file" accept="image/*" class="hidden" onchange="uploadCustomImage(event, 'pr')" />
+          <span id="up-status-pr" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200">اختر صورة</span>
+        </label>
+      </div>
+
+      <div class="flex gap-2 mt-5">
+        <button onclick="clearCustomImages()" class="flex-1 py-2.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/40 text-rose-200 font-bold text-xs transition">
+          مسح الصور المخصصة
+        </button>
+        <button onclick="closeImageDrawer()" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-purple-600 text-white font-bold text-xs transition">
+          تم، حفظ العرض
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================= LANDMARK QUIZ MODAL ======================= -->
+  <div id="landmarkModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalTitleAr">
+    <div id="landmarkModalCard" class="hud-glass rounded-3xl w-full max-w-lg p-5 sm:p-6 border border-cyan-400/40 relative">
+      <button onclick="closeLandmarkModal()" class="absolute top-4 end-4 w-8 h-8 rounded-lg bg-slate-900/80 hover:bg-slate-800 border border-white/15 text-slate-300 flex items-center justify-center text-sm" aria-label="Close">&times;</button>
+
+      <div class="flex items-center gap-2 mb-1">
+        <span id="modalContinentTag" class="font-en text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-400/30"></span>
+        <span id="modalStatusTag" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300">قيد الاستكشاف</span>
+      </div>
+
+      <h3 id="modalTitleAr" class="text-xl font-extrabold text-white mt-1"></h3>
+      <p id="modalTitleEn" class="font-en text-xs text-slate-400 mb-3"></p>
+
+      <div class="p-3.5 rounded-2xl bg-slate-950/75 border border-white/10 text-sm text-slate-200 leading-relaxed mb-4" id="modalLore"></div>
+
+      <div class="mb-3">
+        <p id="landmarkChallengeTitle" class="text-xs font-bold text-cyan-300 mb-1">تحدي فتح الإشارة (Mini-Challenge):</p>
+        <p id="modalQuestion" class="text-sm sm:text-base font-bold text-white"></p>
+      </div>
+
+      <div id="modalOptions" class="grid grid-cols-1 gap-2.5 mb-3"></div>
+
+      <div id="modalFeedback" class="hidden p-3 rounded-xl text-xs sm:text-sm font-bold text-center"></div>
+    </div>
+  </div>
+
+  <!-- ======================= VICTORY / EXPLORER BADGE MODAL ======================= -->
+  <div id="victoryModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="victoryTitle">
+    <div class="hud-glass rounded-3xl w-full max-w-md p-6 border border-amber-400/50 text-center relative overflow-hidden">
+      <div class="text-4xl mb-2">🏆</div>
+      <h2 id="victoryTitle" class="text-2xl font-extrabold bg-gradient-to-l from-amber-300 via-pink-300 to-cyan-300 bg-clip-text text-transparent">
+        مبروك! أتممت الرحلة
+      </h2>
+      <p class="font-en text-xs text-slate-300 tracking-wider mt-0.5 mb-4">PLANET OF THE ELITERS — 12/12 UNLOCKED</p>
+
+      <div class="rounded-2xl p-5 bg-gradient-to-br from-slate-900 via-purple-950/75 to-slate-900 border border-cyan-400/40 shadow-xl shadow-purple-500/20 mb-4">
+        <div class="font-en text-[10px] tracking-[0.2em] text-cyan-300 mb-1">OFFICIAL EXPLORER BADGE</div>
+        <div id="victoryBadgeTitle" class="text-base font-extrabold text-amber-300 mb-2">وسام مستكشف كوكب الإيليترز</div>
+        <div id="badgePlayerName" class="text-xl font-bold text-white mb-2">Eliter Explorer</div>
+        <div class="flex items-center justify-center gap-4 text-xs text-slate-300 font-en">
+          <span id="victoryTime">Time: 00:00</span>
+          <span>•</span>
+          <span>Score: 12/12</span>
+        </div>
+      </div>
+
+      <div class="mb-4 text-start">
+        <label id="badgeNameLabel" for="playerNameInput" class="block text-xs text-slate-300 mb-1 font-semibold">اكتب اسمك ليظهر على الوسام:</label>
+        <input id="playerNameInput" type="text" maxlength="26" placeholder="مثال: أحمد / سارة"
+               oninput="updateBadgeName(this.value)"
+               class="w-full px-4 py-2.5 rounded-xl bg-slate-950/90 border border-cyan-500/40 text-white text-sm focus:outline-none focus:border-pink-400" />
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-2.5">
+        <button id="restartGameText" onclick="restartGame()" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-purple-600 hover:opacity-90 text-white font-bold text-sm transition">
+          إعادة الرحلة
+        </button>
+        <button id="continueExploringText" onclick="closeVictoryModal()" class="flex-1 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-white/15 text-slate-200 font-bold text-sm transition">
+          متابعة الاستكشاف
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ============================================================
+    // 1. WEB AUDIO API SCI-FI SOUND EFFECTS
+    // ============================================================
+    let audioCtx = null;
+    let isMuted = false;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playTone(freq, type = 'sine', duration = 0.12, gainVal = 0.08, endFreq = null) {
+      if (isMuted) return;
+      try {
+        initAudio();
+        if (!audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, audioCtx.currentTime + duration);
+        gain.gain.setValueAtTime(gainVal, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    const sfx = {
+      hover: () => playTone(520, 'sine', 0.05, 0.03, 660),
+      click: () => playTone(440, 'triangle', 0.09, 0.07, 880),
+      zoom:  () => playTone(260, 'sine', 0.25, 0.08, 680),
+      correct: () => {
+        playTone(523.25, 'triangle', 0.14, 0.09);
+        setTimeout(() => playTone(659.25, 'triangle', 0.14, 0.09), 90);
+        setTimeout(() => playTone(783.99, 'triangle', 0.22, 0.1), 180);
+      },
+      wrong: () => playTone(180, 'sawtooth', 0.22, 0.06, 120),
+      fanfare: () => {
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+          setTimeout(() => playTone(f, 'triangle', 0.28, 0.1), i * 110);
+        });
+      }
+    };
+
+    const CONTINENT_COPY = {
+      ar: {
+        accounting: ['قارة الحسابات', 'مركز الطاقة المالية لكوكب الإيليترز. هنا يتم تسجيل كل قيد وتحليل كل تكلفة والحفاظ على استقرار الميزانية بدقة.'],
+        hr: ['قارة الموارد البشرية', 'القلب النابض لكوكب الإيليترز. هنا تُكتشف المواهب ويُنمى الفريق وتُبنى ثقافة عمل قوية ومتراصة.'],
+        marketing: ['قارة التسويق', 'محطة الإبداع والتأثير لكوكب الإيليترز. هنا تُصنع الرسائل وتُبنى الهوية وتتحول المشاهدات إلى نتائج.'],
+        pr: ['قارة العلاقات العامة', 'جسر التواصل والتعاون لكوكب الإيليترز. هنا تُبنى الشراكات وتنظم الفعاليات وتقوى العلاقات.']
+      },
+      en: {
+        accounting: ['Accounting Continent', 'The financial energy center of Planet of the Eliters, where records are balanced and costs are analyzed with precision.'],
+        hr: ['Human Resources Continent', 'The vibrant heart of Planet of the Eliters, where talent is discovered, skills grow, and strong teams are built.'],
+        marketing: ['Marketing Continent', 'The creative influence hub of Planet of the Eliters, where strong messages and visual identities turn attention into results.'],
+        pr: ['Public Relations Continent', 'The communication and partnership bridge of Planet of the Eliters, where alliances and events create lasting connections.']
+      }
+    };
+
+    const LANDMARK_COPY = {
+      acc_1: {
+        ar: ['برج الميزانية', 'Ledger Tower', 'أعلى برج في القارة؛ يُسجَّل فيه كل إدخال مالي وتُوازن داخله الأصول والالتزامات للحفاظ على استقرار الكوكب.', 'وفقًا للمعادلة المحاسبية: الأصول = الالتزامات + ...؟', ['حقوق الملكية', 'المصروفات التشغيلية', 'الضرائب المؤجلة'], 'تذكّر ما يتبقى للملاك بعد خصم الالتزامات.'],
+        en: ['Ledger Tower', 'Ledger Tower', 'The continent’s tallest tower, where financial entries are recorded and assets and liabilities are kept balanced.', 'According to the accounting equation: Assets = Liabilities + ...?', ['Equity', 'Operating expenses', 'Deferred taxes'], 'Remember what remains for the owners after liabilities are deducted.']
+      },
+      acc_2: {
+        ar: ['خزانة البيانات', 'Data Vault', 'خزانة مشفرة تحلل التكاليف والأرباح وتكشف بدقة كفاءة المشاريع والأنشطة.', 'ما الذي يقيس الإيرادات مطروحًا منها المصروفات؟', ['رأس المال العامل', 'صافي الربح', 'الأصول المتداولة'], 'الرقم النهائي الذي يوضح المكسب أو الخسارة.'],
+        en: ['Data Vault', 'Data Vault', 'An encrypted vault that analyzes costs and profits to reveal the efficiency of projects and activities.', 'What is calculated from revenue minus expenses?', ['Working capital', 'Net profit', 'Current assets'], 'The final figure that shows whether a project made a profit or loss.']
+      },
+      acc_3: {
+        ar: ['جسر التدقيق', 'Audit Bridge', 'بوابة مراجعة الأرقام ومطابقة السجلات لضمان الشفافية الكاملة.', 'لماذا تُعد عملية المطابقة مهمة؟', ['لزيادة عدد الفواتير', 'للتأكد من تطابق السجلات والواقع', 'لإخفاء الأخطاء القديمة'], 'المطابقة تؤكد أن الدفاتر تطابق الموجود فعليًا.'],
+        en: ['Audit Bridge', 'Audit Bridge', 'A gateway for reviewing figures and reconciling records to ensure complete transparency.', 'Why is reconciliation important?', ['To increase the number of invoices', 'To verify that records match actual figures', 'To hide previous errors'], 'Reconciliation confirms that recorded figures match real-world balances.']
+      },
+      hr_1: { ar: ['بوابة المواهب', 'Talent Gate', 'محطة انضمام الأعضاء الجدد وتحديد الاحتياج الوظيفي بدقة.', 'ما هي الخطوة الأولى الصحيحة في التوظيف؟', ['نشر الإعلان فورًا', 'تحديد الاحتياج الوظيفي', 'إجراء المقابلة النهائية'], 'عرف احتياجات الوظيفة قبل البحث عن المرشح.'], en: ['Talent Gate', 'Talent Gate', 'The first stop for new members, where workforce needs are identified with precision.', 'What is the correct first step in recruitment?', ['Post the vacancy immediately', 'Define the role requirements', 'Conduct the final interview'], 'Understand the role requirements before searching for candidates.'] },
+      hr_2: { ar: ['مركز التطوير', 'Growth Hub', 'مركز تدريبي يرفع كفاءة الأعضاء ويساعد الجدد على الاندماج بسرعة.', 'ما الذي يساعد الأعضاء الجدد على التأقلم؟', ['تركهم يكتشفون وحدهم', 'التهيئة والانضمام', 'زيادة المهام من أول يوم'], 'هي رحلة التعريف بالفريق والثقافة والأدوات.'], en: ['Growth Hub', 'Growth Hub', 'A training center that develops members and helps newcomers integrate quickly.', 'What helps new members adapt faster?', ['Letting them figure everything out alone', 'A structured onboarding process', 'Adding tasks from the first day'], 'Onboarding introduces the team, culture, and tools.'] },
+      hr_3: { ar: ['شبكة الثقافة', 'Culture Grid', 'شبكة تربط الأعضاء وتحافظ على روح الفريق الإيجابية.', 'ما هو المفتاح للحفاظ على الأعضاء المتميزين؟', ['التقدير وبيئة العمل الداعمة', 'اجتماعات طويلة يوميًا', 'تجاهل التغذية الراجعة'], 'المتميزون يستمرون حيث يشعرون بالقيمة والدعم.'], en: ['Culture Grid', 'Culture Grid', 'A network that connects members and sustains a positive team culture.', 'What is key to retaining high-performing members?', ['Recognition and a supportive environment', 'Long daily meetings', 'Ignoring feedback'], 'Top performers stay where they feel valued and supported.'] },
+      marketing_1: { ar: ['برج العلامة', 'Brand Tower', 'برج الهوية الذي يحوّل رؤية العلامة إلى تجربة بصرية متسقة.', 'ما العنصر الأساسي للعلامة القوية؟', ['الهوية المتسقة', 'تكرار الرسالة عشوائيًا', 'تجنب معرفة الجمهور'], 'الاتساق والثبات يبنيان الثقة.'], en: ['Brand Tower', 'Brand Tower', 'The identity tower that turns a brand vision into a consistent visual experience.', 'What is the foundation of a strong brand?', ['A consistent identity', 'Randomly repeated messages', 'Avoiding audience research'], 'Consistency and coherence build trust.'] },
+      marketing_2: { ar: ['مختبر المحتوى', 'Content Lab', 'مختبر تصنع فيه الأفكار والرسائل والحملات الموجهة للجمهور.', 'ما الذي يجعل المحتوى مؤثرًا؟', ['فهم الجمهور وغرض الرسالة', 'إضافة عدد كبير من الشعارات', 'النشر بدون خطة'], 'الصلة بالجمهور والهدف تصنع التأثير.'], en: ['Content Lab', 'Content Lab', 'A lab where ideas, messages, and campaigns are shaped for the intended audience.', 'What makes content effective?', ['Understanding the audience and message purpose', 'Adding many slogans', 'Publishing without a plan'], 'Relevance to the audience and a clear purpose create impact.'] },
+      marketing_3: { ar: ['مرصد الجمهور', 'Audience Observatory', 'منصة تحليل الجمهور التي تحول البيانات إلى قرارات تسويقية أفضل.', 'ما الفائدة الأساسية من تحليل الجمهور؟', ['إرسال محتوى عشوائي', 'فهم الاحتياجات وتخصيص الرسائل', 'إلغاء القياسات'], 'البيانات تساعدنا في تقديم الرسالة المناسبة للشخص المناسب.'], en: ['Audience Observatory', 'Audience Observatory', 'An audience analytics platform that turns data into better marketing decisions.', 'What is the main benefit of audience analysis?', ['Sending random content', 'Understanding needs and tailoring messages', 'Removing measurements'], 'Data helps deliver the right message to the right audience.'] },
+      pr_1: { ar: ['مركز العلاقات', 'Relations Center', 'المحطة التي تُدار فيها العلاقات العامة وتُبنى الثقة مع الجمهور والشركاء.', 'ما أساس العلاقة العامة الناجحة؟', ['الثقة والشفافية', 'تجنب التواصل', 'الوعود غير الواقعية'], 'الثقة تتكوّن بالمصداقية والوضوح المستمر.'], en: ['Relations Center', 'Relations Center', 'The hub that manages public relations and builds trust with audiences and partners.', 'What is the foundation of successful public relations?', ['Trust and transparency', 'Avoiding communication', 'Making unrealistic promises'], 'Trust grows through credibility and consistent clarity.'] },
+      pr_2: { ar: ['مسرح الشراكات', 'Partnership Arena', 'الساحة التي تُعقد فيها الرعايات والتغطيات والفعاليات الناجحة.', 'ما الذي يجعل عرض الرعاية ناجحًا؟', ['إبراز القيمة المتبادلة', 'طلب التمويل دون عرض عائد', 'إرسال رسالة طويلة ومكررة'], 'الشريك يحتاج أن يفهم كيف يستفيد هو أيضًا.'], en: ['Partnership Arena', 'Partnership Arena', 'The arena where sponsorships, media coverage, and successful events come together.', 'What makes a sponsorship pitch successful?', ['Demonstrating mutual value', 'Requesting funds without a clear return', 'Sending a long repeated message'], 'A partner needs to understand how both sides will benefit.'] },
+      pr_3: { ar: ['برج التواصل', 'Communication Tower', 'برج إدارة الرسائل والأزمات والحضور الإعلامي لكوكب الإيليترز.', 'كيف تتعامل العلاقات العامة مع الموقف الصعب؟', ['تأخير الرد بلا معلومات', 'استجابة سريعة وشفافة ومعلومات دقيقة', 'حذف جميع البيانات'], 'السرعة والشفافية هما الأساس في إدارة الأزمات.'], en: ['Communication Tower', 'Communication Tower', 'A tower for managing messages, crises, and media presence across the planet.', 'How should public relations handle a difficult situation?', ['Delay with no information', 'Respond quickly and transparently with accurate information', 'Remove all records'], 'Speed and transparency are essential during a crisis.'] }
+    };
+
+    function landmarkText(id) {
+      const copy = LANDMARK_COPY[id];
+      return copy ? copy[currentLanguage] : null;
+    }
+
+    function toggleSound() {
+      isMuted = !isMuted;
+      document.getElementById('soundIconOn').classList.toggle('hidden', isMuted);
+      document.getElementById('soundIconOff').classList.toggle('hidden', !isMuted);
+    }
+
+    // ============================================================
+    // 2. ANIMATED STARFIELD BACKGROUND
+    // ============================================================
+    const canvas = document.getElementById('starfield');
+    const ctx = canvas.getContext('2d');
+    let stars = [];
+
+    function resizeStarfield() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      stars = Array.from({ length: Math.min(130, Math.floor((canvas.width * canvas.height) / 9000)) }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 1.4 + 0.3,
+        a: Math.random() * 0.7 + 0.2,
+        s: Math.random() * 0.015 + 0.004
+      }));
+    }
+
+    function drawStars() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const st of stars) {
+        st.a += st.s;
+        if (st.a > 1 || st.a < 0.15) st.s = -st.s;
+        ctx.fillStyle = `rgba(226, 232, 240, ${st.a})`;
+        ctx.beginPath();
+        ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      requestAnimationFrame(drawStars);
+    }
+
+    window.addEventListener('resize', resizeStarfield);
+    resizeStarfield();
+    drawStars();
+
+    // ============================================================
+    // 3. CUSTOM IMAGES UPLOAD (FileReader)
+    // ============================================================
+    const customImages = {};
+
+    function openImageDrawer() {
+      sfx.click();
+      document.getElementById('imageDrawer').classList.remove('hidden');
+      document.getElementById('imageDrawer').classList.add('flex');
+    }
+
+    function closeImageDrawer() {
+      document.getElementById('imageDrawer').classList.add('hidden');
+      document.getElementById('imageDrawer').classList.remove('flex');
+    }
+
+    function uploadCustomImage(event, key) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        customImages[key] = e.target.result;
+        const statusEl = document.getElementById(`up-status-${key}`);
+        if (statusEl) {
+          statusEl.textContent = 'تم التحميل ✓';
+          statusEl.className = 'px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 font-bold';
+        }
+        applyCustomBackgrounds();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function applyCustomBackgrounds() {
+      document.getElementById('bg-planet').style.backgroundImage = customImages.planet ? `url(${customImages.planet})` : 'none';
+      document.getElementById('bg-world').style.backgroundImage = customImages.world ? `url(${customImages.world})` : 'none';
+      if (currentContinent) {
+        document.getElementById('bg-continent').style.backgroundImage = customImages[currentContinent] ? `url(${customImages[currentContinent]})` : 'none';
+      }
+    }
+
+    function clearCustomImages() {
+      Object.keys(customImages).forEach(k => delete customImages[k]);
+      ['planet', 'world', 'accounting', 'hr', 'marketing', 'pr'].forEach(key => {
+        const statusEl = document.getElementById(`up-status-${key}`);
+        if (statusEl) {
+          statusEl.textContent = 'اختر صورة';
+          statusEl.className = 'px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200';
+        }
+      });
+      applyCustomBackgrounds();
+      document.getElementById('bg-continent').style.backgroundImage = 'none';
+    }
+
+    // ============================================================
+    // 4. GAME DATA: 4 CONTINENTS & 12 LANDMARKS
+    // ============================================================
+    const WORLD_DATA = {
+      accounting: {
+        id: 'accounting',
+        nameEn: 'ACCOUNTING CONTINENT',
+        nameAr: 'قارة الحسابات',
+        primary: '#ffd700',
+        secondary: '#00f0ff',
+        lore: 'مركز الطاقة المالية لكوكب الإيليترز. هنا يتم تسجيل كل قيد، تحليل كل تكلفة، وضمان استقرار الميزانية بدقة متناهية.',
+        shapePath: 'M110 155 L240 65 L480 55 L740 95 L815 215 L765 340 L585 405 L310 395 L125 320 Z',
+        decorSvg: `
+          <g opacity="0.32" stroke="#ffd700" stroke-width="1.5" fill="rgba(255,215,0,0.08)">
+            <rect x="160" y="130" width="26" height="60" rx="4" />
+            <rect x="192" y="105" width="32" height="85" rx="4" />
+            <circle cx="715" cy="175" r="24" />
+            <circle cx="735" cy="195" r="18" />
+          </g>`,
+        landmarks: [
+          {
+            id: 'acc_1',
+            nameAr: 'برج الميزانية',
+            nameEn: 'Ledger Tower',
+            x: 245, y: 205,
+            lore: 'أعلى برج في القارة؛ يُسجَّل فيه كل إدخال مالي وتُوازن داخله الأصول والالتزامات للحفاظ على استقرار الكوكب.',
+            question: 'وفقًا للمعادلة المحاسبية: الأصول = الالتزامات + ...؟',
+            options: ['حقوق الملكية (Equity)', 'المصروفات التشغيلية', 'الضرائب المؤجلة'],
+            correct: 0,
+            hint: 'تذكّر ما يتبقى للملاك بعد خصم جميع الالتزامات.'
+          },
+          {
+            id: 'acc_2',
+            nameAr: 'خزانة البيانات',
+            nameEn: 'Data Vault',
+            x: 470, y: 150,
+            lore: 'خزانة مشفرة تحلل التكاليف والأرباح لتكشف بدقة مدى كفاءة المشاريع والأنشطة.',
+            question: 'ما الذي يقيس الإيرادات مطروحًا منها جميع المصروفات؟',
+            options: ['رأس المال العامل', 'صافي الربح (Net Profit)', 'الأصول المتداولة'],
+            correct: 1,
+            hint: 'هو الرقم النهائي الذي يوضح هل حقق المشروع مكسبًا أم خسارة.'
+          },
+          {
+            id: 'acc_3',
+            nameAr: 'جسر التدقيق',
+            nameEn: 'Audit Bridge',
+            x: 645, y: 265,
+            lore: 'البوابة المسؤولة عن مراجعة الأرقام ومطابقة السجلات لضمان الشفافية الكاملة.',
+            question: 'لماذا تُعد عملية المطابقة (Reconciliation) مهمة جدًا؟',
+            options: ['لزيادة عدد الفواتير', 'للتأكد من تطابق السجلات والواقع', 'لإخفاء الأخطاء القديمة'],
+            correct: 1,
+            hint: 'المطابقة تضمن أن ما في الدفاتر يطابق الموجود فعليًا.'
+          }
+        ]
+      },
+      hr: {
+        id: 'hr',
+        nameEn: 'HR CONTINENT',
+        nameAr: 'قارة الموارد البشرية',
+        primary: '#b026ff',
+        secondary: '#00f0ff',
+        lore: 'القلب النابض لكوكب الإيليترز. هنا يتم اكتشاف المواهب، تطوير المهارات، وبناء ثقافة فريق قوية مترابطة.',
+        shapePath: 'M95 190 L260 65 L560 58 L795 130 L820 285 L685 398 L395 408 L175 340 Z',
+        decorSvg: `
+          <g opacity="0.28" stroke="#00f0ff" stroke-width="1.5" fill="none">
+            <circle cx="195" cy="145" r="28" stroke-dasharray="5 5" />
+            <circle cx="715" cy="165" r="34" stroke-dasharray="6 4" />
+            <line x1="195" y1="145" x2="475" y2="145" />
+          </g>`,
+        landmarks: [
+          {
+            id: 'hr_1',
+            nameAr: 'بوابة المواهب',
+            nameEn: 'Talent Gate',
+            x: 255, y: 240,
+            lore: 'المحطة الأولى لانضمام الأعضاء الجدد؛ يتم فيها تحديد الاحتياج بدقة وتصفية المرشحين.',
+            question: 'ما هي الخطوة الأولى الصحيحة في عملية التوظيف؟',
+            options: ['نشر الإعلان فورًا', 'تحديد الاحتياج الوظيفي (Job Analysis)', 'إجراء المقابلة النهائية'],
+            correct: 1,
+            hint: 'قبل أن تبحث عن شخص، يجب أن تعرف ما الذي تحتاجه الوظيفة بدقة.'
+          },
+          {
+            id: 'hr_2',
+            nameAr: 'مركز التطوير',
+            nameEn: 'Growth Hub',
+            x: 475, y: 145,
+            lore: 'المجمع التدريبي الذي يرفع كفاءة الأعضاء ويساعد الجدد على الاندماج السريع في الفريق.',
+            question: 'ما الذي يساعد الأعضاء الجدد على التأقلم السريع؟',
+            options: ['تركهم يكتشفون وحدهم', 'التهيئة (Onboarding)', 'زيادة المهام من أول يوم'],
+            correct: 1,
+            hint: 'هي رحلة الاستقبال والتعريف بثقافة الفريق وأدوات العمل.'
+          },
+          {
+            id: 'hr_3',
+            nameAr: 'شبكة الثقافة',
+            nameEn: 'Culture Grid',
+            x: 660, y: 270,
+            lore: 'الشبكة التي تربط جميع الأعضاء ببعضهم وتحافظ على الروح الإيجابية داخل الكوكب.',
+            question: 'ما هو المفتاح الأساسي للحفاظ على الأعضاء المتميزين؟',
+            options: ['التقدير وبيئة العمل الداعمة', 'الاجتماعات الطويلة اليومية', 'تجاهل التغذية الراجعة'],
+            correct: 0,
+            hint: 'المتميزون يستمرون حيث يشعرون بالقيمة والدعم الحقيقي.'
+          }
+        ]
+      },
+      marketing: {
+        id: 'marketing',
+        nameEn: 'MARKETING CONTINENT',
+        nameAr: 'قارة التسويق',
+        primary: '#ff00aa',
+        secondary: '#3b82f6',
+        lore: 'محطة الإرسال الإبداعي للكوكب. هنا تُصنع الرسائل القوية، وتُبنى الهوية البصرية، وتتحول المشاهدات إلى نتائج حقيقية.',
+        shapePath: 'M120 135 L335 55 L645 78 L810 195 L745 360 L495 415 L235 385 L95 270 Z',
+        decorSvg: `
+          <g opacity="0.28" stroke="#ff00aa" stroke-width="1.5" fill="rgba(255,0,170,0.08)">
+            <polygon points="180,210 200,120 220,210" />
+            <rect x="615" y="100" width="75" height="42" rx="6" />
+          </g>`,
+        landmarks: [
+          {
+            id: 'mkt_1',
+            nameAr: 'برج البث',
+            nameEn: 'Signal Tower',
+            x: 245, y: 185,
+            lore: 'يبث الإشارات الإبداعية الأولى التي تلفت الأنظار وسط ضجيج الإنترنت.',
+            question: 'ما هو الهدف الأساسي للـ Hook في أول 3 ثوانٍ؟',
+            options: ['شرح كل التفاصيل التقنية', 'إيقاف التمرير وجذب الانتباه', 'إضافة أكبر عدد من الهاشتاجات'],
+            correct: 1,
+            hint: 'الـ Hook يعمل كالخطاف ليمنع المشاهد من تخطي المحتوى.'
+          },
+          {
+            id: 'mkt_2',
+            nameAr: 'ساحة الهوية',
+            nameEn: 'Brand Plaza',
+            x: 470, y: 265,
+            lore: 'المكان الذي تتشكل فيه شخصية العلامة التجارية وصوتها البصري المميز.',
+            question: 'ما الذي يجعل أي علامة تجارية (Brand) لا تُنسى؟',
+            options: ['تقليد المنافسين دائمًا', 'الاتساق والقيمة الفريدة', 'تغيير الألوان كل أسبوع'],
+            correct: 1,
+            hint: 'الجمهور يتذكر الهوية الواضحة الثابتة ذات القيمة الحقيقية.'
+          },
+          {
+            id: 'mkt_3',
+            nameAr: 'ميناء التحويل',
+            nameEn: 'Conversion Port',
+            x: 665, y: 180,
+            lore: 'الميناء الذي تتحول عنده المشاهدات والتفاعلات إلى قرارات وخطوات فعلية.',
+            question: 'إلى ماذا يرمز اختصار CTA في التسويق؟',
+            options: ['Creative Team Action', 'Call to Action (دعوة لاتخاذ إجراء)', 'Content Time Analysis'],
+            correct: 1,
+            hint: 'هو الزر أو الجملة التي تطلب من الجمهور خطوة واضحة الآن.'
+          }
+        ]
+      },
+      pr: {
+        id: 'pr',
+        nameEn: 'PR CONTINENT',
+        nameAr: 'قارة العلاقات العامة',
+        primary: '#c084fc',
+        secondary: '#ff00aa',
+        lore: 'واجهة كوكب الإيليترز أمام العالم. هنا تُحمى السمعة، وتُدار الأزمات بهدوء، وتُعقد الشراكات المؤثرة.',
+        shapePath: 'M105 215 L250 75 L540 55 L785 110 L820 265 L695 395 L385 410 L145 345 Z',
+        decorSvg: `
+          <g opacity="0.28" stroke="#c084fc" stroke-width="1.5" fill="none">
+            <path d="M165 200 A 45 45 0 0 1 255 200" />
+            <ellipse cx="660" cy="265" rx="68" ry="38" stroke-dasharray="4 4" />
+          </g>`,
+        landmarks: [
+          {
+            id: 'pr_1',
+            nameAr: 'قبة السمعة',
+            nameEn: 'Reputation Dome',
+            x: 245, y: 215,
+            lore: 'القبة الحامية لصورة الكيان ومصداقيته أمام الجمهور والشركاء.',
+            question: 'ما هو الفرق الجوهري بين الـ PR والإعلانات المدفوعة؟',
+            options: ['الـ PR يبني مصداقية وثقة طويلة المدى', 'الـ PR يستخدم فقط في المبيعات السريعة', 'لا يوجد أي فرق بينهما'],
+            correct: 0,
+            hint: 'الإعلان يُشترى بالمال، أما العلاقات العامة فتُكتسب بالثقة.'
+          },
+          {
+            id: 'pr_2',
+            nameAr: 'رادار الأزمات',
+            nameEn: 'Crisis Radar',
+            x: 475, y: 145,
+            lore: 'رادار يرصد أي إشاعة أو تعليق سلبي مبكرًا للتعامل معه باحترافية.',
+            question: 'ما هو أفضل تصرف أولي عند حدوث أزمة علاقات عامة؟',
+            options: ['تجاهل الأمر تمامًا', 'الشفافية والرد السريع المدروس', 'الرد بانفعال على التعليقات'],
+            correct: 1,
+            hint: 'الوضوح والسرعة المنظمة يمنعان تضخم الشائعات.'
+          },
+          {
+            id: 'pr_3',
+            nameAr: 'مسرح الشراكات',
+            nameEn: 'Partnership Arena',
+            x: 660, y: 265,
+            lore: 'الساحة الكبرى التي تُعقد فيها الرعايات، التغطيات الإعلامية، والفعاليات الناجحة.',
+            question: 'ما الذي يجعل عرض الرعاية (Sponsor Pitch) ناجحًا؟',
+            options: ['إبراز القيمة المتبادلة (Mutual Value)', 'طلب التمويل دون ذكر العائد', 'إرسال رسالة طويلة ومكررة'],
+            correct: 0,
+            hint: 'الشريك يريد أن يعرف كيف سيستفيد هو أيضًا من التعاون.'
+          }
+        ]
+      }
+    };
+
+    // ============================================================
+    // 5. GAME STATE & TIMER
+    // ============================================================
+    let unlocked = new Set();
+    let currentContinent = null;
+    let currentLandmark = null;
+    let elapsedSeconds = 0;
+    let timerInterval = null;
+    let victoryShown = false;
+
+    function startTimer() {
+      if (timerInterval) return;
+      timerInterval = setInterval(() => {
+        elapsedSeconds++;
+        const m = String(Math.floor(elapsedSeconds / 60)).padStart(2, '0');
+        const s = String(elapsedSeconds % 60).padStart(2, '0');
+        const str = `${m}:${s}`;
+        const tEl = document.getElementById('timerDisplay');
+        if (tEl) tEl.textContent = str;
+        const vEl = document.getElementById('victoryTime');
+        if (vEl) vEl.textContent = `Time: ${str}`;
+      }, 1000);
+    }
+
+    // ============================================================
+    // 6. VIEW NAVIGATION
+    // ============================================================
+    function switchView(showId) {
+      ['landingView', 'worldMapView', 'continentView'].forEach(id => {
+        const el = document.getElementById(id);
+        if (id === showId) {
+          el.classList.remove('view-hidden');
+          el.classList.add('view-active');
+        } else {
+          el.classList.remove('view-active');
+          el.classList.add('view-hidden');
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    const ORBIT_PROFILE_KEY = 'eliters-orbit-profile-v1';
+    const GOOGLE_FORM_RESPONSE_URL =
+      'https://docs.google.com/forms/d/e/1FAIpQLSczORyOm7fpVdifNR_nBJuBBB7d5tVqgn_jZ7mAuHoSAtwoPA/formResponse';
+    const LANGUAGE_KEY = 'eliters-language-v1';
+    let orbitStep = 1;
+    let orbitSubmitting = false;
+
+    const UI_COPY = {
+      ar: {
+        pageTitle: 'Planet of the Eliters | خريطة كوكب الإيليترز التفاعلية',
+        subtitle: 'خريطة كوكب الإيليترز التفاعلية',
+        progressLabel: 'تقدم الاستكشاف',
+        signIn: 'تسجيل الدخول',
+        welcome: 'مرحبًا بك في Elite Accountants',
+        welcomeDescription: 'سجّل بياناتك للانضمام إلى Orbit 27، وخليك جاهزًا لاستكشاف المعالم الـ12 داخل الكوكب.',
+        start: 'ابدأ التسجيل',
+        step1: 'بياناتك',
+        step2: 'اختيار القارة',
+        step3: 'التوقعات والتقييم',
+        fullName: 'الإسم الثلاثي',
+        university: 'الجامعة',
+        universityPlaceholder: 'اختَر الجامعة',
+        other: 'أخرى',
+        otherUniversity: 'اسم الجامعة',
+        faculty: 'الكلية',
+        facultyPlaceholder: 'مثال: التجارة',
+        year: 'السنة الدراسية',
+        choose: 'اختيار',
+        phone: 'رقم الموبايل (واتساب)',
+        email: 'البريد الإلكتروني',
+        continent: 'حابب تستكشف قارة إيه؟',
+        why: 'ليه اختارت القارة دي؟',
+        rating: 'تقييم معلوماتك عن القارة',
+        expectation: 'إيه اللي متوقع تطلع به من الكامب؟',
+        linkedin: 'حساب لينكد إن (اختياري)',
+        questions: 'أي أسئلة؟',
+        previous: 'السابق',
+        next: 'التالي',
+        submit: 'إرسال التسجيل',
+        submitting: 'جارٍ إرسال التسجيل...',
+        successTitle: 'تم استلام تسجيلك',
+        successCopy: 'أهلاً بك في Orbit 27. تم استلام بياناتك، وبيتم مراجعتها بواسطة فريق Elite Accountants.',
+        enterPlanet: 'ادخل الكوكب',
+        enterMap: 'ادخل الخريطة التفاعلية',
+        landingTitle: 'PLANET OF THE ELITERS',
+        landingSubtitle: 'كوكب الإيليترز',
+        landingDescription: 'استكشف 4 قارات متكاملة و12 معلمًا مضيئًا، وأثبت جدارتك لتحصل على وسام مستكشف الكوكب.',
+        exploreHint: 'اضغط على أي قارة لعمل تكبير واستكشاف معالمها الثلاثة',
+        showPlanet: 'عرض الكوكب',
+        backToMap: 'العودة لخريطة الكوكب',
+        explore: 'استكشف',
+        opened: 'مفتوح',
+        progress: 'التقدم',
+        inProgress: 'قيد الاستكشاف',
+        signalOpened: 'تم فتح الإشارة',
+        challenge: 'تحدي فتح الإشارة',
+        correct: 'إجابة صحيحة! تم فتح المعلم بنجاح.',
+        wrong: 'إجابة غير صحيحة',
+        hint: 'تلميح',
+        victoryTitle: 'وسام مستكشف كوكب الإيليترز',
+        badgeNameLabel: 'اكتب اسمك ليظهر على الوسام:',
+        restart: 'إعادة الرحلة',
+        continue: 'متابعة الاستكشاف'
+      },
+      en: {
+        pageTitle: 'Planet of the Eliters | Interactive Lore Map',
+        subtitle: 'Interactive Planet of the Eliters Map',
+        progressLabel: 'Exploration Progress',
+        signIn: 'Sign in',
+        welcome: 'Welcome to Elite Accountants',
+        welcomeDescription: 'Register for Orbit 27 and get ready to explore the 12 landmarks across the planet.',
+        start: 'Start Registration',
+        step1: 'Your Details',
+        step2: 'Choose a Continent',
+        step3: 'Expectations & Rating',
+        fullName: 'Full Name',
+        university: 'University',
+        universityPlaceholder: 'Choose a university',
+        other: 'Other',
+        otherUniversity: 'University Name',
+        faculty: 'Faculty',
+        facultyPlaceholder: 'Example: Faculty of Commerce',
+        year: 'Study Year',
+        choose: 'Choose',
+        phone: 'WhatsApp Phone Number',
+        email: 'Email',
+        continent: 'Which continent would you like to explore?',
+        why: 'Why did you choose this continent?',
+        rating: 'How would you rate your knowledge of this continent?',
+        expectation: 'What do you expect to gain from the camp?',
+        linkedin: 'LinkedIn profile (optional)',
+        questions: 'Any questions?',
+        previous: 'Previous',
+        next: 'Next',
+        submit: 'Submit Registration',
+        submitting: 'Submitting...',
+        successTitle: 'Your registration was received',
+        successCopy: 'Welcome to Orbit 27. Your details have been received and will be reviewed by the Elite Accountants team.',
+        enterPlanet: 'Enter the Planet',
+        enterMap: 'Enter the Interactive Map',
+        landingTitle: 'PLANET OF THE ELITERS',
+        landingSubtitle: 'Planet of the Eliters',
+        landingDescription: 'Explore 4 continents and 12 illuminated landmarks, prove your skills, and earn the Planet Explorer badge.',
+        exploreHint: 'Select a continent to zoom in and explore its three landmarks',
+        showPlanet: 'Show Planet',
+        backToMap: 'Back to the Planet Map',
+        explore: 'Explore',
+        opened: 'Opened',
+        progress: 'Progress',
+        inProgress: 'Exploring',
+        signalOpened: 'Signal opened',
+        challenge: 'Landmark Challenge',
+        correct: 'Correct! The landmark has been unlocked.',
+        wrong: 'Incorrect answer',
+        hint: 'Hint',
+        victoryTitle: 'Planet of the Eliters Explorer Badge',
+        badgeNameLabel: 'Enter your name to appear on the badge:',
+        restart: 'Restart Journey',
+        continue: 'Continue Exploring'
+      }
+    };
+
+    let currentLanguage = localStorage.getItem(LANGUAGE_KEY) === 'en' ? 'en' : 'ar';
+
+    function toggleLanguage() {
+      setLanguage(currentLanguage === 'ar' ? 'en' : 'ar');
+    }
+
+    function setLanguageLegacy(language) {
+      currentLanguage = language;
+      localStorage.setItem(LANGUAGE_KEY, language);
+      const copy = UI_COPY[language];
+      document.documentElement.lang = language;
+      document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
+      document.title = copy.pageTitle;
+      window.document.getElementById('languageToggleText').textContent = language === 'ar' ? 'EN' : 'AR';
+      window.document.getElementById('languageToggle').setAttribute('aria-label', language === 'ar' ? 'Switch to English' : 'التبديل إلى العربية');
+      document.getElementByById('languageToggle').title = language === 'ar' ? 'Switch to English' : 'التبديل إلى العربية';
+
+      const textMap = {
+        subtitle: 'subtitle',
+        progressLabel: 'progressLabel',
+        headerUserName: 'signIn',
+        orbitWelcomeTitle: 'welcome',
+        orbitWelcomeDescription: 'welcomeDescription',
+        orbitStartButton: 'start',
+        orbitSuccessTitle: 'successTitle',
+        orbitSuccessCopy: 'successCopy',
+        orbitSuccessButton: 'enterPlanet',
+        victoryTitle: 'victoryTitle',
+        victoryBadgeTitle: 'victoryTitle',
+        badgeNameLabel: 'badgeNameLabel',
+        ratingLabel: 'rating',
+        signinStepText: 'step1',
+        signinStepTitle: 'step1',
+        signinPrev: 'previous',
+        signinNext: 'next',
+        submitSignIn: 'submit',
+        orbitSuccessTitle: 'successTitle',
+        orbitSuccessCopy: 'successCopy',
+        orbitSuccessButton: 'enterPlanet',
+        backToWorldMapText: 'backToMap',
+        landmarkChallengeTitle: 'challenge',
+        restartGameText: 'restart',
+        continueExploringText: 'continue'
+      };
+      for (const [id, key] of Object.entries(textMap)) {
+        const element = window.document.getElementById(id);
+        if (element && key) element.textContent = key === 'subtitle' ? copy.subtitle : copy[key];
+      }
+      if (!localStorage.getItem(ORBIT_PROFILE_KEY)) {
+        document.getElementById('headerUserName').textContent = copy.signIn;
+      }
+      const quickNames = language === 'ar'
+        ? ['قارة الحسابات', 'الموارد البشرية', 'قارة التسويق', 'العلاقات العامة']
+        : ['Accounting', 'Human Resources', 'Marketing', 'Public Relations'];
+      ['quickAccountingName', 'quickHrName', 'quickMarketingName', 'quickPrName'].forEach((id, index) => {
+        const element = document.getElementById(id);
+        if (element) element.textContent = quickNames[index];
+      });
+      ['mapAccountingName', 'mapHrName', 'mapMarketingName', 'mapPrName'].forEach((id, index) => {
+        const element = document.getElementById(id);
+        if (element) element.textContent = quickNames[index];
+      });
+      document.getElementById('victoryTitle').textContent = language === 'ar' ? 'مبروك! أتممت الرحلة' : 'Congratulations! Journey Complete';
+      document.getElementById('victoryBadgeTitle').textContent = language === 'ar' ? 'وسام مستكشف كوكب الإيليترز' : 'Planet of the Eliters Explorer Badge';
+      if (document.querySelector('#mainHeader [id="progressText"]')) {
+        const label = document.querySelector('#mainHeader .text-cyan-300.font-semibold');
+        if (label) label.textContent = copy.progressLabel;
+      }
+      const enterMapText = document.getElementById('enterMapText');
+      if (enterMapText) enterMapText.textContent = copy.enterMap;
+      const worldHint = document.getElementById('worldMapHint');
+      if (worldHint) {
+        worldHint.innerHTML = `<span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>${copy.exploreHint}`;
+      }
+      const showPlanet = document.getElementById('showPlanetButton');
+      if (showPlanet) showPlanet.textContent = copy.showPlanet;
+      const backArrow = document.getElementById('backArrow');
+      if (backArrow) backArrow.textContent = language === 'ar' ? '←' : '→';
+
+      applyFormLanguage(copy);
+      applyDynamicLanguage();
+    }
+
+    function setLanguage(language) {
+      currentLanguage = language;
+      localStorage.setItem(LANGUAGE_KEY, language);
+      const copy = UI_COPY[language];
+      const dom = window.document;
+      dom.documentElement.lang = language;
+      dom.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
+      dom.title = copy.pageTitle;
+      dom.getElementById('languageToggleText').textContent = language === 'ar' ? 'EN' : 'AR';
+      dom.getElementById('languageToggle').setAttribute('aria-label', language === 'ar' ? 'Switch to English' : 'التبديل إلى العربية');
+
+      const textMap = {
+        subtitle: 'subtitle', progressLabel: 'progressLabel',
+        landingTitle: 'landingTitle', landingSubtitle: 'landingSubtitle', landingDescription: 'landingDescription',
+        orbitWelcomeTitle: 'welcome', orbitWelcomeDescription: 'welcomeDescription',
+        orbitStartButton: 'start', signinStepText: 'step1', signinStepTitle: 'step1',
+        signinPrev: 'previous', signinNext: 'next', submitSignIn: 'submit',
+        orbitSuccessTitle: 'successTitle', orbitSuccessCopy: 'successCopy', orbitSuccessButton: 'enterPlanet',
+        backToWorldMapText: 'backToMap', landmarkChallengeTitle: 'challenge',
+        restartGameText: 'restart', continueExploringText: 'continue',
+        badgeNameLabel: 'badgeNameLabel', ratingLabel: 'rating'
+      };
+      for (const [id, key] of Object.entries(textMap)) {
+        const element = dom.getElementById(id);
+        if (element) element.textContent = key === 'subtitle' ? copy.subtitle : copy[key];
+      }
+
+      if (!localStorage.getItem(ORBIT_PROFILE_KEY)) dom.getElementById('headerUserName').textContent = copy.signIn;
+      const quickNames = language === 'ar'
+        ? ['قارة الحسابات', 'الموارد البشرية', 'قارة التسويق', 'العلاقات العامة']
+        : ['Accounting', 'Human Resources', 'Marketing', 'Public Relations'];
+      ['quickAccountingName', 'quickHrName', 'quickMarketingName', 'quickPrName'].forEach((id, index) => {
+        const element = dom.getElementById(id);
+        if (element) element.textContent = quickNames[index];
+      });
+      ['mapAccountingName', 'mapHrName', 'mapMarketingName', 'mapPrName'].forEach((id, index) => {
+        const element = dom.getElementById(id);
+        if (element) element.textContent = quickNames[index];
+      });
+      const welcomeStepLabels = language === 'ar'
+        ? ['بياناتك', 'اختيار القارة', 'التوقعات والتقييم']
+        : ['Your Details', 'Choose a Continent', 'Expectations & Rating'];
+      const welcomeSteps = dom.querySelectorAll('#orbitWelcomeSteps li');
+      welcomeSteps.forEach((item, index) => {
+        const label = item.querySelector('span:last-child');
+        if (label) label.textContent = welcomeStepLabels[index];
+      });
+      dom.getElementById('enterMapText').textContent = copy.enterMap;
+      dom.getElementById('showPlanetButton').textContent = copy.showPlanet;
+      dom.getElementById('backArrow').textContent = language === 'ar' ? '←' : '→';
+      dom.getElementById('victoryTitle').textContent = language === 'ar' ? 'مبروك! أتممت الرحلة' : 'Congratulations! Journey Complete';
+      dom.getElementById('victoryBadgeTitle').textContent = language === 'ar' ? 'وسام مستكشف كوكب الإيليترز' : 'Planet of the Eliters Explorer Badge';
+      const worldHint = dom.getElementById('worldMapHint');
+      if (worldHint) worldHint.innerHTML = `<span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>${copy.exploreHint}`;
+
+      applyFormLanguage(copy);
+      applyDynamicLanguage();
+    }
+
+    function applyFormLanguage(copy) {
+      const selectors = [
+        ['#signinStep1 label:nth-of-type(1)', 'fullName'], ['#signinStep1 label:nth-of-type(2)', 'university'],
+        ['#otherUniversityLabel', 'otherUniversity'], ['#signinStep1 label:nth-of-type(4)', 'faculty'],
+        ['#signinStep1 label:nth-of-type(5)', 'year'], ['#signinStep2 label:nth-of-type(1)', 'phone'],
+        ['#signinStep2 label:nth-of-type(2)', 'email'], ['#signinStep2 label:nth-of-type(3)', 'continent'],
+        ['#signinStep2 label:nth-of-type(4)', 'why'], ['#signinStep3 label:nth-of-type(1)', 'expectation'],
+        ['#signinStep3 label:nth-of-type(2)', 'linkedin'], ['#signinStep3 label:nth-of-type(3)', 'questions']
+      ];
+      for (const [selector, key] of selectors) {
+        const label = document.querySelector(selector);
+        if (!label) continue;
+        const firstText = label.childNodes[0];
+        if (firstText && firstText.nodeType === 3) firstText.textContent = `${copy[key]}${key === 'linkedin' || key === 'questions' ? '' : ' *'} `;
+      }
+      const universitySelect = document.querySelector('[name="university"]');
+      if (universitySelect) {
+        const custom = universitySelect.closest('[data-custom-select]');
+        if (custom) custom.dataset.placeholderAr = copy.universityPlaceholder;
+      }
+      document.querySelector('[name="fullName"]')?.setAttribute('placeholder', currentLanguage === 'ar' ? 'اكتب اسمك الثلاثي' : 'Enter your full name');
+      document.querySelector('[name="faculty"]')?.setAttribute('placeholder', copy.facultyPlaceholder);
+      document.querySelector('[name="phone"]')?.setAttribute('placeholder', currentLanguage === 'ar' ? '01xxxxxxxxx' : '+20 1xxxxxxxxx');
+      document.querySelector('[name="why"]')?.setAttribute('placeholder', currentLanguage === 'ar' ? 'اكتب السبب بإيجاز' : 'Briefly explain your reason');
+      document.querySelector('[name="expectation"]')?.setAttribute('placeholder', currentLanguage === 'ar' ? 'اكتب توقعاتك' : 'Describe your expectations');
+      document.querySelector('[name="questions"]')?.setAttribute('placeholder', currentLanguage === 'ar' ? 'اسألنا أي حاجة' : 'Ask us anything');
+      document.querySelector('[name="email"]')?.setAttribute('placeholder', 'name@example.com');
+      document.querySelector('[name="linkedin"]')?.setAttribute('placeholder', 'https://linkedin.com/in/...');
+      const errorMessages = currentLanguage === 'ar'
+        ? ['اكتب الإسم الثلاثي.', 'اختار الجامعة.', 'اكتب اسم الجامعة.', 'اكتب اسم الكلية.', 'اختار السنة الدراسية.', 'اكتب رقم واتساب صحيح.', 'اكتب ميلًا صحيحًا.', 'اختار القارة اللي حابب تستكشفها.', 'اكتب سبب اختيارك للقارة.', 'اختار تقييمًا من 1 إلى 5.', 'اكتب توقعاتك من الكامب.']
+        : ['Enter your full name.', 'Choose a university.', 'Enter the university name.', 'Enter your faculty.', 'Choose a study year.', 'Enter a valid WhatsApp number.', 'Enter a valid email address.', 'Choose a continent.', 'Explain why you chose this continent.', 'Choose a rating from 1 to 5.', 'Describe your camp expectations.'];
+      document.querySelectorAll('.field-error-copy').forEach((element, index) => {
+        if (errorMessages[index]) element.textContent = errorMessages[index];
+      });
+    }
+
+    function applyDynamicLanguage() {
+      initCustomSelects();
+      const registration = document.getElementById('orbitRegistration');
+      if (registration && !registration.classList.contains('hidden')) showOrbitStep(orbitStep);
+      if (typeof updateAllProgressUI === 'function') updateAllProgressUI();
+      if (typeof renderCloseUp === 'function' && typeof currentContinent !== 'undefined' && currentContinent) renderCloseUp(currentContinent);
+      if (typeof openLandmark === 'function' && typeof currentLandmark !== 'undefined' && currentLandmark) openLandmark(currentLandmark.id);
+    }
+
+    function toggleOtherUniversity(value) {
+      const label = document.getElementById('otherUniversityLabel');
+      const input = document.getElementById('otherUniversityInput');
+      const isOther = value === '__other_option__';
+      label.classList.toggle('hidden', !isOther);
+      input.required = isOther;
+      if (!isOther) input.value = '';
+    }
+
+    function setCustomSelectValue(custom, value, updateUi = true) {
+      const input = custom.querySelector('input[type="hidden"]');
+      const trigger = custom.querySelector('.custom-select-trigger');
+      const valueLabel = custom.querySelector('.custom-select-value');
+      const options = custom._customOptions
+        ? [...custom._customOptions]
+        : [...custom.querySelectorAll('.custom-select-option')];
+      const option = options.find(item => item.dataset.value === value);
+      if (input) input.value = value || '';
+      options.forEach(item => {
+        item.classList.toggle('selected', item.dataset.value === value);
+        item.setAttribute('aria-selected', item.dataset.value === value ? 'true' : 'false');
+      });
+      if (option) {
+        const arLabel = option.dataset.labelAr || option.dataset.labelEn || option.textContent || '';
+        const enLabel = option.dataset.labelEn || option.dataset.labelAr || option.textContent || '';
+        option.dataset.selectedLabel = currentLanguage === 'ar' ? arLabel : enLabel;
+        if (valueLabel) valueLabel.textContent = option.dataset.selectedLabel;
+        trigger?.classList.remove('placeholder');
+        trigger?.setAttribute('aria-label', `${custom.dataset.name || 'Selection'}: ${option.dataset.selectedLabel}`);
+      } else {
+        const placeholder = currentLanguage === 'ar'
+          ? (custom.dataset.placeholderAr || '')
+          : (custom.dataset.placeholderEn || custom.dataset.placeholderAr || '');
+        if (valueLabel) valueLabel.textContent = placeholder;
+        trigger.classList.add('placeholder');
+      }
+      custom.classList.remove('error');
+      if (custom.dataset.name === 'university') toggleOtherUniversity(value);
+    }
+
+    function refreshCustomSelectLanguage(custom) {
+      const placeholder = currentLanguage === 'ar'
+        ? (custom.dataset.placeholderAr || '')
+        : (custom.dataset.placeholderEn || custom.dataset.placeholderAr || '');
+      const input = custom.querySelector('input[type="hidden"]');
+      if (!input.value) {
+        custom.querySelector('.custom-select-value').textContent = placeholder;
+        custom.querySelector('.custom-select-trigger').classList.add('placeholder');
+      }
+      custom.querySelectorAll('.custom-select-option').forEach(option => {
+        if (option.dataset.labelAr || option.dataset.labelEn) {
+          option.textContent = currentLanguage === 'ar'
+            ? (option.dataset.labelAr || option.dataset.labelEn)
+            : (option.dataset.labelEn || option.dataset.labelAr);
+        }
+      });
+      setCustomSelectValue(custom, input.value || '');
+    }
+
+    function positionCustomMenu(custom) {
+      const trigger = custom.querySelector('.custom-select-trigger');
+      const menu = custom.querySelector('.custom-select-menu')
+        || document.querySelector('.custom-select-menu.fixed-position');
+      if (!custom.classList.contains('open') || !trigger || !menu) return;
+
+      const rect = trigger.getBoundingClientRect();
+      const naturalHeight = menu.scrollHeight || 220;
+      const gap = 6;
+      const edge = 8;
+      const downSpace = window.innerHeight - rect.bottom - edge - gap;
+      const upSpace = rect.top - edge - gap;
+      const openUp = downSpace < Math.min(naturalHeight, 220) && upSpace > downSpace;
+      const availableHeight = Math.max(120, openUp ? upSpace : downSpace);
+      const menuHeight = Math.min(naturalHeight, 220, availableHeight);
+      const left = Math.max(edge, Math.min(rect.left, window.innerWidth - rect.width - edge));
+      const top = openUp
+        ? Math.max(edge, rect.top - menuHeight - gap)
+        : Math.max(edge, rect.bottom + gap);
+
+      menu.classList.add('fixed-position');
+      menu.style.left = `${left + window.scrollX}px`;
+      menu.style.top = `${Math.min(top, window.innerHeight - menuHeight - edge) + window.scrollY}px`;
+      menu.style.width = `${rect.width}px`;
+      menu.style.maxHeight = `${menuHeight}px`;
+    }
+
+    function initCustomSelects() {
+      document.querySelectorAll('[data-custom-select]').forEach(custom => {
+        if (custom.dataset.initialized === 'true') {
+          refreshCustomSelectLanguage(custom);
+          return;
+        }
+        custom.dataset.initialized = 'true';
+        const trigger = custom.querySelector('.custom-select-trigger');
+        const menu = custom.querySelector('.custom-select-menu');
+        const options = [...custom.querySelectorAll('.custom-select-option')];
+        custom._customOptions = options;
+        const openMenu = () => {
+          document.querySelectorAll('[data-custom-select].open').forEach(other => {
+            if (other !== custom) {
+              other.classList.remove('open');
+              other.querySelector('.custom-select-trigger').setAttribute('aria-expanded', 'false');
+              const otherMenu = other.querySelector('.custom-select-menu');
+              otherMenu.classList.remove('fixed-position');
+              other.appendChild(otherMenu);
+            }
+          });
+          document.body.appendChild(menu);
+          menu.classList.add('fixed-position');
+          custom.classList.add('open');
+          trigger.setAttribute('aria-expanded', 'true');
+          positionCustomMenu(custom);
+        };
+        const closeMenu = (restoreFocus = false) => {
+          custom.classList.remove('open');
+          menu.classList.remove('fixed-position');
+          custom.appendChild(menu);
+          menu.style.removeProperty('left');
+          menu.style.removeProperty('top');
+          menu.style.removeProperty('width');
+          menu.style.removeProperty('max-height');
+          trigger.setAttribute('aria-expanded', 'false');
+          if (restoreFocus) trigger.focus();
+        };
+
+        trigger.addEventListener('click', () => {
+          if (custom.classList.contains('open')) closeMenu();
+          else openMenu();
+        });
+        trigger.addEventListener('keydown', event => {
+          if (event.key === 'Enter' || event.key === ' ' || event.key === 'ArrowDown') {
+            event.preventDefault();
+            openMenu();
+            options.find(option => !option.classList.contains('selected'))?.focus();
+          } else if (event.key === 'Escape') {
+            closeMenu(true);
+          }
+        });
+        options.forEach((option, index) => {
+          option.addEventListener('click', () => {
+            setCustomSelectValue(custom, option.dataset.value);
+            closeMenu(true);
+          });
+          option.addEventListener('keydown', event => {
+            if (event.key === 'Escape') {
+              closeMenu(true);
+            } else if (event.key === 'ArrowDown') {
+              event.preventDefault();
+              options[Math.min(index + 1, options.length - 1)].focus();
+            } else if (event.key === 'ArrowUp') {
+              event.preventDefault();
+              options[Math.max(index - 1, 0)].focus();
+            } else if (event.key === 'Enter' || event.key === ' ') {
+              event.preventDefault();
+              option.click();
+            }
+          });
+        });
+        menu.addEventListener('keydown', event => {
+          if (event.key === 'Escape') closeMenu(true);
+        });
+        refreshCustomSelectLanguage(custom);
+      });
+    }
+
+    document.addEventListener('click', event => {
+      if (event.target.closest('[data-custom-select]')) return;
+      document.querySelectorAll('[data-custom-select].open').forEach(custom => {
+        custom.classList.remove('open');
+        custom.querySelector('.custom-select-trigger').setAttribute('aria-expanded', 'false');
+        const menu = document.querySelector('.custom-select-menu.fixed-position');
+        if (menu) {
+          menu.classList.remove('fixed-position');
+          custom.appendChild(menu);
+        }
+        menu.style.removeProperty('left');
+        menu.style.removeProperty('top');
+        menu.style.removeProperty('width');
+        menu.style.removeProperty('max-height');
+      });
+    });
+
+    window.addEventListener('resize', () => {
+      document.querySelectorAll('[data-custom-select].open').forEach(positionCustomMenu);
+    });
+    document.querySelector('.signin-card')?.addEventListener('scroll', () => {
+      document.querySelectorAll('[data-custom-select].open').forEach(positionCustomMenu);
+    }, { passive: true });
+
+    function openSignIn() {
+      sfx.click();
+      document.getElementById('orbitSignIn').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      const closeButton = document.getElementById('closeSignIn');
+      const hasProfile = !!localStorage.getItem(ORBIT_PROFILE_KEY);
+      closeButton.classList.toggle('hidden', !hasProfile);
+      if (hasProfile) startOrbitRegistration();
+      else showOrbitWelcome();
+    }
+
+    function closeSignIn() {
+      document.getElementById('orbitSignIn').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function showOrbitWelcome() {
+      document.getElementById('orbitWelcome').classList.remove('hidden');
+      document.getElementById('orbitRegistration').classList.add('hidden');
+      document.getElementById('orbitSuccess').classList.add('hidden');
+    }
+
+    function startOrbitRegistration() {
+      sfx.click();
+      orbitStep = 1;
+      document.getElementById('orbitWelcome').classList.add('hidden');
+      document.getElementById('orbitRegistration').classList.remove('hidden');
+      document.getElementById('orbitSuccess').classList.add('hidden');
+      showOrbitStep(1);
+    }
+
+    function showOrbitStep(step) {
+      orbitStep = step;
+      [1, 2, 3].forEach(number => {
+        document.getElementById(`signinStep${number}`).classList.toggle('active', number === step);
+      });
+      const titles = currentLanguage === 'ar'
+        ? ['بياناتك', 'اختيار القارة', 'التوقعات والتقييم']
+        : ['Your Details', 'Choose a Continent', 'Expectations & Rating'];
+      const stepperLabels = currentLanguage === 'ar'
+        ? ['بياناتك', 'اختيار القارة', 'التوقعات والتقييم']
+        : ['Your Details', 'Choose a Continent', 'Expectations & Rating'];
+      document.querySelectorAll('.signin-stepper-item').forEach((item, index) => {
+        const number = index + 1;
+        item.classList.toggle('current', number === step);
+        item.classList.toggle('completed', number < step);
+        item.classList.toggle('upcoming', number > step);
+        if (number === step) item.setAttribute('aria-current', 'step');
+        else item.removeAttribute('aria-current');
+        const label = item.querySelector('.signin-stepper-label');
+        if (label) label.textContent = stepperLabels[index];
+        const circle = item.querySelector('.signin-stepper-circle');
+        if (circle) circle.textContent = number < step ? '✓' : String(number);
+      });
+      document.getElementById('signinStepText').textContent = currentLanguage === 'ar'
+        ? `الخطوة ${step} من 3`
+        : `Step ${step} of 3`;
+      document.getElementById('signinStepTitle').textContent = titles[step - 1];
+      document.getElementById('signinProgress').style.width = `${step * 33.333}%`;
+      document.getElementById('signinPrev').disabled = step === 1;
+      document.getElementById('signinNext').classList.toggle('hidden', step === 3);
+      document.getElementById('submitSignIn').classList.toggle('hidden', step !== 3);
+      document.getElementById('submitSignIn').classList.toggle('col-span-2', step === 3);
+      document.getElementById('signinSubmitError').classList.add('hidden');
+      document.querySelector('.signin-card').scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function validateOrbitStep(step) {
+      const container = document.getElementById(`signinStep${step}`);
+      let valid = true;
+      container.querySelectorAll('[data-custom-select][data-required="true"]').forEach(custom => {
+        const input = custom.querySelector('input[type="hidden"]');
+        const trigger = custom.querySelector('.custom-select-trigger');
+        const fieldValid = Boolean(input && input.value);
+        if (!fieldValid) valid = false;
+        custom.classList.toggle('error', !fieldValid);
+        trigger.setAttribute('aria-invalid', fieldValid ? 'false' : 'true');
+        const error = custom.parentElement.querySelector('.field-error-copy');
+        if (error) error.classList.toggle('hidden', fieldValid);
+      });
+      container.querySelectorAll('[required]').forEach(field => {
+        let fieldValid = field.checkValidity();
+        if (field.type === 'radio') {
+          fieldValid = !!container.querySelector(`input[name="${field.name}"]:checked`);
+        }
+        if (!fieldValid) valid = false;
+        if (field.type === 'radio') {
+          const error = container.querySelector('.field-error-copy');
+          if (error) error.classList.toggle('hidden', fieldValid);
+          container.querySelectorAll(`input[name="${field.name}"] + span`).forEach(span => {
+            span.classList.toggle('!border-rose-400/60', !fieldValid);
+          });
+          return;
+        }
+        field.classList.toggle('signin-field-error', !fieldValid);
+        const error = field.parentElement.querySelector('.field-error-copy');
+        if (error) error.classList.toggle('hidden', fieldValid);
+      });
+      if (valid) container.querySelectorAll('.field-error-copy').forEach(error => error.classList.add('hidden'));
+      return valid;
+    }
+
+    function nextOrbitStep() {
+      if (!validateOrbitStep(orbitStep)) {
+        document.getElementById(`signinStep${orbitStep}`).querySelector('.signin-field-error, input:invalid')?.focus();
+        return;
+      }
+      showOrbitStep(Math.min(3, orbitStep + 1));
+    }
+
+    function previousOrbitStep() {
+      if (orbitStep > 1) showOrbitStep(orbitStep - 1);
+    }
+
+    function saveOrbitProfile(form) {
+      const data = Object.fromEntries(new FormData(form).entries());
+      localStorage.setItem(ORBIT_PROFILE_KEY, JSON.stringify(data));
+      document.getElementById('headerUserName').textContent = data.fullName || UI_COPY[currentLanguage].signIn;
+      document.getElementById('badgePlayerName').textContent = data.fullName || 'Eliter Explorer';
+      document.getElementById('playerNameInput').value = data.fullName || '';
+    }
+
+    async function submitOrbitSignIn(event) {
+      event.preventDefault();
+      const form = event.currentTarget;
+      if (orbitSubmitting) return;
+      if (!validateOrbitStep(1) || !validateOrbitStep(2) || !validateOrbitStep(3)) {
+        for (const step of [1, 2, 3]) {
+          if (!validateOrbitStep(step)) {
+            showOrbitStep(step);
+            break;
+          }
+        }
+        return;
+      }
+
+      const data = Object.fromEntries(new FormData(form).entries());
+      const university = data.university === '__other_option__'
+        ? (data.otherUniversity || '').trim()
+        : data.university;
+      if (!university) {
+        document.getElementById('otherUniversityInput').focus();
+        return;
+      }
+
+      const submitButton = document.getElementById('submitSignIn');
+      const errorBox = document.getElementById('signinSubmitError');
+      orbitSubmitting = true;
+      submitButton.disabled = true;
+      submitButton.textContent = UI_COPY[currentLanguage].submitting;
+      errorBox.classList.add('hidden');
+
+      const responseForm = document.createElement('form');
+      responseForm.method = 'POST';
+      responseForm.action = GOOGLE_FORM_RESPONSE_URL;
+      responseForm.target = 'orbitFormTarget';
+      responseForm.style.display = 'none';
+
+      const values = {
+        'entry.1862667361': data.fullName || '',
+        'entry.535611276': data.faculty || '',
+        'entry.934273504': data.year || '',
+        'entry.2115542723': data.phone || '',
+        'entry.1098065867': data.email || '',
+        'entry.1081088861': data.continent || '',
+        'entry.1437111033': data.why || '',
+        'entry.1296979372': data.rating || '',
+        'entry.95741354': data.expectation || '',
+        'entry.1349432660': data.linkedin || '',
+        'entry.607393842': data.questions || '',
+        'fvv': '1',
+        'draftResponse': '[]',
+        'pageHistory': '0'
+      };
+
+      if (data.university === '__other_option__') {
+        values['entry.338029495'] = '__other_option__';
+        values['entry.338029495.other_option'] = university;
+      } else {
+        values['entry.338029495'] = university;
+      }
+
+      Object.entries(values).forEach(([name, value]) => {
+        const input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = name;
+        input.value = value;
+        responseForm.appendChild(input);
+      });
+
+      document.body.appendChild(responseForm);
+      const iframe = document.getElementById('orbitFormTarget');
+      let submissionHandled = false;
+      let timeoutId = null;
+      const finishDirectSubmission = (didLoad) => {
+        if (submissionHandled) return;
+        submissionHandled = true;
+        if (!didLoad) {
+          orbitSubmitting = false;
+          submitButton.disabled = false;
+          submitButton.textContent = UI_COPY[currentLanguage].submit;
+          errorBox.textContent = 'تعذر تأكيد وصول التسجيل. تحقق من اتصالك بالإنترنت وحاول مرة أخرى.';
+          errorBox.classList.remove('hidden');
+          responseForm.remove();
+          return;
+        }
+        saveOrbitProfile(form);
+        document.getElementById('orbitRegistration').classList.add('hidden');
+        document.getElementById('orbitSuccess').classList.remove('hidden');
+        orbitSubmitting = false;
+        submitButton.disabled = false;
+        submitButton.textContent = UI_COPY[currentLanguage].submit;
+        responseForm.remove();
+      };
+
+      iframe.onload = () => {
+        if (timeoutId) window.clearTimeout(timeoutId);
+        finishDirectSubmission(true);
+      };
+      responseForm.submit();
+      timeoutId = window.setTimeout(() => finishDirectSubmission(false), 10000);
+    }
+
+    function finishOrbitRegistration() {
+      closeSignIn();
+      enterWorldMap();
+    }
+
+    function loadOrbitProfile() {
+      try {
+        const raw = localStorage.getItem(ORBIT_PROFILE_KEY);
+        if (!raw) return false;
+        const data = JSON.parse(raw);
+        const form = document.getElementById('orbitSignInForm');
+        for (const [key, value] of Object.entries(data)) {
+          const field = form.elements[key];
+          if (!field) continue;
+          if (field.length && field[0] && field[0].type === 'radio') {
+            Array.from(field).forEach(radio => { if (radio.value === value) radio.checked = true; });
+          } else {
+            field.value = value;
+          }
+        }
+        toggleOtherUniversity(data.university || '');
+        document.getElementById('headerUserName').textContent = data.fullName || UI_COPY[currentLanguage].signIn;
+        document.getElementById('badgePlayerName').textContent = data.fullName || 'Eliter Explorer';
+        document.getElementById('playerNameInput').value = data.fullName || '';
+        closeSignIn();
+        document.getElementById('closeSignIn').classList.remove('hidden');
+        return true;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    document.getElementById('orbitSignInForm').addEventListener('submit', submitOrbitSignIn);
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Escape') return;
+      if (!document.getElementById('landmarkModal').classList.contains('hidden')) closeLandmarkModal();
+      else if (!document.getElementById('victoryModal').classList.contains('hidden')) closeVictoryModal();
+      else if (!document.getElementById('orbitSignIn').classList.contains('hidden') && localStorage.getItem(ORBIT_PROFILE_KEY)) closeSignIn();
+    });
+    initCustomSelects();
+    loadOrbitProfile();
+    initCustomSelects();
+    setLanguage(currentLanguage);
+
+    function goToLanding() {
+      sfx.click();
+      currentContinent = null;
+      switchView('landingView');
+    }
+
+    function enterWorldMap() {
+      if (!localStorage.getItem(ORBIT_PROFILE_KEY)) {
+        openSignIn();
+        return;
+      }
+      initAudio();
+      sfx.zoom();
+      startTimer();
+      currentContinent = null;
+      switchView('worldMapView');
+    }
+
+    function openContinent(continentId) {
+      startTimer();
+      hideTooltip();
+      sfx.zoom();
+      currentContinent = continentId;
+      document.getElementById('bg-continent').style.backgroundImage = customImages[continentId] ? `url(${customImages[continentId]})` : 'none';
+      renderCloseUp(continentId);
+      switchView('continentView');
+    }
+
+    function backToWorldMap() {
+      sfx.click();
+      currentContinent = null;
+      switchView('worldMapView');
+      updateAllProgressUI();
+    }
+
+    // ============================================================
+    // 7. TOOLTIP HANDLERS
+    // ============================================================
+    function showTooltip(e, continentId) {
+      sfx.hover();
+      const c = WORLD_DATA[continentId];
+      const done = c.landmarks.filter(l => unlocked.has(l.id)).length;
+      const cc = CONTINENT_COPY[currentLanguage][continentId];
+      document.getElementById('tooltipTitleEn').textContent = c.nameEn;
+      document.getElementById('tooltipTitleAr').textContent = cc[0];
+      document.getElementById('tooltipProgress').textContent = currentLanguage === 'ar'
+        ? `التقدم: ${done} / 3 معالم`
+        : `Progress: ${done} / 3 landmarks`;
+      const tt = document.getElementById('mapTooltip');
+      tt.classList.remove('hidden');
+      moveTooltip(e);
+    }
+
+    function moveTooltip(e) {
+      const tt = document.getElementById('mapTooltip');
+      tt.style.insetInlineStart = Math.min(window.innerWidth - 200, e.clientX + 16) + 'px';
+      tt.style.insetInlineEnd = 'auto';
+      tt.style.top = Math.min(window.innerHeight - 90, e.clientY + 16) + 'px';
+    }
+
+    function hideTooltip() {
+      document.getElementById('mapTooltip').classList.add('hidden');
+    }
+
+    // ============================================================
+    // 8. RENDER CONTINENT CLOSE-UP VIEW
+    // ============================================================
+    function renderCloseUp(continentId) {
+      const c = WORLD_DATA[continentId];
+      const doneCount = c.landmarks.filter(l => unlocked.has(l.id)).length;
+      const cc = CONTINENT_COPY[currentLanguage][continentId];
+
+      document.getElementById('closeUpTitleEn').textContent = c.nameEn;
+      document.getElementById('closeUpTitleEn').style.color = c.primary;
+      document.getElementById('closeUpTitleAr').textContent = cc[0];
+      document.getElementById('closeUpLore').textContent = cc[1];
+      document.getElementById('closeUpBadge').textContent = `${doneCount} / 3 ${currentLanguage === 'ar' ? 'إشارات مفتوحة' : 'SIGNALS UNLOCKED'}`;
+
+      const svg = document.getElementById('closeUpSvg');
+      const [l1, l2, l3] = c.landmarks;
+      const hasCustomImg = Boolean(customImages[continentId]);
+
+      svg.innerHTML = `
+        <defs>
+          <radialGradient id="cuGrad" cx="50%" cy="50%" r="60%">
+            <stop offset="0%" stop-color="${c.primary}" stop-opacity="${hasCustomImg ? '0.12' : '0.28'}" />
+            <stop offset="100%" stop-color="${c.secondary}" stop-opacity="${hasCustomImg ? '0.04' : '0.08'}" />
+          </radialGradient>
+          <filter id="cuGlow" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="6" result="b" />
+            <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
+        </defs>
+
+        <!-- Tactical Grid inside Close-Up -->
+        <g stroke="${c.secondary}" stroke-width="1" opacity="0.12">
+          ${Array.from({ length: 18 }, (_, i) => `<line x1="${i * 55}" y1="0" x2="${i * 55}" y2="460" />`).join('')}
+          ${Array.from({ length: 9 }, (_, i) => `<line x1="0" y1="${i * 55}" x2="900" y2="${i * 55}" />`).join('')}
+        </g>
+
+        <!-- Continent Terrain Silhouette -->
+        <path d="${c.shapePath}" fill="url(#cuGrad)" stroke="${c.primary}" stroke-width="3" opacity="${hasCustomImg ? '0.5' : '1'}" filter="url(#cuGlow)" />
+
+        ${hasCustomImg ? '' : c.decorSvg}
+
+        <!-- Energy Connections Between the 3 Landmarks -->
+        <line x1="${l1.x}" y1="${l1.y}" x2="${l2.x}" y2="${l2.y}" stroke="${c.secondary}" stroke-width="2.5" class="energy-line-fast" opacity="0.75" />
+        <line x1="${l2.x}" y1="${l2.y}" x2="${l3.x}" y2="${l3.y}" stroke="${c.primary}" stroke-width="2.5" class="energy-line-fast" opacity="0.75" />
+        <line x1="${l1.x}" y1="${l1.y}" x2="${l3.x}" y2="${l3.y}" stroke="${c.secondary}" stroke-width="1.5" stroke-dasharray="6 6" opacity="0.35" />
+
+        <!-- Landmark Nodes -->
+        ${c.landmarks.map((lm, idx) => {
+          const isDone = unlocked.has(lm.id);
+          const color = isDone ? '#10b981' : c.primary;
+          const localized = landmarkText(lm.id);
+          const localizedName = localized ? localized[currentLanguage === 'ar' ? 0 : 1] : lm.nameAr;
+          return `
+            <g class="cursor-pointer" onclick="openLandmark('${lm.id}')" onmouseenter="sfx.hover()">
+              ${!isDone ? `<circle cx="${lm.x}" cy="${lm.y}" r="22" fill="none" stroke="${color}" stroke-width="2.5" class="node-pulse-ring" />` : ''}
+              <circle cx="${lm.x}" cy="${lm.y}" r="20" fill="#0b0a0a" stroke="${color}" stroke-width="3" filter="url(#cuGlow)" />
+              <text x="${lm.x}" y="${lm.y + 6}" text-anchor="middle" fill="${isDone ? '#34d399' : '#ffffff'}" font-family="Space Grotesk" font-weight="700" font-size="16">
+                ${isDone ? '✓' : idx + 1}
+              </text>
+              <rect x="${lm.x - 76}" y="${lm.y + 28}" width="152" height="38" rx="9" fill="rgba(11,10,18,0.92)" stroke="${color}" stroke-width="1.2" />
+              <text x="${lm.x}" y="${lm.y + 45}" text-anchor="middle" fill="#ffffff" font-family="Cairo" font-weight="700" font-size="12">${localizedName}</text>
+              <text x="${lm.x}" y="${lm.y + 59}" text-anchor="middle" fill="${color}" font-family="Space Grotesk" font-weight="600" font-size="9.5">${localized ? localized[1] : lm.nameEn}</text>
+            </g>
+          `;
+        }).join('')}
+      `;
+
+      // Render Accessible Buttons Row Below Map
+      const row = document.getElementById('landmarkButtonsRow');
+      row.innerHTML = c.landmarks.map((lm, idx) => {
+        const isDone = unlocked.has(lm.id);
+        const localized = landmarkText(lm.id);
+        const localizedName = localized ? localized[currentLanguage === 'ar' ? 0 : 1] : lm.nameAr;
+        return `
+          <button onclick="openLandmark('${lm.id}')" class="p-3 rounded-2xl border transition text-start flex items-center justify-between gap-2 ${
+            isDone
+              ? 'bg-emerald-500/10 border-emerald-400/40 hover:bg-emerald-500/20'
+              : 'bg-slate-900/80 border-white/15 hover:border-cyan-400/60 hover:bg-slate-800/80'
+          }">
+            <div>
+              <div class="text-sm font-bold text-white">${idx + 1}. ${localizedName}</div>
+              <div class="font-en text-[11px] text-slate-400">${localized ? localized[1] : lm.nameEn}</div>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-bold ${
+              isDone ? 'bg-emerald-500/20 text-emerald-300' : 'bg-cyan-500/15 text-cyan-300'
+            }">${isDone ? `${UI_COPY[currentLanguage].opened} ✓` : UI_COPY[currentLanguage].explore}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    // ============================================================
+    // 9. LANDMARK MODAL & QUIZ LOGIC
+    // ============================================================
+    function openLandmark(landmarkId) {
+      sfx.click();
+      const c = WORLD_DATA[currentContinent];
+      const lm = c.landmarks.find(item => item.id === landmarkId);
+      currentLandmark = lm;
+      const localized = landmarkText(lm.id);
+
+      const isDone = unlocked.has(lm.id);
+      document.getElementById('modalContinentTag').textContent = c.nameEn;
+      document.getElementById('modalStatusTag').textContent = isDone
+        ? `${UI_COPY[currentLanguage].signalOpened} ✓`
+        : UI_COPY[currentLanguage].inProgress;
+      document.getElementById('modalStatusTag').className = isDone
+        ? 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30'
+        : 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30';
+
+      document.getElementById('modalTitleAr').textContent = localized ? localized[0] : lm.nameAr;
+      document.getElementById('modalTitleEn').textContent = lm.nameEn;
+      document.getElementById('modalLore').textContent = localized ? localized[2] : lm.lore;
+      document.getElementById('modalQuestion').textContent = localized ? localized[3] : lm.question;
+
+      const fb = document.getElementById('modalFeedback');
+      fb.classList.add('hidden');
+      fb.textContent = '';
+
+      const opts = document.getElementById('modalOptions');
+      const localizedOptions = localized ? localized[4] : lm.options;
+      opts.innerHTML = localizedOptions.map((opt, idx) => `
+        <button onclick="submitAnswer(${idx})" class="w-full p-3 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-white/15 hover:border-cyan-400/60 text-start text-sm font-semibold text-slate-100 transition">
+          ${opt}
+        </button>
+      `).join('');
+
+      const modal = document.getElementById('landmarkModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeLandmarkModal() {
+      const modal = document.getElementById('landmarkModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function submitAnswer(index) {
+      if (!currentLandmark) return;
+      const card = document.getElementById('landmarkModalCard');
+      const fb = document.getElementById('modalFeedback');
+      fb.classList.remove('hidden');
+
+      if (index === currentLandmark.correct) {
+        sfx.correct();
+        unlocked.add(currentLandmark.id);
+        fb.className = 'p-3 rounded-xl text-xs sm:text-sm font-bold text-center bg-emerald-500/20 text-emerald-300 border border-emerald-400/40';
+        fb.textContent = `${UI_COPY[currentLanguage].correct} ✓`;
+        card.classList.remove('animate-success');
+        void card.offsetWidth;
+        card.classList.add('animate-success');
+
+        document.getElementById('modalStatusTag').textContent = `${UI_COPY[currentLanguage].signalOpened} ✓`;
+        document.getElementById('modalStatusTag').className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30';
+
+        updateAllProgressUI();
+        renderCloseUp(currentContinent);
+
+        setTimeout(() => {
+          closeLandmarkModal();
+          if (unlocked.size === 12 && !victoryShown) {
+            victoryShown = true;
+            sfx.fanfare();
+            openVictoryModal();
+          }
+        }, 850);
+      } else {
+        sfx.wrong();
+        fb.className = 'p-3 rounded-xl text-xs sm:text-sm font-bold text-center bg-rose-500/20 text-rose-300 border border-rose-400/40';
+        const localized = landmarkText(currentLandmark.id);
+        fb.textContent = `${UI_COPY[currentLanguage].wrong} — ${UI_COPY[currentLanguage].hint}: ${localized ? localized[5] : currentLandmark.hint}`;
+        card.classList.remove('animate-shake');
+        void card.offsetWidth;
+        card.classList.add('animate-shake');
+      }
+    }
+
+    // ============================================================
+    // 10. UPDATE PROGRESS & BADGES
+    // ============================================================
+    function updateAllProgressUI() {
+      const total = unlocked.size;
+      document.getElementById('progressText').textContent = `${total} / 12`;
+      document.getElementById('progressBar').style.width = `${(total / 12) * 100}%`;
+
+      Object.keys(WORLD_DATA).forEach(key => {
+        const c = WORLD_DATA[key];
+        const done = c.landmarks.filter(l => unlocked.has(l.id)).length;
+        const mapEl = document.getElementById(`map-prog-${key}`);
+        if (mapEl) mapEl.textContent = done === 3 ? `3 / 3 ✓` : `${done} / 3`;
+        const cardEl = document.getElementById(`card-prog-${key}`);
+        if (cardEl) cardEl.textContent = done === 3 ? `3/3 ✓` : `${done}/3`;
+
+        const badge = document.getElementById(`badge-${key}`);
+        if (badge) {
+          if (done === 3) {
+            badge.style.background = c.primary;
+            badge.style.color = '#0b0a0a';
+            badge.style.boxShadow = `0 0 12px ${c.primary}`;
+            badge.style.borderColor = '#fff';
+          } else {
+            badge.style = '';
+          }
+        }
+      });
+    }
+
+    // ============================================================
+    // 11. VICTORY MODAL & RESTART
+    // ============================================================
+    function openVictoryModal() {
+      const modal = document.getElementById('victoryModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeVictoryModal() {
+      const modal = document.getElementById('victoryModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function updateBadgeName(val) {
+      document.getElementById('badgePlayerName').textContent = val.trim() || 'Eliter Explorer';
+    }
+
+    function restartGame() {
+      sfx.click();
+      unlocked.clear();
+      victoryShown = false;
+      elapsedSeconds = 0;
+      document.getElementById('timerDisplay').textContent = '00:00';
+      document.getElementById('playerNameInput').value = '';
+      document.getElementById('badgePlayerName').textContent = 'Eliter Explorer';
+      closeVictoryModal();
+      updateAllProgressUI();
+      if (currentContinent) backToWorldMap();
+    }
+  </script>
+<script src="js/assets.js"></script>
+<script src="js/enhance.js"></script>
+</body>
+</html>
