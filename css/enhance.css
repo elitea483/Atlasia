@@ -1,0 +1,55 @@
+.art{position:relative;margin-inline:auto;aspect-ratio:4/3;width:min(100%,104vh);}
+.art>img,.art>svg{position:absolute;inset:0;width:100%;height:100%}
+.art>img{border-radius:14px;box-shadow:0 0 50px rgba(80,90,255,.25);-webkit-user-drag:none;user-select:none}
+.art img,.art svg{pointer-events:auto}
+.planet-art{aspect-ratio:16/9;width:min(100%,310px);max-width:310px;margin-inline:auto;margin-bottom:1rem;overflow:visible;display:block}
+.planet-art>img{box-shadow:none;-webkit-mask-image:radial-gradient(closest-side,#000 72%,transparent);mask-image:radial-gradient(closest-side,#000 72%,transparent);animation:float 7s ease-in-out infinite;cursor:pointer;transition:filter .3s}
+.planet-art>img:hover{filter:brightness(1.18)}
+#headerBrand>img{width:40px;height:40px;object-fit:contain;-webkit-user-drag:none;user-select:none}
+#orbitWelcome>img{width:80px;height:80px;object-fit:contain;-webkit-user-drag:none;user-select:none}
+@keyframes float{50%{translate:0 -10px}}
+.region{fill:transparent;stroke:transparent;stroke-width:3;cursor:pointer;outline:none;transition:.3s}
+.region:hover,.region:focus-visible{fill:color-mix(in srgb,var(--c) 18%,transparent);stroke:var(--c);filter:drop-shadow(0 0 14px var(--c))}
+.spot{z-index:1;position:absolute;translate:-50% -50%;width:44px;height:44px;aspect-ratio:1;border-radius:50%;border:2px solid var(--c);background:rgba(8,10,30,.55);color:#fff;font-weight:800;cursor:pointer;box-shadow:0 0 18px var(--c);transition:scale .2s;display:grid;place-items:center;padding:0;line-height:1;font-variant-numeric:tabular-nums}
+.spot::after{content:'';position:absolute;inset:-8px;border-radius:50%;border:1px solid var(--c);animation:ping 2s ease-out infinite}
+.spot:hover,.spot:focus-visible{scale:1.2}
+.spot span{position:absolute;top:110%;left:50%;translate:-50% 0;white-space:nowrap;font-size:12px;background:#0b0a18e6;padding:2px 8px;border-radius:6px}
+.spot.done{border-color:#34d399;background:#065f46;box-shadow:0 0 20px #34d399}.spot.done::after{animation:none}
+@keyframes ping{from{scale:.8;opacity:1}to{scale:1.5;opacity:0}}
+#landmarkModalCard{animation:rise .35s cubic-bezier(.22,1,.36,1)}
+@keyframes rise{from{opacity:0;translate:0 24px;scale:.96}}
+#worldSvg,#closeUpSvg,#bg-world,#bg-continent,#bg-planet,#imageDrawer,.planet-stage{display:none!important}
+@media(max-width:600px){.spot{width:32px;height:32px}.spot span{display:none}}
+@media(max-width:600px){
+  .planet-art{width:min(100%,280px);max-width:280px}
+  .art{max-width:100%}
+  #worldMapView .hud-glass,#continentView .hud-glass,#landingView .hud-glass{border-radius:18px}
+  #landingView>div{padding-inline:12px}
+  #worldMapView>div,#continentView>div{padding-inline:8px}
+  #mainHeader{padding-inline:8px}
+  #mainHeader>div{padding-inline:10px}
+  #mainHeader .font-en.tracking-wider{font-size:12px}
+  .signin-card{border-radius:18px;padding:14px}
+  .signin-card form{gap:10px}
+  .signin-field{min-height:46px;font-size:14px}
+  button,.spot{touch-action:manipulation}
+  #orbitSignIn{padding:8px}
+  #orbitSignIn .signin-card{max-height:calc(100dvh - 16px)}
+  #mainHeaderInner{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 10px}
+  #headerBrand{min-width:0;grid-column:1;grid-row:1}
+  #headerBrand>div:last-child{min-width:0}
+  #headerBrand h1{max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #headerProgress{grid-column:1/-1;grid-row:2;width:100%;max-width:none;min-width:0;margin:0}
+  #headerControls{grid-column:2;grid-row:1}
+  #headerBadges{display:none!important}
+  #headerControls #headerUserName{max-width:72px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #languageToggle,#soundToggle,#headerControls>button{width:40px;height:40px;min-height:40px;padding:8px;justify-content:center}
+  #headerControls{gap:6px}
+}
+@media(max-width:360px){
+  [onclick="enterWorldMap()"]{width:100%;justify-content:center}
+  [onclick="enterWorldMap()"] .font-en{display:none}
+  [onclick="enterWorldMap()"]{min-height:50px}
+  #headerBrand h1{max-width:150px}
+}
+@media(prefers-reduced-motion:reduce){.art,.art *,#landmarkModalCard{animation:none!important;transition:none!important}.spot::after{animation:none}}
