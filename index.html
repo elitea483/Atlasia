@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Planet of the Eliters | خريطة كوكب الإيليترز التفاعلية</title>
+  <title>Planet of the Eliters | كوكب الإيليترز</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg" />
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Cairo (Arabic) & Space Grotesk (Sci-Fi English) -->
@@ -14,7 +15,7 @@
 
   <style>
     :root {
-      --bg-dark: #0b0a0a;
+      --bg-dark: #071022;
       --neon-cyan: #00f0ff;
       --neon-purple: #b026ff;
       --neon-magenta: #ff00aa;
@@ -51,7 +52,9 @@
       margin: 0;
       padding: 0;
       min-height: 100vh;
-      background: radial-gradient(circle at 50% 42%, #131126 0%, #0b0a0a 65%, #050408 100%);
+      background:
+        radial-gradient(ellipse at 50% 42%, rgba(22, 38, 76, 0.42), transparent 64%),
+        linear-gradient(180deg, #040916 0%, #081329 54%, #050b18 100%);
       color: var(--text-primary);
       font-family: 'Cairo', 'Space Grotesk', sans-serif;
       overflow-x: hidden;
@@ -80,20 +83,6 @@
       pointer-events: none;
     }
 
-    /* Tactical Grid Overlay */
-    .tactical-grid {
-      position: fixed;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      background-image:
-        linear-gradient(rgba(34, 211, 238, 0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(139, 92, 246, 0.025) 1px, transparent 1px);
-      background-size: 46px 46px;
-      mask-image: radial-gradient(circle at 50% 50%, rgba(0,0,0,0.95) 35%, rgba(0,0,0,0.12) 100%);
-      -webkit-mask-image: radial-gradient(circle at 50% 50%, rgba(0,0,0,0.95) 35%, rgba(0,0,0,0.12) 100%);
-    }
-
     /* HUD Glass Panels */
     .hud-glass {
       background: rgba(11, 10, 18, 0.76);
@@ -101,176 +90,6 @@
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid rgba(0, 240, 255, 0.28);
       box-shadow: 0 0 28px rgba(0, 240, 255, 0.08), inset 0 1px 0 rgba(255,255,255,0.08);
-    }
-
-    /* Custom Background Image Layer */
-    .custom-bg-layer {
-      position: absolute;
-      inset: 0;
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-      opacity: 0.48;
-      pointer-events: none;
-      transition: opacity 0.4s ease;
-    }
-
-    /* ================= LANDING PLANET ANIMATIONS ================= */
-    .planet-stage {
-      position: relative;
-      width: min(76vw, 310px);
-      height: min(76vw, 310px);
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .planet-sphere {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      background:
-        radial-gradient(circle at 30% 28%, rgba(34, 211, 238, 0.38) 0%, rgba(139, 92, 246, 0.28) 32%, rgba(217, 70, 239, 0.14) 55%, #111827 82%),
-        linear-gradient(135deg, rgba(34, 211, 238, 0.14), rgba(139, 92, 246, 0.18));
-      box-shadow:
-        0 0 55px rgba(0, 240, 255, 0.35),
-        0 0 95px rgba(176, 38, 255, 0.3),
-        inset -22px -22px 45px rgba(0, 0, 0, 0.9),
-        inset 12px 12px 35px rgba(0, 240, 255, 0.28);
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    /* Radar Sweep Overlay */
-    .radar-sweep {
-      position: absolute;
-      inset: -10%;
-      border-radius: 50%;
-      background: conic-gradient(from 0deg, transparent 0deg, transparent 295deg, rgba(0, 240, 255, 0.38) 360deg);
-      animation: spinSlow 6s linear infinite;
-      pointer-events: none;
-    }
-
-    .planet-ring {
-      position: absolute;
-      width: 138%;
-      height: 36%;
-      border-radius: 50%;
-      border: 3px solid rgba(0, 240, 255, 0.55);
-      box-shadow: 0 0 22px rgba(176, 38, 255, 0.55), inset 0 0 18px rgba(255, 0, 170, 0.45);
-      transform: rotateX(70deg) rotateZ(-14deg);
-      pointer-events: none;
-    }
-
-    .planet-ring-outer {
-      position: absolute;
-      width: 156%;
-      height: 44%;
-      border-radius: 50%;
-      border: 1.5px dashed rgba(255, 0, 170, 0.5);
-      transform: rotateX(70deg) rotateZ(-14deg);
-      animation: ringPulse 4s ease-in-out infinite;
-      pointer-events: none;
-    }
-
-    .orbit-track {
-      position: absolute;
-      width: 146%;
-      height: 146%;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      animation: spinSlow 14s linear infinite;
-      pointer-events: none;
-    }
-
-    .satellite-dot {
-      position: absolute;
-      top: -6px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: var(--neon-cyan);
-      box-shadow: 0 0 14px var(--neon-cyan), 0 0 26px var(--neon-purple);
-    }
-
-    .satellite-dot-2 {
-      top: auto;
-      bottom: -5px;
-      background: var(--neon-magenta);
-      box-shadow: 0 0 14px var(--neon-magenta), 0 0 26px var(--neon-gold);
-      width: 9px;
-      height: 9px;
-    }
-
-    @keyframes spinSlow {
-      from { transform: rotate(0deg); }
-      to   { transform: rotate(360deg); }
-    }
-    @keyframes ringPulse {
-      0%, 100% { opacity: 0.45; }
-      50% { opacity: 0.95; }
-    }
-
-    /* Dashed Energy Routes Animation */
-    .energy-line {
-      stroke-dasharray: 8 8;
-      animation: dashFlow 16s linear infinite;
-    }
-    .energy-line-fast {
-      stroke-dasharray: 6 6;
-      animation: dashFlow 9s linear infinite;
-    }
-    @keyframes dashFlow {
-      to { stroke-dashoffset: -240; }
-    }
-
-    /* Continent SVG Interactive States */
-    .continent-group {
-      cursor: pointer;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
-      transform-origin: center;
-      transform-box: fill-box;
-    }
-    .continent-group:hover { transform: scale(1.045); }
-    .continent-accounting:hover { filter: drop-shadow(0 0 24px rgba(255, 215, 0, 0.78)); }
-    .continent-hr:hover         { filter: drop-shadow(0 0 24px rgba(176, 38, 255, 0.78)); }
-    .continent-marketing:hover  { filter: drop-shadow(0 0 24px rgba(255, 0, 170, 0.78)); }
-    .continent-pr:hover         { filter: drop-shadow(0 0 24px rgba(192, 132, 252, 0.78)); }
-
-    /* Central EA Compass Pulse */
-    .ea-compass-ring {
-      animation: slowSpin 26s linear infinite;
-      transform-origin: 500px 300px;
-    }
-    .ea-compass-ring-rev {
-      animation: slowSpinRev 19s linear infinite;
-      transform-origin: 500px 300px;
-    }
-    @keyframes slowSpin {
-      from { transform: rotate(0deg); }
-      to   { transform: rotate(360deg); }
-    }
-    @keyframes slowSpinRev {
-      from { transform: rotate(360deg); }
-      to   { transform: rotate(0deg); }
-    }
-
-    /* Landmark Node Pulse */
-    .node-pulse-ring {
-      animation: nodePing 2s cubic-bezier(0, 0, 0.2, 1) infinite;
-      transform-origin: center;
-      transform-box: fill-box;
-    }
-    @keyframes nodePing {
-      0%   { transform: scale(0.9); opacity: 0.9; }
-      75%  { transform: scale(1.9); opacity: 0; }
-      100% { transform: scale(2.0); opacity: 0; }
     }
 
     /* View Transitions */
@@ -425,7 +244,6 @@
     #closeSignIn,
     #worldMapView button,
     #continentView button,
-    #imageDrawer button,
     #landmarkModal button,
     #victoryModal button {
       background-color: rgba(30, 41, 59, 0.42) !important;
@@ -438,15 +256,6 @@
     #landmarkModal button,
     #victoryModal button {
       background-color: rgba(15, 23, 42, 0.48) !important;
-    }
-    #clearCustomImagesButton,
-    button[onclick*="clearCustomImages"],
-    #imageDrawer button[onclick*="clear"] {
-      background:
-        linear-gradient(135deg, rgba(251, 113, 133, 0.18), rgba(159, 18, 57, 0.24)),
-        rgba(30, 41, 59, 0.42) !important;
-      border-color: rgba(253, 164, 175, 0.38) !important;
-      color: #fecdd3 !important;
     }
     #languageToggle,
     #soundToggle,
@@ -843,17 +652,169 @@
       color: #fecdd3;
     }
     #victoryModal .hud-glass {
-      background: rgba(17, 24, 39, 0.98);
-      border-color: rgba(251, 191, 36, 0.42);
-      box-shadow: 0 20px 60px rgba(2, 6, 23, 0.48);
+      background: rgba(8, 15, 28, 0.94);
+      border-color: rgba(103, 232, 249, 0.26);
+      box-shadow: 0 24px 70px rgba(2, 6, 23, 0.62), 0 0 42px rgba(34, 211, 238, 0.08);
     }
     #victoryTitle {
       background: none;
-      color: #fcd34d;
-      -webkit-text-fill-color: #fcd34d;
+      color: #f8fafc;
+      -webkit-text-fill-color: #f8fafc;
     }
-    #landmarkModalCard,
-    #imageDrawer .hud-glass {
+    #languageToggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #languageToggleText {
+      display: block;
+      line-height: 1;
+      text-align: center;
+    }
+    #headerSignIn {
+      width: 40px;
+      height: 40px;
+      min-height: 40px;
+      padding: 8px;
+      text-align: center;
+    }
+    #playerNameInput:focus {
+      border-color: #67e8f9;
+      box-shadow: 0 0 0 3px rgba(34, 211, 238, .16);
+    }
+    #playerNameInput:focus-visible {
+      outline: 2px solid #67e8f9;
+      outline-offset: 3px;
+    }
+    .achievement-card {
+      max-height: calc(100dvh - 28px);
+      overflow-y: auto;
+      animation: achievementReveal .55s cubic-bezier(.22, 1, .36, 1) both;
+    }
+    .achievement-kicker {
+      color: #a5f3fc;
+      font-size: 10px;
+      letter-spacing: .2em;
+    }
+    .achievement-kicker span { color: #64748b; padding-inline: .35em; }
+    .explorer-achievement {
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      align-items: center;
+      flex-direction: column;
+      gap: 14px;
+      padding: 18px 14px;
+      overflow: hidden;
+      border: 1px solid rgba(165, 243, 252, .26);
+      border-radius: 22px;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(34, 211, 238, .12), transparent 58%),
+        linear-gradient(155deg, rgba(30, 41, 59, .66), rgba(8, 15, 28, .82));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 16px 34px rgba(2,6,23,.28);
+      backdrop-filter: blur(18px) saturate(120%);
+      -webkit-backdrop-filter: blur(18px) saturate(120%);
+    }
+    .explorer-achievement::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: -35% auto -35% -45%;
+      width: 28%;
+      pointer-events: none;
+      transform: rotate(20deg);
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.12), transparent);
+      animation: badgeReflection 5.5s ease-in-out 1s infinite;
+    }
+    .explorer-mark {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      place-items: center;
+      width: 132px;
+      height: 132px;
+      flex: 0 0 auto;
+      color: #cffafe;
+      clip-path: polygon(50% 0, 84% 12%, 100% 42%, 91% 76%, 67% 96%, 33% 96%, 9% 76%, 0 42%, 16% 12%);
+      background:
+        linear-gradient(145deg, rgba(236, 254, 255, .86), rgba(103, 232, 249, .18) 18%, transparent 36%),
+        linear-gradient(155deg, #155e75 0%, #111827 47%, #312e81 100%);
+      filter: drop-shadow(0 10px 22px rgba(34, 211, 238, .18));
+    }
+    .explorer-mark::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 5px;
+      clip-path: inherit;
+      border: 1px solid rgba(207, 250, 254, .82);
+      background:
+        radial-gradient(circle at 50% 38%, rgba(165, 243, 252, .18), transparent 48%),
+        linear-gradient(145deg, rgba(15, 23, 42, .24), rgba(15, 23, 42, .82));
+      box-shadow: inset 0 0 18px rgba(165, 243, 252, .16), inset 0 2px 3px rgba(255,255,255,.3);
+    }
+    .explorer-mark svg {
+      width: 80px;
+      height: 80px;
+      overflow: visible;
+      filter: drop-shadow(0 0 7px rgba(103, 232, 249, .32));
+    }
+    .mark-axis { fill: none; stroke: rgba(165,243,252,.32); stroke-width: 1; stroke-dasharray: 2 4; }
+    .mark-orbit { fill: rgba(8,47,73,.48); stroke: #a5f3fc; stroke-width: 1.4; }
+    .mark-compass { fill: rgba(34,211,238,.18); stroke: #cffafe; stroke-width: 1.7; stroke-linejoin: round; }
+    .mark-horizon { fill: none; stroke: #c4b5fd; stroke-width: 1.7; stroke-linecap: round; }
+    .mark-core { fill: #fff; stroke: #67e8f9; stroke-width: 2; }
+    .explorer-mark-orbit {
+      position: absolute;
+      inset: 16px;
+      border: 1px solid rgba(196, 181, 253, .28);
+      border-radius: 50%;
+      transform: rotate(-24deg) scaleX(.76);
+    }
+    .explorer-badge-copy { text-align: center; }
+    .badge-download-button {
+      position: absolute;
+      inset-block-start: 12px;
+      inset-inline-end: 12px;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      min-height: 36px;
+      flex: 0 0 auto;
+      padding: 8px;
+      border-color: rgba(165, 243, 252, .3) !important;
+      transition: background-color .18s ease, border-color .18s ease, color .18s ease;
+    }
+    .badge-download-button:hover {
+      border-color: rgba(165, 243, 252, .65) !important;
+      color: #fff;
+    }
+    .achievement-stats { font-variant-numeric: tabular-nums; }
+    @keyframes achievementReveal {
+      from { opacity: 0; transform: translateY(12px) scale(.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes badgeReflection {
+      0%, 28% { left: -45%; opacity: 0; }
+      40% { opacity: .8; }
+      64%, 100% { left: 125%; opacity: 0; }
+    }
+    @media (max-width: 600px) {
+      main.relative.z-20 { justify-content: flex-start; padding-top: 4px; }
+      #landingView > div { padding: 16px 12px !important; }
+      #landingView .relative.z-10.flex.flex-col.items-center.justify-center { padding-block: 0; }
+      .achievement-card { padding: 18px 14px; }
+      .explorer-achievement { padding: 15px 10px; }
+      .explorer-mark { width: 120px; height: 120px; }
+      .explorer-mark svg { width: 74px; height: 74px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .achievement-card, .explorer-achievement::after { animation: none; }
+    }
+    #landmarkModalCard {
       background: var(--surface);
       border-color: var(--border-brand);
     }
@@ -878,7 +839,6 @@
 
   <!-- Background Layers -->
   <canvas id="starfield"></canvas>
-  <div class="tactical-grid"></div>
 
   <!-- Top HUD Navigation Bar -->
   <header id="mainHeader" class="relative z-30 w-full px-3 sm:px-6 pt-3 pb-2">
@@ -891,12 +851,12 @@
           <h1 id="headerTitle" class="font-en font-bold text-sm sm:text-base tracking-wider text-cyan-200 leading-tight">
             PLANET OF THE ELITERS
           </h1>
-          <p id="subtitle" class="text-[11px] sm:text-xs text-slate-300 font-semibold">خريطة كوكب الإيليترز التفاعلية</p>
+          <p id="subtitle" class="text-[11px] sm:text-xs text-slate-300 font-semibold">خريطة كوكب الإيليترز</p>
         </div>
       </div>
 
       <!-- Progress Bar -->
-      <div id="headerProgress" class="flex-1 min-w-[160px] max-w-xs mx-auto sm:mx-2">
+      <div id="headerProgress" class="flex-1 min-w-[160px] max-w-xs mx-auto sm:mx-2" hidden>
         <div class="flex items-center justify-between text-xs mb-1">
           <span id="progressLabel" class="text-cyan-300 font-semibold">تقدم الاستكشاف</span>
           <span id="progressText" class="font-en font-bold text-white">0 / 12</span>
@@ -918,8 +878,11 @@
           <span id="badge-pr" class="w-6 h-6 rounded-lg flex items-center justify-center text-[10px] font-en font-bold bg-slate-800/90 text-slate-500 border border-slate-700 transition-all" title="PR">PR</span>
         </div>
 
-        <button onclick="openSignIn()" class="p-2 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-purple-500/30 text-purple-200 transition flex items-center gap-1.5 text-xs font-semibold">
-          <span id="headerUserName">Sign in</span>
+        <button id="headerSignIn" type="button" onclick="openSignIn()" class="p-2 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-purple-500/30 text-purple-200 transition flex items-center justify-center" aria-label="Sign in" title="Sign in">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2m6-10a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm8-1v6m-3-3h6"/>
+          </svg>
+          <span id="headerUserName" class="sr-only">Sign in</span>
         </button>
 
         <button id="soundToggle" onclick="toggleSound()" class="p-2 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-cyan-500/30 text-cyan-300 transition flex items-center gap-1.5 text-xs font-semibold" title="تشغيل/كتم الصوت">
@@ -936,14 +899,14 @@
     </div>
   </header>
 
-  <!-- Integrated Orbit 27 Sign-in -->
+  <!-- Integrated Atlasia Sign-in -->
   <div id="orbitSignIn" class="orbit-signin hidden" role="dialog" aria-modal="true" aria-labelledby="orbitWelcomeTitle">
     <div class="signin-card hud-glass rounded-3xl p-4 sm:p-6 border border-cyan-400/35">
       <div class="flex items-start justify-between gap-4 mb-5">
         <div>
           <div class="inline-flex items-center gap-2 text-cyan-300 text-[11px] font-en tracking-[0.22em] mb-2">
             <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
-            ORBIT 27 // ACCESS
+            Atlasia // ACCESS
           </div>
         </div>
         <button id="closeSignIn" type="button" onclick="closeSignIn()" class="hidden w-9 h-9 shrink-0 rounded-xl bg-slate-950/80 border border-white/10 text-slate-300 hover:text-white">×</button>
@@ -952,8 +915,8 @@
       <section id="orbitWelcome" class="text-center py-2 sm:py-5">
         <img src="assets/images/logo.png" alt="Elite Accountants logo" draggable="false"
              class="w-20 h-20 mx-auto mb-5 rounded-3xl object-contain select-none" />
-        <h2 id="orbitWelcomeTitle" class="text-2xl sm:text-3xl font-extrabold text-white">مرحبًا بك في Elite Accountants 💜</h2>
-        <p id="orbitWelcomeDescription" class="text-sm sm:text-base text-slate-300 max-w-lg mx-auto mt-3 leading-relaxed">سجّل بياناتك للانضمام إلى Orbit 27، وخليك جاهزًا لاستكشاف المعالم الـ12 داخل الكوكب.</p>
+        <h2 id="orbitWelcomeTitle" class="text-2xl sm:text-3xl font-extrabold text-white">أهلًا بيك في Elite Accountants 💜</h2>
+        <p id="orbitWelcomeDescription" class="text-sm sm:text-base text-slate-300 max-w-lg mx-auto mt-3 leading-relaxed">سجّل بياناتك للانضمام إلى Atlasia، وخليك جاهز لاستكشاف المعالم داخل الكوكب.</p>
         <ol id="orbitWelcomeSteps" class="grid grid-cols-3 gap-2 max-w-md mx-auto mt-5 mb-6 list-none p-0" aria-label="خطوات التسجيل">
           <li class="rounded-xl bg-slate-950/60 border border-cyan-400/20 py-2 px-1 text-[11px] text-cyan-300 font-bold flex items-center justify-center gap-1.5">
             <span class="signin-intro-number">1</span><span>بياناتك</span>
@@ -1036,7 +999,7 @@
               <input name="phone" class="signin-field mt-1" required inputmode="tel" dir="ltr" autocomplete="tel" placeholder="01xxxxxxxxx"><span class="field-error-copy hidden">اكتب رقم واتساب صحيح.</span>
             </label>
             <label class="text-xs text-slate-300 font-bold">الميل
-              <input name="email" class="signin-field mt-1" type="email" dir="ltr" autocomplete="email" placeholder="name@example.com"><span class="field-error-copy hidden">اكتب ميلًا صحيحًا.</span>
+              <input name="email" class="signin-field mt-1" type="email" required dir="ltr" autocomplete="email" placeholder="name@example.com"><span class="field-error-copy hidden">اكتب ميلًا صحيحًا.</span>
             </label>
             <label class="text-xs text-slate-300 font-bold sm:col-span-2">حابب تستكشف قارة إيه؟ *
               <div class="custom-select" data-custom-select data-name="continent" data-placeholder-ar="اختيار" data-placeholder-en="Choose" data-required="true">
@@ -1089,7 +1052,7 @@
       <section id="orbitSuccess" class="hidden text-center py-5">
         <div id="orbitSuccessCheck" class="w-20 h-20 mx-auto mb-5 rounded-full aspect-square bg-emerald-500/15 border border-emerald-400/50 flex items-center justify-center shadow-[0_0_38px_rgba(16,185,129,.24)]"><span class="text-4xl leading-none text-emerald-300">✓</span></div>
         <h2 id="orbitSuccessTitle" class="text-2xl font-extrabold text-white">تم استلام تسجيلك</h2>
-        <p id="orbitSuccessCopy" class="text-sm text-slate-300 max-w-md mx-auto mt-3 leading-relaxed">أهلاً بك في Orbit 27. تم استلام بياناتك، وبيتم مراجعتها بواسطة فريق Elite Accountants.</p>
+        <p id="orbitSuccessCopy" class="text-sm text-slate-300 max-w-md mx-auto mt-3 leading-relaxed">أهلًا بيك في Atlasia. تم استلام بياناتك، وبيتم مراجعتها بواسطة فريق Elite Accountants.</p>
         <button id="orbitSuccessButton" type="button" onclick="finishOrbitRegistration()" class="mt-6 w-full sm:w-auto px-8 py-3 rounded-2xl btn-neon-enter text-white font-extrabold text-sm">ادخل الكوكب</button>
       </section>
       <iframe id="orbitFormTarget" name="orbitFormTarget" class="hidden" title="Google Form response"></iframe>
@@ -1101,38 +1064,14 @@
 
     <!-- ======================= 1. LANDING / PLANET VIEW ======================= -->
     <section id="landingView" class="view-section view-active w-full">
-      <div class="hud-glass rounded-3xl p-6 sm:p-10 relative overflow-hidden border border-cyan-400/25 text-center">
-        <!-- Optional Custom Planet Background Image -->
-        <div id="bg-planet" class="custom-bg-layer"></div>
-
+      <div class="p-6 sm:p-10 relative text-center">
         <div class="relative z-10 flex flex-col items-center justify-center py-2 sm:py-4">
           <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-cyan-500/10 border border-cyan-400/35 text-cyan-300 text-xs font-en tracking-widest mb-5">
             <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
-            INTERACTIVE SCI-FI LORE MAP
+            <span id="landingBadge">التسجيل في Atlasia متاح دلوقتي</span>
           </div>
 
-          <!-- Animated Neon Planet with Rings & Satellites -->
-          <div class="planet-stage mb-8">
-            <div class="orbit-track">
-              <div class="satellite-dot"></div>
-              <div class="satellite-dot satellite-dot-2"></div>
-            </div>
-            <div class="planet-ring-outer"></div>
-            <div class="planet-ring"></div>
-            <div class="planet-sphere">
-              <div class="radar-sweep"></div>
-              <!-- Subtle Latitude Lines inside planet -->
-              <div class="absolute inset-0 rounded-full border border-cyan-400/20" style="transform: scaleY(0.45);"></div>
-              <div class="absolute inset-0 rounded-full border border-purple-400/20" style="transform: scaleX(0.45);"></div>
-              <!-- Stylized EA Neon Logo -->
-              <div class="relative z-10 flex flex-col items-center">
-                <span class="font-en font-extrabold text-6xl sm:text-7xl tracking-tight bg-gradient-to-br from-cyan-300 via-white to-pink-400 bg-clip-text text-transparent drop-shadow-[0_0_24px_rgba(0,240,255,0.8)]">
-                  EA
-                </span>
-                <span class="font-en text-[10px] tracking-[0.35em] text-cyan-200/90 mt-1">ELITERS</span>
-              </div>
-            </div>
-          </div>
+          <div id="planetMount" class="mb-4 w-full"></div>
 
           <!-- Main Title -->
           <h2 id="landingTitle" class="font-en font-extrabold text-2xl sm:text-4xl tracking-wider text-cyan-100">
@@ -1147,7 +1086,7 @@
 
           <!-- Enter Map CTA Button -->
           <button onclick="enterWorldMap()" class="btn-neon-enter px-8 sm:px-10 py-3.5 sm:py-4 rounded-2xl text-white font-extrabold text-sm sm:text-base flex items-center gap-3 cursor-pointer border border-white/25">
-            <span id="enterMapText">ادخل الخريطة التفاعلية</span>
+            <span id="enterMapText">ادخل الخريطة  </span>
           </button>
         </div>
       </div>
@@ -1156,14 +1095,11 @@
     <!-- ======================= 2. WORLD TACTICAL MAP VIEW ======================= -->
     <section id="worldMapView" class="view-section view-hidden w-full">
       <div class="hud-glass rounded-3xl p-2 sm:p-4 relative overflow-hidden border border-cyan-500/25">
-        <!-- Optional Custom World Map Background Image -->
-        <div id="bg-world" class="custom-bg-layer"></div>
-
         <!-- Helper Subtitle -->
         <div class="relative z-10 flex flex-wrap items-center justify-between gap-2 px-3 pt-1 pb-2 text-xs sm:text-sm">
           <span id="worldMapHint" class="inline-flex items-center gap-2 text-cyan-200 font-semibold">
             <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
-            اضغط على أي قارة لعمل Zoom-in واستكشاف معالمها الثلاثة
+            اضغط على أي قارة لعمل Zoom-in واستكشاف معالمها
           </span>
           <div class="flex items-center gap-2">
             <button id="showPlanetButton" onclick="goToLanding()" class="text-[11px] font-bold text-slate-300 hover:text-cyan-300 bg-slate-900/80 px-2.5 py-1 rounded-lg border border-white/10 transition">
@@ -1173,143 +1109,7 @@
           </div>
         </div>
 
-        <!-- Tactical SVG World Map -->
-        <div class="relative z-10 w-full aspect-[16/10] sm:aspect-[16/9] max-h-[68vh] mx-auto">
-          <svg id="worldSvg" viewBox="0 0 1000 600" class="w-full h-full select-none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <filter id="glowCyan" x="-30%" y="-30%" width="160%" height="160%">
-                <feGaussianBlur stdDeviation="5" result="blur" />
-                <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
-              </filter>
-              <filter id="glowGold" x="-30%" y="-30%" width="160%" height="160%">
-                <feGaussianBlur stdDeviation="6" result="blur" />
-                <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
-              </filter>
-              <filter id="glowPurple" x="-30%" y="-30%" width="160%" height="160%">
-                <feGaussianBlur stdDeviation="6" result="blur" />
-                <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
-              </filter>
-              <filter id="glowPink" x="-30%" y="-30%" width="160%" height="160%">
-                <feGaussianBlur stdDeviation="6" result="blur" />
-                <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
-              </filter>
-
-              <linearGradient id="gradAccounting" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#ffd700" stop-opacity="0.32" />
-                <stop offset="100%" stop-color="#00f0ff" stop-opacity="0.18" />
-              </linearGradient>
-              <linearGradient id="gradHR" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#b026ff" stop-opacity="0.35" />
-                <stop offset="100%" stop-color="#00f0ff" stop-opacity="0.18" />
-              </linearGradient>
-              <linearGradient id="gradMarketing" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#ff00aa" stop-opacity="0.35" />
-                <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.22" />
-              </linearGradient>
-              <linearGradient id="gradPR" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#c084fc" stop-opacity="0.35" />
-                <stop offset="100%" stop-color="#ff00aa" stop-opacity="0.22" />
-              </linearGradient>
-              <radialGradient id="compassCore" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#00f0ff" stop-opacity="0.48" />
-                <stop offset="65%" stop-color="#b026ff" stop-opacity="0.2" />
-                <stop offset="100%" stop-color="#0b0a0a" stop-opacity="0" />
-              </radialGradient>
-            </defs>
-
-            <!-- Background Latitude / Longitude Ellipses -->
-            <g opacity="0.22" stroke="#00f0ff" stroke-width="1" fill="none">
-              <ellipse cx="500" cy="300" rx="450" ry="240" />
-              <ellipse cx="500" cy="300" rx="340" ry="180" />
-              <ellipse cx="500" cy="300" rx="220" ry="115" />
-              <line x1="50" y1="300" x2="950" y2="300" stroke-dasharray="4 6" />
-              <line x1="500" y1="30" x2="500" y2="570" stroke-dasharray="4 6" />
-            </g>
-
-            <!-- Animated Energy Routes Connecting Continents to Central EA Compass -->
-            <g fill="none" stroke-width="2.5">
-              <path d="M275 185 Q 380 210 500 300" stroke="#ffd700" class="energy-line" opacity="0.72" />
-              <path d="M725 185 Q 620 210 500 300" stroke="#b026ff" class="energy-line" opacity="0.72" />
-              <path d="M275 425 Q 380 390 500 300" stroke="#ff00aa" class="energy-line" opacity="0.72" />
-              <path d="M725 425 Q 620 390 500 300" stroke="#c084fc" class="energy-line" opacity="0.72" />
-              <path d="M295 155 Q 500 95 705 155" stroke="#00f0ff" stroke-width="1.5" class="energy-line-fast" opacity="0.32" />
-              <path d="M295 450 Q 500 515 705 450" stroke="#ff00aa" stroke-width="1.5" class="energy-line-fast" opacity="0.32" />
-            </g>
-
-            <!-- CONTINENT 1: ACCOUNTING (Top-Left) -->
-            <g class="continent-group continent-accounting" onclick="openContinent('accounting')"
-               onmouseenter="showTooltip(event, 'accounting')" onmousemove="moveTooltip(event)" onmouseleave="hideTooltip()">
-              <path d="M115 110 L185 82 L270 90 L335 125 L350 172 L300 218 L245 232 L180 215 L125 230 L90 190 L98 145 Z"
-                    fill="url(#gradAccounting)" stroke="#ffd700" stroke-width="2.5" filter="url(#glowGold)" />
-              <path d="M140 135 L205 115 L285 130 L265 185 L175 185 Z" fill="none" stroke="#00f0ff" stroke-width="1" opacity="0.55" stroke-dasharray="4 4" />
-              <circle cx="170" cy="145" r="4" fill="#00f0ff" />
-              <circle cx="245" cy="135" r="4" fill="#ffd700" />
-              <circle cx="218" cy="182" r="4" fill="#00f0ff" />
-              <rect x="132" y="198" width="166" height="44" rx="10" fill="rgba(11,10,18,0.88)" stroke="#ffd700" stroke-width="1.5" />
-              <text x="215" y="216" text-anchor="middle" fill="#ffd700" font-family="Space Grotesk" font-weight="700" font-size="13">ACCOUNTING</text>
-              <text id="mapAccountingName" x="215" y="233" text-anchor="middle" fill="#f1f5f9" font-family="Cairo" font-weight="700" font-size="11">قارة الحسابات</text>
-              <text id="map-prog-accounting" x="215" y="99" text-anchor="middle" fill="#00f0ff" font-family="Space Grotesk" font-weight="700" font-size="12">0 / 3</text>
-            </g>
-
-            <!-- CONTINENT 2: HR (Top-Right) -->
-            <g class="continent-group continent-hr" onclick="openContinent('hr')"
-               onmouseenter="showTooltip(event, 'hr')" onmousemove="moveTooltip(event)" onmouseleave="hideTooltip()">
-              <path d="M670 115 L735 78 L830 88 L895 132 L908 188 L860 226 L775 235 L705 212 L652 175 Z"
-                    fill="url(#gradHR)" stroke="#b026ff" stroke-width="2.5" filter="url(#glowPurple)" />
-              <path d="M705 145 L775 112 L855 135 L825 190 L735 190 Z" fill="none" stroke="#00f0ff" stroke-width="1" opacity="0.55" stroke-dasharray="4 4" />
-              <circle cx="725" cy="148" r="4" fill="#00f0ff" />
-              <circle cx="790" cy="128" r="4" fill="#b026ff" />
-              <circle cx="835" cy="168" r="4" fill="#00f0ff" />
-              <rect x="698" y="198" width="166" height="44" rx="10" fill="rgba(11,10,18,0.88)" stroke="#b026ff" stroke-width="1.5" />
-              <text x="781" y="216" text-anchor="middle" fill="#d8b4fe" font-family="Space Grotesk" font-weight="700" font-size="13">HR CONTINENT</text>
-              <text id="mapHrName" x="781" y="233" text-anchor="middle" fill="#f1f5f9" font-family="Cairo" font-weight="700" font-size="11">قارة الموارد البشرية</text>
-              <text id="map-prog-hr" x="781" y="99" text-anchor="middle" fill="#00f0ff" font-family="Space Grotesk" font-weight="700" font-size="12">0 / 3</text>
-            </g>
-
-            <!-- CONTINENT 3: MARKETING (Bottom-Left) -->
-            <g class="continent-group continent-marketing" onclick="openContinent('marketing')"
-               onmouseenter="showTooltip(event, 'marketing')" onmousemove="moveTooltip(event)" onmouseleave="hideTooltip()">
-              <path d="M105 385 L175 352 L265 365 L340 400 L330 462 L270 508 L185 518 L120 482 L92 430 Z"
-                    fill="url(#gradMarketing)" stroke="#ff00aa" stroke-width="2.5" filter="url(#glowPink)" />
-              <path d="M135 420 L215 390 L295 415 L265 468 L175 468 Z" fill="none" stroke="#3b82f6" stroke-width="1" opacity="0.55" stroke-dasharray="4 4" />
-              <circle cx="155" cy="422" r="4" fill="#ff00aa" />
-              <circle cx="225" cy="400" r="4" fill="#3b82f6" />
-              <circle cx="275" cy="442" r="4" fill="#ff00aa" />
-              <rect x="132" y="468" width="166" height="44" rx="10" fill="rgba(11,10,18,0.88)" stroke="#ff00aa" stroke-width="1.5" />
-              <text x="215" y="486" text-anchor="middle" fill="#ff66cc" font-family="Space Grotesk" font-weight="700" font-size="13">MARKETING</text>
-              <text id="mapMarketingName" x="215" y="503" text-anchor="middle" fill="#f1f5f9" font-family="Cairo" font-weight="700" font-size="11">قارة التسويق</text>
-              <text id="map-prog-marketing" x="215" y="378" text-anchor="middle" fill="#60a5fa" font-family="Space Grotesk" font-weight="700" font-size="12">0 / 3</text>
-            </g>
-
-            <!-- CONTINENT 4: PR (Bottom-Right) -->
-            <g class="continent-group continent-pr" onclick="openContinent('pr')"
-               onmouseenter="showTooltip(event, 'pr')" onmousemove="moveTooltip(event)" onmouseleave="hideTooltip()">
-              <path d="M665 390 L740 355 L835 362 L898 405 L888 468 L825 512 L742 518 L675 478 L648 432 Z"
-                    fill="url(#gradPR)" stroke="#c084fc" stroke-width="2.5" filter="url(#glowPurple)" />
-              <path d="M695 422 L775 390 L852 418 L820 468 L735 468 Z" fill="none" stroke="#ff00aa" stroke-width="1" opacity="0.55" stroke-dasharray="4 4" />
-              <circle cx="718" cy="424" r="4" fill="#c084fc" />
-              <circle cx="790" cy="402" r="4" fill="#ff00aa" />
-              <circle cx="835" cy="442" r="4" fill="#c084fc" />
-              <rect x="698" y="468" width="166" height="44" rx="10" fill="rgba(11,10,18,0.88)" stroke="#c084fc" stroke-width="1.5" />
-              <text x="781" y="486" text-anchor="middle" fill="#e9d5ff" font-family="Space Grotesk" font-weight="700" font-size="13">PR CONTINENT</text>
-              <text id="mapPrName" x="781" y="503" text-anchor="middle" fill="#f1f5f9" font-family="Cairo" font-weight="700" font-size="11">قارة العلاقات العامة</text>
-              <text id="map-prog-pr" x="781" y="378" text-anchor="middle" fill="#ff66cc" font-family="Space Grotesk" font-weight="700" font-size="12">0 / 3</text>
-            </g>
-
-            <!-- CENTRAL GLOWING EA COMPASS -->
-            <g>
-              <circle cx="500" cy="300" r="88" fill="url(#compassCore)" />
-              <circle cx="500" cy="300" r="64" fill="rgba(11,10,18,0.88)" stroke="#00f0ff" stroke-width="2" class="ea-compass-ring" stroke-dasharray="14 8" />
-              <circle cx="500" cy="300" r="50" fill="none" stroke="#ff00aa" stroke-width="1.5" class="ea-compass-ring-rev" stroke-dasharray="8 6" />
-              <polygon points="500,224 508,244 492,244" fill="#00f0ff" />
-              <polygon points="500,376 508,356 492,356" fill="#ff00aa" />
-              <polygon points="424,300 444,292 444,308" fill="#ffd700" />
-              <polygon points="576,300 556,292 556,308" fill="#b026ff" />
-              <text x="500" y="309" text-anchor="middle" fill="#ffffff" font-family="Space Grotesk" font-weight="700" font-size="28" filter="url(#glowCyan)">EA</text>
-              <text x="500" y="328" text-anchor="middle" fill="#94a3b8" font-family="Space Grotesk" font-weight="600" font-size="8.5" letter-spacing="2">ELITERS</text>
-            </g>
-          </svg>
-        </div>
+        <div id="worldMapArtMount" class="relative z-10 w-full mx-auto"></div>
 
         <!-- Quick Continent Cards (Mobile Friendly) -->
         <div class="relative z-10 grid grid-cols-2 lg:grid-cols-4 gap-2.5 mt-2 px-1 pb-1">
@@ -1370,13 +1170,7 @@
 
         <p id="closeUpLore" class="relative z-10 text-xs sm:text-sm text-slate-300 mb-3 max-w-3xl leading-relaxed"></p>
 
-        <!-- Zoomed Continent Interactive Stage (with optional custom image behind hotspots) -->
-        <div class="relative z-10 w-full aspect-[16/9] max-h-[58vh] rounded-2xl bg-slate-950/70 border border-white/10 overflow-hidden">
-          <div id="bg-continent" class="custom-bg-layer" style="opacity: 0.6;"></div>
-          <svg id="closeUpSvg" viewBox="0 0 900 460" class="relative z-10 w-full h-full select-none" xmlns="http://www.w3.org/2000/svg">
-            <!-- Rendered dynamically by JS -->
-          </svg>
-        </div>
+        <div id="continentArtMount" class="relative z-10 w-full rounded-2xl bg-slate-950/70 border border-white/10 overflow-hidden"></div>
 
         <!-- 3 Landmark Quick Buttons Below Map -->
         <div id="landmarkButtonsRow" class="relative z-10 grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4">
@@ -1386,69 +1180,6 @@
     </section>
 
   </main>
-
-  <!-- Floating Tooltip for World Map -->
-  <div id="mapTooltip" class="fixed z-50 pointer-events-none hidden px-3.5 py-2.5 rounded-xl hud-glass border border-cyan-400/40 text-start shadow-2xl">
-    <div id="tooltipTitleEn" class="font-en font-bold text-xs text-cyan-300"></div>
-    <div id="tooltipTitleAr" class="text-xs font-bold text-white"></div>
-    <div id="tooltipProgress" class="font-en text-[11px] text-amber-300 mt-1"></div>
-  </div>
-
-  <!-- ======================= CUSTOM IMAGES UPLOAD DRAWER ======================= -->
-  <div id="imageDrawer" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-    <div class="hud-glass rounded-3xl w-full max-w-lg p-5 sm:p-6 border border-purple-400/40 relative max-h-[90vh] overflow-y-auto">
-      <button onclick="closeImageDrawer()" class="absolute top-4 end-4 w-8 h-8 rounded-lg bg-slate-900/80 hover:bg-slate-800 border border-white/15 text-slate-300 flex items-center justify-center text-sm" aria-label="Close">&times;</button>
-      <h3 class="text-lg font-extrabold text-white mb-1">تخصيص صور الكوكب والقارات</h3>
-      <p class="text-xs text-slate-300 mb-4">ارفع صورك الخاصة (الكوكب، الخريطة، أو صور الـ Close-up) لتظهر مباشرة كخلفيات تفاعلية خلف النقاط المضيئة.</p>
-
-      <div class="space-y-3 text-xs">
-        <label class="flex items-center justify-between p-3 rounded-xl bg-slate-950/75 border border-white/10 cursor-pointer hover:border-cyan-400/50">
-          <span class="font-bold text-cyan-300">1. صورة الكوكب (Landing View)</span>
-          <input type="file" accept="image/*" class="hidden" onchange="uploadCustomImage(event, 'planet')" />
-          <span id="up-status-planet" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200">اختر صورة</span>
-        </label>
-
-        <label class="flex items-center justify-between p-3 rounded-xl bg-slate-950/75 border border-white/10 cursor-pointer hover:border-cyan-400/50">
-          <span class="font-bold text-cyan-300">2. صورة الخريطة الشاملة (World Map)</span>
-          <input type="file" accept="image/*" class="hidden" onchange="uploadCustomImage(event, 'world')" />
-          <span id="up-status-world" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200">اختر صورة</span>
-        </label>
-
-        <label class="flex items-center justify-between p-3 rounded-xl bg-slate-950/75 border border-amber-400/20 cursor-pointer hover:border-amber-400/60">
-          <span class="font-bold text-amber-300">3. قارة Accounting Close-up</span>
-          <input type="file" accept="image/*" class="hidden" onchange="uploadCustomImage(event, 'accounting')" />
-          <span id="up-status-accounting" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200">اختر صورة</span>
-        </label>
-
-        <label class="flex items-center justify-between p-3 rounded-xl bg-slate-950/75 border border-purple-400/20 cursor-pointer hover:border-purple-400/60">
-          <span class="font-bold text-purple-300">4. قارة HR Close-up</span>
-          <input type="file" accept="image/*" class="hidden" onchange="uploadCustomImage(event, 'hr')" />
-          <span id="up-status-hr" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200">اختر صورة</span>
-        </label>
-
-        <label class="flex items-center justify-between p-3 rounded-xl bg-slate-950/75 border border-pink-400/20 cursor-pointer hover:border-pink-400/60">
-          <span class="font-bold text-pink-300">5. قارة Marketing Close-up</span>
-          <input type="file" accept="image/*" class="hidden" onchange="uploadCustomImage(event, 'marketing')" />
-          <span id="up-status-marketing" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200">اختر صورة</span>
-        </label>
-
-        <label class="flex items-center justify-between p-3 rounded-xl bg-slate-950/75 border border-fuchsia-400/20 cursor-pointer hover:border-fuchsia-400/60">
-          <span class="font-bold text-fuchsia-300">6. قارة PR Close-up</span>
-          <input type="file" accept="image/*" class="hidden" onchange="uploadCustomImage(event, 'pr')" />
-          <span id="up-status-pr" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200">اختر صورة</span>
-        </label>
-      </div>
-
-      <div class="flex gap-2 mt-5">
-        <button onclick="clearCustomImages()" class="flex-1 py-2.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/40 text-rose-200 font-bold text-xs transition">
-          مسح الصور المخصصة
-        </button>
-        <button onclick="closeImageDrawer()" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-purple-600 text-white font-bold text-xs transition">
-          تم، حفظ العرض
-        </button>
-      </div>
-    </div>
-  </div>
 
   <!-- ======================= LANDMARK QUIZ MODAL ======================= -->
   <div id="landmarkModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalTitleAr">
@@ -1478,33 +1209,49 @@
 
   <!-- ======================= VICTORY / EXPLORER BADGE MODAL ======================= -->
   <div id="victoryModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="victoryTitle">
-    <div class="hud-glass rounded-3xl w-full max-w-md p-6 border border-amber-400/50 text-center relative overflow-hidden">
-      <div class="text-4xl mb-2">🏆</div>
-      <h2 id="victoryTitle" class="text-2xl font-extrabold bg-gradient-to-l from-amber-300 via-pink-300 to-cyan-300 bg-clip-text text-transparent">
-        مبروك! أتممت الرحلة
-      </h2>
-      <p class="font-en text-xs text-slate-300 tracking-wider mt-0.5 mb-4">PLANET OF THE ELITERS — 12/12 UNLOCKED</p>
+    <div class="achievement-card hud-glass rounded-3xl w-full max-w-md p-5 sm:p-7 border border-cyan-300/30 text-center relative overflow-hidden">
+      <div id="achievementKicker" class="achievement-kicker font-en">اكتملت الرحلة • 12 / 12</div>
+      <h2 id="victoryTitle" class="text-2xl font-extrabold text-white mt-2">اكتملت الرحلة</h2>
+      <p id="victoryMessage" class="text-sm text-slate-300 max-w-sm mx-auto mt-2 mb-5 leading-relaxed">فتحت كل الإشارات وأكملت استكشاف خريطة الكوكب.</p>
 
-      <div class="rounded-2xl p-5 bg-gradient-to-br from-slate-900 via-purple-950/75 to-slate-900 border border-cyan-400/40 shadow-xl shadow-purple-500/20 mb-4">
-        <div class="font-en text-[10px] tracking-[0.2em] text-cyan-300 mb-1">OFFICIAL EXPLORER BADGE</div>
-        <div id="victoryBadgeTitle" class="text-base font-extrabold text-amber-300 mb-2">وسام مستكشف كوكب الإيليترز</div>
-        <div id="badgePlayerName" class="text-xl font-bold text-white mb-2">Eliter Explorer</div>
-        <div class="flex items-center justify-center gap-4 text-xs text-slate-300 font-en">
-          <span id="victoryTime">Time: 00:00</span>
-          <span>•</span>
-          <span>Score: 12/12</span>
+      <div class="explorer-achievement mb-5">
+        <button id="downloadBadgeButton" type="button" onclick="downloadExplorerBadge()" class="badge-download-button rounded-full text-cyan-100" aria-label="تحميل الوسام" title="تحميل الوسام">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3"/>
+          </svg>
+        </button>
+        <div class="explorer-mark" role="img" aria-label="Explorer compass insignia">
+          <span class="explorer-mark-orbit"></span>
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <path class="mark-axis" d="M50 17v66M17 50h66"/>
+            <circle class="mark-orbit" cx="50" cy="50" r="29"/>
+            <path class="mark-compass" d="m50 27 8 21-8 25-8-25 8-21Z"/>
+            <path class="mark-horizon" d="M28 66h13m18 0h13"/>
+            <circle class="mark-core" cx="50" cy="50" r="3.5"/>
+          </svg>
         </div>
+        <div class="explorer-badge-copy">
+          <div id="achievementEyebrow" class="font-en text-[10px] tracking-[0.22em] text-cyan-200">وسام الاستكشاف</div>
+          <div id="victoryBadgeTitle" class="text-lg font-extrabold text-white mt-1">وسام المستكشف</div>
+          <div id="badgePlayerName" class="text-sm font-bold text-cyan-100 mt-2">Eliter Explorer</div>
+          <div class="achievement-stats flex items-center justify-center gap-3 text-xs text-slate-300 font-en mt-3">
+            <span id="victoryTime">الوقت 00:00</span>
+            <span aria-hidden="true" class="text-cyan-300">•</span>
+            <span id="victoryScore">12 / 12 إشارات</span>
+          </div>
+        </div>
+        <p id="badgeDownloadStatus" class="hidden text-xs text-rose-200 text-center mb-3" role="status" aria-live="polite"></p>
       </div>
 
       <div class="mb-4 text-start">
         <label id="badgeNameLabel" for="playerNameInput" class="block text-xs text-slate-300 mb-1 font-semibold">اكتب اسمك ليظهر على الوسام:</label>
         <input id="playerNameInput" type="text" maxlength="26" placeholder="مثال: أحمد / سارة"
                oninput="updateBadgeName(this.value)"
-               class="w-full px-4 py-2.5 rounded-xl bg-slate-950/90 border border-cyan-500/40 text-white text-sm focus:outline-none focus:border-pink-400" />
+               class="w-full px-4 py-2.5 rounded-xl bg-slate-950/90 border border-cyan-500/40 text-white text-sm focus:border-cyan-200" />
       </div>
 
       <div class="flex flex-col sm:flex-row gap-2.5">
-        <button id="restartGameText" onclick="restartGame()" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-purple-600 hover:opacity-90 text-white font-bold text-sm transition">
+        <button id="restartGameText" onclick="restartGame()" class="flex-1 py-3 rounded-2xl btn-neon-enter text-white font-extrabold text-sm">
           إعادة الرحلة
         </button>
         <button id="continueExploringText" onclick="closeVictoryModal()" class="flex-1 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-white/15 text-slate-200 font-bold text-sm transition">
@@ -1584,11 +1331,11 @@
 
     const LANDMARK_COPY = {
       acc_1: {
-        ar: ['برج الميزانية', 'Ledger Tower', 'أعلى برج في القارة؛ يُسجَّل فيه كل إدخال مالي وتُوازن داخله الأصول والالتزامات للحفاظ على استقرار الكوكب.', 'وفقًا للمعادلة المحاسبية: الأصول = الالتزامات + ...؟', ['حقوق الملكية', 'المصروفات التشغيلية', 'الضرائب المؤجلة'], 'تذكّر ما يتبقى للملاك بعد خصم الالتزامات.'],
+        ar: ['برج الميزانية', 'Ledger Tower', 'أعلى برج في القارة؛ يُسجَّل فيه كل إدخال مالي وتُوازن داخله الأصول والالتزامات للحفاظ على استقرار الكوكب.', 'طبقًا للمعادلة المحاسبية: الأصول = الالتزامات + ...؟', ['حقوق الملكية', 'المصروفات التشغيلية', 'الضرائب المؤجلة'], 'تذكّر ما يتبقى للملاك بعد خصم الالتزامات.'],
         en: ['Ledger Tower', 'Ledger Tower', 'The continent’s tallest tower, where financial entries are recorded and assets and liabilities are kept balanced.', 'According to the accounting equation: Assets = Liabilities + ...?', ['Equity', 'Operating expenses', 'Deferred taxes'], 'Remember what remains for the owners after liabilities are deducted.']
       },
       acc_2: {
-        ar: ['خزانة البيانات', 'Data Vault', 'خزانة مشفرة تحلل التكاليف والأرباح وتكشف بدقة كفاءة المشاريع والأنشطة.', 'ما الذي يقيس الإيرادات مطروحًا منها المصروفات؟', ['رأس المال العامل', 'صافي الربح', 'الأصول المتداولة'], 'الرقم النهائي الذي يوضح المكسب أو الخسارة.'],
+        ar: ['خزانة البيانات', 'Data Vault', 'خزانة مشفرة تحلل التكاليف والأرباح وتكشف بدقة كفاءة المشاريع والأنشطة.', 'الإيرادات مطروحًا منها جميع المصروفات تساوي؟', ['رأس المال العامل', 'صافي الربح', 'الأصول المتداولة'], 'الرقم النهائي الذي يوضح المكسب أو الخسارة.'],
         en: ['Data Vault', 'Data Vault', 'An encrypted vault that analyzes costs and profits to reveal the efficiency of projects and activities.', 'What is calculated from revenue minus expenses?', ['Working capital', 'Net profit', 'Current assets'], 'The final figure that shows whether a project made a profit or loss.']
       },
       acc_3: {
@@ -1598,12 +1345,12 @@
       hr_1: { ar: ['بوابة المواهب', 'Talent Gate', 'محطة انضمام الأعضاء الجدد وتحديد الاحتياج الوظيفي بدقة.', 'ما هي الخطوة الأولى الصحيحة في التوظيف؟', ['نشر الإعلان فورًا', 'تحديد الاحتياج الوظيفي', 'إجراء المقابلة النهائية'], 'عرف احتياجات الوظيفة قبل البحث عن المرشح.'], en: ['Talent Gate', 'Talent Gate', 'The first stop for new members, where workforce needs are identified with precision.', 'What is the correct first step in recruitment?', ['Post the vacancy immediately', 'Define the role requirements', 'Conduct the final interview'], 'Understand the role requirements before searching for candidates.'] },
       hr_2: { ar: ['مركز التطوير', 'Growth Hub', 'مركز تدريبي يرفع كفاءة الأعضاء ويساعد الجدد على الاندماج بسرعة.', 'ما الذي يساعد الأعضاء الجدد على التأقلم؟', ['تركهم يكتشفون وحدهم', 'التهيئة والانضمام', 'زيادة المهام من أول يوم'], 'هي رحلة التعريف بالفريق والثقافة والأدوات.'], en: ['Growth Hub', 'Growth Hub', 'A training center that develops members and helps newcomers integrate quickly.', 'What helps new members adapt faster?', ['Letting them figure everything out alone', 'A structured onboarding process', 'Adding tasks from the first day'], 'Onboarding introduces the team, culture, and tools.'] },
       hr_3: { ar: ['شبكة الثقافة', 'Culture Grid', 'شبكة تربط الأعضاء وتحافظ على روح الفريق الإيجابية.', 'ما هو المفتاح للحفاظ على الأعضاء المتميزين؟', ['التقدير وبيئة العمل الداعمة', 'اجتماعات طويلة يوميًا', 'تجاهل التغذية الراجعة'], 'المتميزون يستمرون حيث يشعرون بالقيمة والدعم.'], en: ['Culture Grid', 'Culture Grid', 'A network that connects members and sustains a positive team culture.', 'What is key to retaining high-performing members?', ['Recognition and a supportive environment', 'Long daily meetings', 'Ignoring feedback'], 'Top performers stay where they feel valued and supported.'] },
-      marketing_1: { ar: ['برج العلامة', 'Brand Tower', 'برج الهوية الذي يحوّل رؤية العلامة إلى تجربة بصرية متسقة.', 'ما العنصر الأساسي للعلامة القوية؟', ['الهوية المتسقة', 'تكرار الرسالة عشوائيًا', 'تجنب معرفة الجمهور'], 'الاتساق والثبات يبنيان الثقة.'], en: ['Brand Tower', 'Brand Tower', 'The identity tower that turns a brand vision into a consistent visual experience.', 'What is the foundation of a strong brand?', ['A consistent identity', 'Randomly repeated messages', 'Avoiding audience research'], 'Consistency and coherence build trust.'] },
-      marketing_2: { ar: ['مختبر المحتوى', 'Content Lab', 'مختبر تصنع فيه الأفكار والرسائل والحملات الموجهة للجمهور.', 'ما الذي يجعل المحتوى مؤثرًا؟', ['فهم الجمهور وغرض الرسالة', 'إضافة عدد كبير من الشعارات', 'النشر بدون خطة'], 'الصلة بالجمهور والهدف تصنع التأثير.'], en: ['Content Lab', 'Content Lab', 'A lab where ideas, messages, and campaigns are shaped for the intended audience.', 'What makes content effective?', ['Understanding the audience and message purpose', 'Adding many slogans', 'Publishing without a plan'], 'Relevance to the audience and a clear purpose create impact.'] },
-      marketing_3: { ar: ['مرصد الجمهور', 'Audience Observatory', 'منصة تحليل الجمهور التي تحول البيانات إلى قرارات تسويقية أفضل.', 'ما الفائدة الأساسية من تحليل الجمهور؟', ['إرسال محتوى عشوائي', 'فهم الاحتياجات وتخصيص الرسائل', 'إلغاء القياسات'], 'البيانات تساعدنا في تقديم الرسالة المناسبة للشخص المناسب.'], en: ['Audience Observatory', 'Audience Observatory', 'An audience analytics platform that turns data into better marketing decisions.', 'What is the main benefit of audience analysis?', ['Sending random content', 'Understanding needs and tailoring messages', 'Removing measurements'], 'Data helps deliver the right message to the right audience.'] },
-      pr_1: { ar: ['مركز العلاقات', 'Relations Center', 'المحطة التي تُدار فيها العلاقات العامة وتُبنى الثقة مع الجمهور والشركاء.', 'ما أساس العلاقة العامة الناجحة؟', ['الثقة والشفافية', 'تجنب التواصل', 'الوعود غير الواقعية'], 'الثقة تتكوّن بالمصداقية والوضوح المستمر.'], en: ['Relations Center', 'Relations Center', 'The hub that manages public relations and builds trust with audiences and partners.', 'What is the foundation of successful public relations?', ['Trust and transparency', 'Avoiding communication', 'Making unrealistic promises'], 'Trust grows through credibility and consistent clarity.'] },
-      pr_2: { ar: ['مسرح الشراكات', 'Partnership Arena', 'الساحة التي تُعقد فيها الرعايات والتغطيات والفعاليات الناجحة.', 'ما الذي يجعل عرض الرعاية ناجحًا؟', ['إبراز القيمة المتبادلة', 'طلب التمويل دون عرض عائد', 'إرسال رسالة طويلة ومكررة'], 'الشريك يحتاج أن يفهم كيف يستفيد هو أيضًا.'], en: ['Partnership Arena', 'Partnership Arena', 'The arena where sponsorships, media coverage, and successful events come together.', 'What makes a sponsorship pitch successful?', ['Demonstrating mutual value', 'Requesting funds without a clear return', 'Sending a long repeated message'], 'A partner needs to understand how both sides will benefit.'] },
-      pr_3: { ar: ['برج التواصل', 'Communication Tower', 'برج إدارة الرسائل والأزمات والحضور الإعلامي لكوكب الإيليترز.', 'كيف تتعامل العلاقات العامة مع الموقف الصعب؟', ['تأخير الرد بلا معلومات', 'استجابة سريعة وشفافة ومعلومات دقيقة', 'حذف جميع البيانات'], 'السرعة والشفافية هما الأساس في إدارة الأزمات.'], en: ['Communication Tower', 'Communication Tower', 'A tower for managing messages, crises, and media presence across the planet.', 'How should public relations handle a difficult situation?', ['Delay with no information', 'Respond quickly and transparently with accurate information', 'Remove all records'], 'Speed and transparency are essential during a crisis.'] }
+      mkt_1: { ar: ['برج البث', 'Signal Tower', 'يبث الإشارات الإبداعية الأولى التي تلفت الأنظار وسط ضجيج الإنترنت.', 'ما الهدف الأساسي للـ Hook في أول 3 ثوانٍ؟', ['شرح كل التفاصيل التقنية', 'إيقاف التمرير وجذب الانتباه', 'إضافة أكبر عدد من الهاشتاجات'], 'الـ Hook يشد الانتباه ويمنع المشاهد من تخطي المحتوى.'], en: ['Signal Tower', 'Signal Tower', 'It broadcasts the first creative signals, drawing attention amid the noise of the internet.', 'What is the main goal of a hook in the first 3 seconds?', ['Explain every technical detail', 'Stop the scroll and capture attention', 'Add as many hashtags as possible'], 'A hook captures attention before viewers scroll past.'] },
+      mkt_2: { ar: ['ساحة الهوية', 'Brand Plaza', 'المكان الذي تتشكل فيه شخصية العلامة التجارية وصوتها البصري المميز.', 'ما الذي يجعل العلامة التجارية لا تُنسى؟', ['تقليد المنافسين دائمًا', 'الاتساق والقيمة الفريدة', 'تغيير الألوان كل أسبوع'], 'الاتساق والقيمة الواضحة يساعدان الجمهور على تذكّر العلامة.'], en: ['Brand Plaza', 'Brand Plaza', 'The place where a brand’s personality and visual voice take shape.', 'What makes a brand memorable?', ['Always imitate competitors', 'Consistency and unique value', 'Change its colors every week'], 'Consistency and a clear point of difference make a brand memorable.'] },
+      mkt_3: { ar: ['ميناء التحويل', 'Conversion Port', 'الميناء الذي تتحول عنده المشاهدات والتفاعلات إلى خطوات فعلية.', 'إلى ماذا يرمز اختصار CTA في التسويق؟', ['Creative Team Action', 'Call to Action (دعوة لاتخاذ إجراء)', 'Content Time Analysis'], 'CTA دعوة واضحة للجمهور لاتخاذ الخطوة التالية.'], en: ['Conversion Port', 'Conversion Port', 'The port where views and engagement turn into meaningful action.', 'What does CTA stand for in marketing?', ['Creative Team Action', 'Call to Action', 'Content Time Analysis'], 'A CTA clearly invites the audience to take the next step.'] },
+      pr_1: { ar: ['قبة السمعة', 'Reputation Dome', 'القبة الحامية لصورة الكيان ومصداقيته أمام الجمهور والشركاء.', 'ما الفرق الجوهري بين العلاقات العامة والإعلانات المدفوعة؟', ['العلاقات العامة تبني المصداقية والثقة على المدى الطويل', 'العلاقات العامة تُستخدم فقط للمبيعات السريعة', 'لا يوجد فرق بينهما'], 'الإعلان يُشترى بالمال، أما الثقة والمصداقية فتُكتسبان.'], en: ['Reputation Dome', 'Reputation Dome', 'The dome that protects the organization’s image and credibility with audiences and partners.', 'What is the key difference between PR and paid advertising?', ['PR builds long-term credibility and trust', 'PR is only used for quick sales', 'There is no difference'], 'Advertising is purchased; credibility and trust are earned.'] },
+      pr_2: { ar: ['رادار الأزمات', 'Crisis Radar', 'يرصد الإشاعات والتعليقات السلبية مبكرًا للتعامل معها باحترافية.', 'ما أفضل تصرف أولي عند حدوث أزمة علاقات عامة؟', ['تجاهل الأمر تمامًا', 'الشفافية والرد السريع المدروس', 'الرد بانفعال على التعليقات'], 'الوضوح والسرعة المنظمة يمنعان تضخم الشائعات.'], en: ['Crisis Radar', 'Crisis Radar', 'It detects rumors and negative feedback early so they can be handled professionally.', 'What is the best first response to a PR crisis?', ['Ignore it completely', 'Respond promptly and thoughtfully with transparency', 'Reply emotionally to comments'], 'A clear, timely response helps prevent rumors from spreading.'] },
+      pr_3: { ar: ['مسرح الشراكات', 'Partnership Arena', 'الساحة التي تُعقد فيها الرعايات والتغطيات والفعاليات الناجحة.', 'ما الذي يجعل عرض الرعاية ناجحًا؟', ['إبراز القيمة المتبادلة', 'طلب التمويل دون توضيح العائد', 'إرسال رسالة طويلة ومكررة'], 'الشريك يحتاج أن يفهم كيف يستفيد الطرفان من التعاون.'], en: ['Partnership Arena', 'Partnership Arena', 'The arena where sponsorships, media coverage, and successful events come together.', 'What makes a sponsorship pitch successful?', ['Show the mutual value', 'Ask for funding without explaining the return', 'Send a long, repetitive message'], 'A partner should understand how both sides benefit from the collaboration.'] }
     };
 
     function landmarkText(id) {
@@ -1622,89 +1369,154 @@
     // ============================================================
     const canvas = document.getElementById('starfield');
     const ctx = canvas.getContext('2d');
+    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const starColors = [
+      { rgb: '204, 224, 255', weight: 0.19 },
+      { rgb: '245, 248, 255', weight: 0.52 },
+      { rgb: '255, 232, 184', weight: 0.18 },
+      { rgb: '255, 187, 133', weight: 0.11 }
+    ];
     let stars = [];
+    let shootingStars = [];
+    let reducedMotion = motionPreference.matches;
+    let animationFrame = null;
+    let width = 0;
+    let height = 0;
+    let pixelRatio = 1;
+    let nextShootingStar = 0;
+
+    function randomBetween(min, max) {
+      return min + Math.random() * (max - min);
+    }
+
+    function createStar(x, y) {
+      const colorChoice = Math.random();
+      let totalWeight = 0;
+      const color = starColors.find(item => {
+        totalWeight += item.weight;
+        return colorChoice <= totalWeight;
+      }) || starColors[1];
+      const bright = Math.random() < 0.025;
+
+      return {
+        x,
+        y,
+        rgb: color.rgb,
+        radius: bright ? randomBetween(0.9, 1.45) : randomBetween(0.35, 0.9),
+        alpha: bright ? randomBetween(0.62, 0.86) : randomBetween(0.2, 0.48),
+        twinkle: bright ? randomBetween(0.12, 0.25) : randomBetween(0.035, 0.14),
+        speed: randomBetween(0.55, 1.8),
+        phase: randomBetween(0, Math.PI * 2),
+        bright
+      };
+    }
 
     function resizeStarfield() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-      stars = Array.from({ length: Math.min(130, Math.floor((canvas.width * canvas.height) / 9000)) }, () => ({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        r: Math.random() * 1.4 + 0.3,
-        a: Math.random() * 0.7 + 0.2,
-        s: Math.random() * 0.015 + 0.004
-      }));
+      width = window.innerWidth;
+      height = window.innerHeight;
+      pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * pixelRatio);
+      canvas.height = Math.round(height * pixelRatio);
+      ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+
+      const starCount = Math.min(260, Math.max(100, Math.floor((width * height) / 8500)));
+      stars = Array.from({ length: starCount }, () =>
+        createStar(Math.random() * width, Math.random() * height)
+      );
     }
 
-    function drawStars() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      for (const st of stars) {
-        st.a += st.s;
-        if (st.a > 1 || st.a < 0.15) st.s = -st.s;
-        ctx.fillStyle = `rgba(226, 232, 240, ${st.a})`;
+    function drawStar(star, time) {
+      const alpha = Math.max(0.06, Math.min(1, star.alpha + Math.sin(time * star.speed + star.phase) * star.twinkle));
+      if (star.bright) {
+        const glow = ctx.createRadialGradient(star.x, star.y, 0, star.x, star.y, star.radius * 8);
+        glow.addColorStop(0, `rgba(${star.rgb}, ${alpha * 0.38})`);
+        glow.addColorStop(1, `rgba(${star.rgb}, 0)`);
+        ctx.fillStyle = glow;
         ctx.beginPath();
-        ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+        ctx.arc(star.x, star.y, star.radius * 8, 0, Math.PI * 2);
         ctx.fill();
+
+        ctx.strokeStyle = `rgba(${star.rgb}, ${alpha * 0.28})`;
+        ctx.lineWidth = 0.55;
+        ctx.beginPath();
+        ctx.moveTo(star.x - star.radius * 4, star.y);
+        ctx.lineTo(star.x + star.radius * 4, star.y);
+        ctx.moveTo(star.x, star.y - star.radius * 4);
+        ctx.lineTo(star.x, star.y + star.radius * 4);
+        ctx.stroke();
       }
-      requestAnimationFrame(drawStars);
+
+      ctx.fillStyle = `rgba(${star.rgb}, ${alpha})`;
+      ctx.beginPath();
+      ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+      ctx.fill();
     }
 
-    window.addEventListener('resize', resizeStarfield);
+    function drawShootingStars(time) {
+      if (time >= nextShootingStar) {
+        const distance = randomBetween(150, Math.min(320, Math.max(170, width * 0.3)));
+        shootingStars.push({
+          x: randomBetween(width * 0.35, width * 1.05),
+          y: randomBetween(0, height * 0.42),
+          dx: -distance,
+          dy: distance * randomBetween(0.24, 0.43),
+          start: time,
+          duration: randomBetween(650, 1050)
+        });
+        nextShootingStar = time + randomBetween(4200, 7600);
+      }
+
+      shootingStars = shootingStars.filter(star => time - star.start < star.duration);
+      for (const star of shootingStars) {
+        const progress = (time - star.start) / star.duration;
+        const headX = star.x + star.dx * progress;
+        const headY = star.y + star.dy * progress;
+        const tailX = headX - star.dx * 0.24;
+        const tailY = headY - star.dy * 0.24;
+        const fade = Math.sin(progress * Math.PI);
+        const trail = ctx.createLinearGradient(tailX, tailY, headX, headY);
+        trail.addColorStop(0, 'rgba(215, 229, 255, 0)');
+        trail.addColorStop(0.75, `rgba(215, 229, 255, ${fade * 0.28})`);
+        trail.addColorStop(1, `rgba(255, 249, 230, ${fade * 0.9})`);
+        ctx.strokeStyle = trail;
+        ctx.lineWidth = 1.35;
+        ctx.shadowBlur = 9;
+        ctx.shadowColor = 'rgba(194, 219, 255, 0.65)';
+        ctx.beginPath();
+        ctx.moveTo(tailX, tailY);
+        ctx.lineTo(headX, headY);
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+      }
+    }
+
+    function drawStars(timestamp = 0) {
+      const time = reducedMotion ? 0 : timestamp / 1000;
+      ctx.clearRect(0, 0, width, height);
+      stars.forEach(star => drawStar(star, time));
+      if (reducedMotion) return;
+
+      drawShootingStars(timestamp);
+      animationFrame = window.requestAnimationFrame(drawStars);
+    }
+
+    function updateMotionPreference() {
+      reducedMotion = motionPreference.matches;
+      if (animationFrame !== null) window.cancelAnimationFrame(animationFrame);
+      animationFrame = null;
+      shootingStars = [];
+      nextShootingStar = performance.now() + randomBetween(2200, 4200);
+      if (reducedMotion) drawStars(0);
+      else animationFrame = window.requestAnimationFrame(drawStars);
+    }
+
+    window.addEventListener('resize', () => {
+      resizeStarfield();
+      if (reducedMotion) drawStars(0);
+    });
+    motionPreference.addEventListener('change', updateMotionPreference);
     resizeStarfield();
-    drawStars();
-
-    // ============================================================
-    // 3. CUSTOM IMAGES UPLOAD (FileReader)
-    // ============================================================
-    const customImages = {};
-
-    function openImageDrawer() {
-      sfx.click();
-      document.getElementById('imageDrawer').classList.remove('hidden');
-      document.getElementById('imageDrawer').classList.add('flex');
-    }
-
-    function closeImageDrawer() {
-      document.getElementById('imageDrawer').classList.add('hidden');
-      document.getElementById('imageDrawer').classList.remove('flex');
-    }
-
-    function uploadCustomImage(event, key) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        customImages[key] = e.target.result;
-        const statusEl = document.getElementById(`up-status-${key}`);
-        if (statusEl) {
-          statusEl.textContent = 'تم التحميل ✓';
-          statusEl.className = 'px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 font-bold';
-        }
-        applyCustomBackgrounds();
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function applyCustomBackgrounds() {
-      document.getElementById('bg-planet').style.backgroundImage = customImages.planet ? `url(${customImages.planet})` : 'none';
-      document.getElementById('bg-world').style.backgroundImage = customImages.world ? `url(${customImages.world})` : 'none';
-      if (currentContinent) {
-        document.getElementById('bg-continent').style.backgroundImage = customImages[currentContinent] ? `url(${customImages[currentContinent]})` : 'none';
-      }
-    }
-
-    function clearCustomImages() {
-      Object.keys(customImages).forEach(k => delete customImages[k]);
-      ['planet', 'world', 'accounting', 'hr', 'marketing', 'pr'].forEach(key => {
-        const statusEl = document.getElementById(`up-status-${key}`);
-        if (statusEl) {
-          statusEl.textContent = 'اختر صورة';
-          statusEl.className = 'px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200';
-        }
-      });
-      applyCustomBackgrounds();
-      document.getElementById('bg-continent').style.backgroundImage = 'none';
-    }
+    updateMotionPreference();
 
     // ============================================================
     // 4. GAME DATA: 4 CONTINENTS & 12 LANDMARKS
@@ -1717,22 +1529,13 @@
         primary: '#ffd700',
         secondary: '#00f0ff',
         lore: 'مركز الطاقة المالية لكوكب الإيليترز. هنا يتم تسجيل كل قيد، تحليل كل تكلفة، وضمان استقرار الميزانية بدقة متناهية.',
-        shapePath: 'M110 155 L240 65 L480 55 L740 95 L815 215 L765 340 L585 405 L310 395 L125 320 Z',
-        decorSvg: `
-          <g opacity="0.32" stroke="#ffd700" stroke-width="1.5" fill="rgba(255,215,0,0.08)">
-            <rect x="160" y="130" width="26" height="60" rx="4" />
-            <rect x="192" y="105" width="32" height="85" rx="4" />
-            <circle cx="715" cy="175" r="24" />
-            <circle cx="735" cy="195" r="18" />
-          </g>`,
         landmarks: [
           {
             id: 'acc_1',
             nameAr: 'برج الميزانية',
             nameEn: 'Ledger Tower',
-            x: 245, y: 205,
             lore: 'أعلى برج في القارة؛ يُسجَّل فيه كل إدخال مالي وتُوازن داخله الأصول والالتزامات للحفاظ على استقرار الكوكب.',
-            question: 'وفقًا للمعادلة المحاسبية: الأصول = الالتزامات + ...؟',
+            question: 'طبقًا للمعادلة المحاسبية: الأصول = الالتزامات + ...؟',
             options: ['حقوق الملكية (Equity)', 'المصروفات التشغيلية', 'الضرائب المؤجلة'],
             correct: 0,
             hint: 'تذكّر ما يتبقى للملاك بعد خصم جميع الالتزامات.'
@@ -1741,9 +1544,8 @@
             id: 'acc_2',
             nameAr: 'خزانة البيانات',
             nameEn: 'Data Vault',
-            x: 470, y: 150,
             lore: 'خزانة مشفرة تحلل التكاليف والأرباح لتكشف بدقة مدى كفاءة المشاريع والأنشطة.',
-            question: 'ما الذي يقيس الإيرادات مطروحًا منها جميع المصروفات؟',
+            question: 'الإيرادات مطروحًا منها جميع المصروفات تساوي؟',
             options: ['رأس المال العامل', 'صافي الربح (Net Profit)', 'الأصول المتداولة'],
             correct: 1,
             hint: 'هو الرقم النهائي الذي يوضح هل حقق المشروع مكسبًا أم خسارة.'
@@ -1752,7 +1554,6 @@
             id: 'acc_3',
             nameAr: 'جسر التدقيق',
             nameEn: 'Audit Bridge',
-            x: 645, y: 265,
             lore: 'البوابة المسؤولة عن مراجعة الأرقام ومطابقة السجلات لضمان الشفافية الكاملة.',
             question: 'لماذا تُعد عملية المطابقة (Reconciliation) مهمة جدًا؟',
             options: ['لزيادة عدد الفواتير', 'للتأكد من تطابق السجلات والواقع', 'لإخفاء الأخطاء القديمة'],
@@ -1768,19 +1569,11 @@
         primary: '#b026ff',
         secondary: '#00f0ff',
         lore: 'القلب النابض لكوكب الإيليترز. هنا يتم اكتشاف المواهب، تطوير المهارات، وبناء ثقافة فريق قوية مترابطة.',
-        shapePath: 'M95 190 L260 65 L560 58 L795 130 L820 285 L685 398 L395 408 L175 340 Z',
-        decorSvg: `
-          <g opacity="0.28" stroke="#00f0ff" stroke-width="1.5" fill="none">
-            <circle cx="195" cy="145" r="28" stroke-dasharray="5 5" />
-            <circle cx="715" cy="165" r="34" stroke-dasharray="6 4" />
-            <line x1="195" y1="145" x2="475" y2="145" />
-          </g>`,
         landmarks: [
           {
             id: 'hr_1',
             nameAr: 'بوابة المواهب',
             nameEn: 'Talent Gate',
-            x: 255, y: 240,
             lore: 'المحطة الأولى لانضمام الأعضاء الجدد؛ يتم فيها تحديد الاحتياج بدقة وتصفية المرشحين.',
             question: 'ما هي الخطوة الأولى الصحيحة في عملية التوظيف؟',
             options: ['نشر الإعلان فورًا', 'تحديد الاحتياج الوظيفي (Job Analysis)', 'إجراء المقابلة النهائية'],
@@ -1791,7 +1584,6 @@
             id: 'hr_2',
             nameAr: 'مركز التطوير',
             nameEn: 'Growth Hub',
-            x: 475, y: 145,
             lore: 'المجمع التدريبي الذي يرفع كفاءة الأعضاء ويساعد الجدد على الاندماج السريع في الفريق.',
             question: 'ما الذي يساعد الأعضاء الجدد على التأقلم السريع؟',
             options: ['تركهم يكتشفون وحدهم', 'التهيئة (Onboarding)', 'زيادة المهام من أول يوم'],
@@ -1802,7 +1594,6 @@
             id: 'hr_3',
             nameAr: 'شبكة الثقافة',
             nameEn: 'Culture Grid',
-            x: 660, y: 270,
             lore: 'الشبكة التي تربط جميع الأعضاء ببعضهم وتحافظ على الروح الإيجابية داخل الكوكب.',
             question: 'ما هو المفتاح الأساسي للحفاظ على الأعضاء المتميزين؟',
             options: ['التقدير وبيئة العمل الداعمة', 'الاجتماعات الطويلة اليومية', 'تجاهل التغذية الراجعة'],
@@ -1818,18 +1609,11 @@
         primary: '#ff00aa',
         secondary: '#3b82f6',
         lore: 'محطة الإرسال الإبداعي للكوكب. هنا تُصنع الرسائل القوية، وتُبنى الهوية البصرية، وتتحول المشاهدات إلى نتائج حقيقية.',
-        shapePath: 'M120 135 L335 55 L645 78 L810 195 L745 360 L495 415 L235 385 L95 270 Z',
-        decorSvg: `
-          <g opacity="0.28" stroke="#ff00aa" stroke-width="1.5" fill="rgba(255,0,170,0.08)">
-            <polygon points="180,210 200,120 220,210" />
-            <rect x="615" y="100" width="75" height="42" rx="6" />
-          </g>`,
         landmarks: [
           {
             id: 'mkt_1',
             nameAr: 'برج البث',
             nameEn: 'Signal Tower',
-            x: 245, y: 185,
             lore: 'يبث الإشارات الإبداعية الأولى التي تلفت الأنظار وسط ضجيج الإنترنت.',
             question: 'ما هو الهدف الأساسي للـ Hook في أول 3 ثوانٍ؟',
             options: ['شرح كل التفاصيل التقنية', 'إيقاف التمرير وجذب الانتباه', 'إضافة أكبر عدد من الهاشتاجات'],
@@ -1840,7 +1624,6 @@
             id: 'mkt_2',
             nameAr: 'ساحة الهوية',
             nameEn: 'Brand Plaza',
-            x: 470, y: 265,
             lore: 'المكان الذي تتشكل فيه شخصية العلامة التجارية وصوتها البصري المميز.',
             question: 'ما الذي يجعل أي علامة تجارية (Brand) لا تُنسى؟',
             options: ['تقليد المنافسين دائمًا', 'الاتساق والقيمة الفريدة', 'تغيير الألوان كل أسبوع'],
@@ -1851,7 +1634,6 @@
             id: 'mkt_3',
             nameAr: 'ميناء التحويل',
             nameEn: 'Conversion Port',
-            x: 665, y: 180,
             lore: 'الميناء الذي تتحول عنده المشاهدات والتفاعلات إلى قرارات وخطوات فعلية.',
             question: 'إلى ماذا يرمز اختصار CTA في التسويق؟',
             options: ['Creative Team Action', 'Call to Action (دعوة لاتخاذ إجراء)', 'Content Time Analysis'],
@@ -1867,18 +1649,11 @@
         primary: '#c084fc',
         secondary: '#ff00aa',
         lore: 'واجهة كوكب الإيليترز أمام العالم. هنا تُحمى السمعة، وتُدار الأزمات بهدوء، وتُعقد الشراكات المؤثرة.',
-        shapePath: 'M105 215 L250 75 L540 55 L785 110 L820 265 L695 395 L385 410 L145 345 Z',
-        decorSvg: `
-          <g opacity="0.28" stroke="#c084fc" stroke-width="1.5" fill="none">
-            <path d="M165 200 A 45 45 0 0 1 255 200" />
-            <ellipse cx="660" cy="265" rx="68" ry="38" stroke-dasharray="4 4" />
-          </g>`,
         landmarks: [
           {
             id: 'pr_1',
             nameAr: 'قبة السمعة',
             nameEn: 'Reputation Dome',
-            x: 245, y: 215,
             lore: 'القبة الحامية لصورة الكيان ومصداقيته أمام الجمهور والشركاء.',
             question: 'ما هو الفرق الجوهري بين الـ PR والإعلانات المدفوعة؟',
             options: ['الـ PR يبني مصداقية وثقة طويلة المدى', 'الـ PR يستخدم فقط في المبيعات السريعة', 'لا يوجد أي فرق بينهما'],
@@ -1889,7 +1664,6 @@
             id: 'pr_2',
             nameAr: 'رادار الأزمات',
             nameEn: 'Crisis Radar',
-            x: 475, y: 145,
             lore: 'رادار يرصد أي إشاعة أو تعليق سلبي مبكرًا للتعامل معه باحترافية.',
             question: 'ما هو أفضل تصرف أولي عند حدوث أزمة علاقات عامة؟',
             options: ['تجاهل الأمر تمامًا', 'الشفافية والرد السريع المدروس', 'الرد بانفعال على التعليقات'],
@@ -1900,7 +1674,6 @@
             id: 'pr_3',
             nameAr: 'مسرح الشراكات',
             nameEn: 'Partnership Arena',
-            x: 660, y: 265,
             lore: 'الساحة الكبرى التي تُعقد فيها الرعايات، التغطيات الإعلامية، والفعاليات الناجحة.',
             question: 'ما الذي يجعل عرض الرعاية (Sponsor Pitch) ناجحًا؟',
             options: ['إبراز القيمة المتبادلة (Mutual Value)', 'طلب التمويل دون ذكر العائد', 'إرسال رسالة طويلة ومكررة'],
@@ -1917,21 +1690,43 @@
     let unlocked = new Set();
     let currentContinent = null;
     let currentLandmark = null;
+    let currentCorrectIndex = -1;
     let elapsedSeconds = 0;
     let timerInterval = null;
     let victoryShown = false;
 
+    function formatElapsedTime() {
+      const minutes = String(Math.floor(elapsedSeconds / 60)).padStart(2, '0');
+      const seconds = String(elapsedSeconds % 60).padStart(2, '0');
+      return `${minutes}:${seconds}`;
+    }
+
+    function updateTimerDisplay() {
+      const time = formatElapsedTime();
+      const timer = document.getElementById('timerDisplay');
+      if (timer) timer.textContent = time;
+      const victoryTime = document.getElementById('victoryTime');
+      if (victoryTime) victoryTime.textContent = `${UI_COPY[currentLanguage].victoryTimeLabel} ${time}`;
+      const score = document.getElementById('victoryScore');
+      if (score) score.textContent = currentLanguage === 'ar'
+        ? `${UI_COPY[currentLanguage].victoryScoreLabel} 12 / 12`
+        : `12 / 12 ${UI_COPY[currentLanguage].victoryScoreLabel}`;
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        window.clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      updateTimerDisplay();
+    }
+
     function startTimer() {
-      if (timerInterval) return;
+      if (timerInterval || unlocked.size === 12) return;
+      updateTimerDisplay();
       timerInterval = setInterval(() => {
         elapsedSeconds++;
-        const m = String(Math.floor(elapsedSeconds / 60)).padStart(2, '0');
-        const s = String(elapsedSeconds % 60).padStart(2, '0');
-        const str = `${m}:${s}`;
-        const tEl = document.getElementById('timerDisplay');
-        if (tEl) tEl.textContent = str;
-        const vEl = document.getElementById('victoryTime');
-        if (vEl) vEl.textContent = `Time: ${str}`;
+        updateTimerDisplay();
       }, 1000);
     }
 
@@ -1961,12 +1756,12 @@
 
     const UI_COPY = {
       ar: {
-        pageTitle: 'Planet of the Eliters | خريطة كوكب الإيليترز التفاعلية',
-        subtitle: 'خريطة كوكب الإيليترز التفاعلية',
+        pageTitle: 'Planet of the Eliters | خريطة كوكب الإيليترز',
+        subtitle: 'خريطة كوكب الإيليترز',
         progressLabel: 'تقدم الاستكشاف',
         signIn: 'تسجيل الدخول',
-        welcome: 'مرحبًا بك في Elite Accountants',
-        welcomeDescription: 'سجّل بياناتك للانضمام إلى Orbit 27، وخليك جاهزًا لاستكشاف المعالم الـ12 داخل الكوكب.',
+        welcome: 'أهلًا بيك في Elite Accountants',
+        welcomeDescription: 'سجّل بياناتك للانضمام إلى Atlasia، وخليك جاهز لاستكشاف المعالم داخل الكوكب.',
         start: 'ابدأ التسجيل',
         step1: 'بياناتك',
         step2: 'اختيار القارة',
@@ -1993,13 +1788,14 @@
         submit: 'إرسال التسجيل',
         submitting: 'جارٍ إرسال التسجيل...',
         successTitle: 'تم استلام تسجيلك',
-        successCopy: 'أهلاً بك في Orbit 27. تم استلام بياناتك، وبيتم مراجعتها بواسطة فريق Elite Accountants.',
+        successCopy: 'أهلًا بيك في Atlasia. تم استلام بياناتك، وبيتم مراجعتها بواسطة فريق Elite Accountants.',
         enterPlanet: 'ادخل الكوكب',
-        enterMap: 'ادخل الخريطة التفاعلية',
+        enterMap: 'ادخل الخريطة  ',
+        ready: 'جاهز؟',
         landingTitle: 'PLANET OF THE ELITERS',
         landingSubtitle: 'كوكب الإيليترز',
-        landingDescription: 'استكشف 4 قارات متكاملة و12 معلمًا مضيئًا، وأثبت جدارتك لتحصل على وسام مستكشف الكوكب.',
-        exploreHint: 'اضغط على أي قارة لعمل تكبير واستكشاف معالمها الثلاثة',
+        landingDescription: 'استكشف 4 قارات و12 معلمًا، لتحصل على وسام مستكشف الكوكب.',
+        exploreHint: 'اضغط على أي قارة لعمل تكبير واستكشاف معالمها',
         showPlanet: 'عرض الكوكب',
         backToMap: 'العودة لخريطة الكوكب',
         explore: 'استكشف',
@@ -2011,18 +1807,26 @@
         correct: 'إجابة صحيحة! تم فتح المعلم بنجاح.',
         wrong: 'إجابة غير صحيحة',
         hint: 'تلميح',
-        victoryTitle: 'وسام مستكشف كوكب الإيليترز',
+        victoryTitle: 'اكتملت الرحلة',
+        victoryMessage: 'فتحت كل الإشارات وأكملت استكشاف خريطة الكوكب.',
+        achievementEyebrow: 'وسام الاستكشاف',
+        victoryBadgeTitle: 'وسام المستكشف',
+        downloadBadge: 'تحميل الوسام',
+        downloadBadgeError: 'تعذر إنشاء ملف PNG للوسام. حاول مرة أخرى.',
+        victoryTimeLabel: 'الوقت',
+        victoryScoreLabel: 'الإشارات المفتوحة:',
         badgeNameLabel: 'اكتب اسمك ليظهر على الوسام:',
         restart: 'إعادة الرحلة',
-        continue: 'متابعة الاستكشاف'
+        continue: 'متابعة الاستكشاف',
+        landingBadge: 'التسجيل في Atlasia متاح دلوقتي',
       },
       en: {
-        pageTitle: 'Planet of the Eliters | Interactive Lore Map',
-        subtitle: 'Interactive Planet of the Eliters Map',
+        pageTitle: 'Planet of the Eliters | Lore Map',
+        subtitle: 'Planet of the Eliters Map',
         progressLabel: 'Exploration Progress',
         signIn: 'Sign in',
         welcome: 'Welcome to Elite Accountants',
-        welcomeDescription: 'Register for Orbit 27 and get ready to explore the 12 landmarks across the planet.',
+        welcomeDescription: 'Register for Atlasia and get ready to explore the 12 landmarks across the planet.',
         start: 'Start Registration',
         step1: 'Your Details',
         step2: 'Choose a Continent',
@@ -2049,13 +1853,14 @@
         submit: 'Submit Registration',
         submitting: 'Submitting...',
         successTitle: 'Your registration was received',
-        successCopy: 'Welcome to Orbit 27. Your details have been received and will be reviewed by the Elite Accountants team.',
+        successCopy: 'Welcome to Atlasia. Your details have been received and will be reviewed by the Elite Accountants team.',
         enterPlanet: 'Enter the Planet',
-        enterMap: 'Enter the Interactive Map',
+        enterMap: 'Enter the Map',
+        ready: 'Ready?',
         landingTitle: 'PLANET OF THE ELITERS',
         landingSubtitle: 'Planet of the Eliters',
         landingDescription: 'Explore 4 continents and 12 illuminated landmarks, prove your skills, and earn the Planet Explorer badge.',
-        exploreHint: 'Select a continent to zoom in and explore its three landmarks',
+        exploreHint: 'Select a continent to zoom in and explore its landmarks',
         showPlanet: 'Show Planet',
         backToMap: 'Back to the Planet Map',
         explore: 'Explore',
@@ -2067,94 +1872,41 @@
         correct: 'Correct! The landmark has been unlocked.',
         wrong: 'Incorrect answer',
         hint: 'Hint',
-        victoryTitle: 'Planet of the Eliters Explorer Badge',
+        victoryTitle: 'Journey complete',
+        victoryMessage: 'You opened every signal and brought the planet’s map to life.',
+        achievementEyebrow: 'EXPLORER ACHIEVEMENT',
+        victoryBadgeTitle: 'Explorer Badge',
+        downloadBadge: 'Download badge',
+        downloadBadgeError: 'The badge PNG could not be created. Please try again.',
+        victoryTimeLabel: 'Time',
+        victoryScoreLabel: 'signals explored',
         badgeNameLabel: 'Enter your name to appear on the badge:',
         restart: 'Restart Journey',
-        continue: 'Continue Exploring'
+        continue: 'Continue Exploring',
+        landingBadge: 'Atlasia registration is open',
       }
     };
 
     let currentLanguage = localStorage.getItem(LANGUAGE_KEY) === 'en' ? 'en' : 'ar';
+    let hasOrbitProfile = false;
+
+    function updateHeaderProfileState() {
+      const progress = document.getElementById('headerProgress');
+      const button = document.getElementById('headerSignIn');
+      const name = document.getElementById('headerUserName').textContent.trim();
+      progress.hidden = !hasOrbitProfile;
+      const accessibleName = hasOrbitProfile && name ? name : UI_COPY[currentLanguage].signIn;
+      button.setAttribute('aria-label', accessibleName);
+      button.title = accessibleName;
+    }
+
+    function updateLandingCta() {
+      const copy = UI_COPY[currentLanguage];
+      document.getElementById('enterMapText').textContent = hasOrbitProfile ? copy.enterMap : copy.ready;
+    }
 
     function toggleLanguage() {
       setLanguage(currentLanguage === 'ar' ? 'en' : 'ar');
-    }
-
-    function setLanguageLegacy(language) {
-      currentLanguage = language;
-      localStorage.setItem(LANGUAGE_KEY, language);
-      const copy = UI_COPY[language];
-      document.documentElement.lang = language;
-      document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
-      document.title = copy.pageTitle;
-      window.document.getElementById('languageToggleText').textContent = language === 'ar' ? 'EN' : 'AR';
-      window.document.getElementById('languageToggle').setAttribute('aria-label', language === 'ar' ? 'Switch to English' : 'التبديل إلى العربية');
-      document.getElementByById('languageToggle').title = language === 'ar' ? 'Switch to English' : 'التبديل إلى العربية';
-
-      const textMap = {
-        subtitle: 'subtitle',
-        progressLabel: 'progressLabel',
-        headerUserName: 'signIn',
-        orbitWelcomeTitle: 'welcome',
-        orbitWelcomeDescription: 'welcomeDescription',
-        orbitStartButton: 'start',
-        orbitSuccessTitle: 'successTitle',
-        orbitSuccessCopy: 'successCopy',
-        orbitSuccessButton: 'enterPlanet',
-        victoryTitle: 'victoryTitle',
-        victoryBadgeTitle: 'victoryTitle',
-        badgeNameLabel: 'badgeNameLabel',
-        ratingLabel: 'rating',
-        signinStepText: 'step1',
-        signinStepTitle: 'step1',
-        signinPrev: 'previous',
-        signinNext: 'next',
-        submitSignIn: 'submit',
-        orbitSuccessTitle: 'successTitle',
-        orbitSuccessCopy: 'successCopy',
-        orbitSuccessButton: 'enterPlanet',
-        backToWorldMapText: 'backToMap',
-        landmarkChallengeTitle: 'challenge',
-        restartGameText: 'restart',
-        continueExploringText: 'continue'
-      };
-      for (const [id, key] of Object.entries(textMap)) {
-        const element = window.document.getElementById(id);
-        if (element && key) element.textContent = key === 'subtitle' ? copy.subtitle : copy[key];
-      }
-      if (!localStorage.getItem(ORBIT_PROFILE_KEY)) {
-        document.getElementById('headerUserName').textContent = copy.signIn;
-      }
-      const quickNames = language === 'ar'
-        ? ['قارة الحسابات', 'الموارد البشرية', 'قارة التسويق', 'العلاقات العامة']
-        : ['Accounting', 'Human Resources', 'Marketing', 'Public Relations'];
-      ['quickAccountingName', 'quickHrName', 'quickMarketingName', 'quickPrName'].forEach((id, index) => {
-        const element = document.getElementById(id);
-        if (element) element.textContent = quickNames[index];
-      });
-      ['mapAccountingName', 'mapHrName', 'mapMarketingName', 'mapPrName'].forEach((id, index) => {
-        const element = document.getElementById(id);
-        if (element) element.textContent = quickNames[index];
-      });
-      document.getElementById('victoryTitle').textContent = language === 'ar' ? 'مبروك! أتممت الرحلة' : 'Congratulations! Journey Complete';
-      document.getElementById('victoryBadgeTitle').textContent = language === 'ar' ? 'وسام مستكشف كوكب الإيليترز' : 'Planet of the Eliters Explorer Badge';
-      if (document.querySelector('#mainHeader [id="progressText"]')) {
-        const label = document.querySelector('#mainHeader .text-cyan-300.font-semibold');
-        if (label) label.textContent = copy.progressLabel;
-      }
-      const enterMapText = document.getElementById('enterMapText');
-      if (enterMapText) enterMapText.textContent = copy.enterMap;
-      const worldHint = document.getElementById('worldMapHint');
-      if (worldHint) {
-        worldHint.innerHTML = `<span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>${copy.exploreHint}`;
-      }
-      const showPlanet = document.getElementById('showPlanetButton');
-      if (showPlanet) showPlanet.textContent = copy.showPlanet;
-      const backArrow = document.getElementById('backArrow');
-      if (backArrow) backArrow.textContent = language === 'ar' ? '←' : '→';
-
-      applyFormLanguage(copy);
-      applyDynamicLanguage();
     }
 
     function setLanguage(language) {
@@ -2167,6 +1919,7 @@
       dom.title = copy.pageTitle;
       dom.getElementById('languageToggleText').textContent = language === 'ar' ? 'EN' : 'AR';
       dom.getElementById('languageToggle').setAttribute('aria-label', language === 'ar' ? 'Switch to English' : 'التبديل إلى العربية');
+      dom.getElementById('languageToggle').title = language === 'ar' ? 'Switch to English' : 'التبديل إلى العربية';
 
       const textMap = {
         subtitle: 'subtitle', progressLabel: 'progressLabel',
@@ -2177,22 +1930,20 @@
         orbitSuccessTitle: 'successTitle', orbitSuccessCopy: 'successCopy', orbitSuccessButton: 'enterPlanet',
         backToWorldMapText: 'backToMap', landmarkChallengeTitle: 'challenge',
         restartGameText: 'restart', continueExploringText: 'continue',
-        badgeNameLabel: 'badgeNameLabel', ratingLabel: 'rating'
+        badgeNameLabel: 'badgeNameLabel', ratingLabel: 'rating',
+        landingBadge: 'landingBadge',
       };
       for (const [id, key] of Object.entries(textMap)) {
         const element = dom.getElementById(id);
         if (element) element.textContent = key === 'subtitle' ? copy.subtitle : copy[key];
       }
 
-      if (!localStorage.getItem(ORBIT_PROFILE_KEY)) dom.getElementById('headerUserName').textContent = copy.signIn;
+      if (!hasOrbitProfile) dom.getElementById('headerUserName').textContent = copy.signIn;
+      updateHeaderProfileState();
       const quickNames = language === 'ar'
         ? ['قارة الحسابات', 'الموارد البشرية', 'قارة التسويق', 'العلاقات العامة']
         : ['Accounting', 'Human Resources', 'Marketing', 'Public Relations'];
       ['quickAccountingName', 'quickHrName', 'quickMarketingName', 'quickPrName'].forEach((id, index) => {
-        const element = dom.getElementById(id);
-        if (element) element.textContent = quickNames[index];
-      });
-      ['mapAccountingName', 'mapHrName', 'mapMarketingName', 'mapPrName'].forEach((id, index) => {
         const element = dom.getElementById(id);
         if (element) element.textContent = quickNames[index];
       });
@@ -2204,11 +1955,19 @@
         const label = item.querySelector('span:last-child');
         if (label) label.textContent = welcomeStepLabels[index];
       });
-      dom.getElementById('enterMapText').textContent = copy.enterMap;
+      updateLandingCta();
       dom.getElementById('showPlanetButton').textContent = copy.showPlanet;
       dom.getElementById('backArrow').textContent = language === 'ar' ? '←' : '→';
-      dom.getElementById('victoryTitle').textContent = language === 'ar' ? 'مبروك! أتممت الرحلة' : 'Congratulations! Journey Complete';
-      dom.getElementById('victoryBadgeTitle').textContent = language === 'ar' ? 'وسام مستكشف كوكب الإيليترز' : 'Planet of the Eliters Explorer Badge';
+      dom.getElementById('victoryTitle').textContent = copy.victoryTitle;
+      dom.getElementById('achievementKicker').textContent = language === 'ar' ? 'اكتملت الرحلة • 12 من 12' : 'JOURNEY COMPLETE • 12 OF 12';
+      dom.getElementById('victoryMessage').textContent = copy.victoryMessage;
+      dom.getElementById('achievementEyebrow').textContent = copy.achievementEyebrow;
+      dom.getElementById('victoryBadgeTitle').textContent = copy.victoryBadgeTitle;
+      dom.getElementById('downloadBadgeButton').setAttribute('aria-label', copy.downloadBadge);
+      dom.getElementById('downloadBadgeButton').title = copy.downloadBadge;
+      dom.getElementById('badgeDownloadStatus').textContent = copy.downloadBadgeError;
+      dom.getElementById('playerNameInput').placeholder = language === 'ar' ? 'مثال: أحمد / سارة' : 'e.g. Alex Morgan';
+      updateTimerDisplay();
       const worldHint = dom.getElementById('worldMapHint');
       if (worldHint) worldHint.innerHTML = `<span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>${copy.exploreHint}`;
 
@@ -2222,8 +1981,8 @@
         ['#otherUniversityLabel', 'otherUniversity'], ['#signinStep1 label:nth-of-type(4)', 'faculty'],
         ['#signinStep1 label:nth-of-type(5)', 'year'], ['#signinStep2 label:nth-of-type(1)', 'phone'],
         ['#signinStep2 label:nth-of-type(2)', 'email'], ['#signinStep2 label:nth-of-type(3)', 'continent'],
-        ['#signinStep2 label:nth-of-type(4)', 'why'], ['#signinStep3 label:nth-of-type(1)', 'expectation'],
-        ['#signinStep3 label:nth-of-type(2)', 'linkedin'], ['#signinStep3 label:nth-of-type(3)', 'questions']
+        ['#signinStep2 label:nth-of-type(4)', 'why'], ['#signinStep3 > label:nth-of-type(1)', 'expectation'],
+        ['#signinStep3 > label:nth-of-type(2)', 'linkedin'], ['#signinStep3 > label:nth-of-type(3)', 'questions']
       ];
       for (const [selector, key] of selectors) {
         const label = document.querySelector(selector);
@@ -2258,7 +2017,11 @@
       if (registration && !registration.classList.contains('hidden')) showOrbitStep(orbitStep);
       if (typeof updateAllProgressUI === 'function') updateAllProgressUI();
       if (typeof renderCloseUp === 'function' && typeof currentContinent !== 'undefined' && currentContinent) renderCloseUp(currentContinent);
-      if (typeof openLandmark === 'function' && typeof currentLandmark !== 'undefined' && currentLandmark) openLandmark(currentLandmark.id);
+      const landmarkModal = document.getElementById('landmarkModal');
+      if (typeof openLandmark === 'function' && typeof currentLandmark !== 'undefined' && currentLandmark
+        && currentContinent && landmarkModal && !landmarkModal.classList.contains('hidden')) {
+        openLandmark(currentLandmark.id);
+      }
     }
 
     function toggleOtherUniversity(value) {
@@ -2517,6 +2280,29 @@
       document.querySelector('.signin-card').scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    function applyRules(field) {
+  if (field.type === 'radio') return;
+  let value = field.value.trim();
+  let ok = true;
+
+  if (field.name === 'fullName') ok = value.split(/\s+/).length >= 3;
+
+  if (field.name === 'phone') {
+    value = value
+      .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+      .replace(/[\s-]/g, '')
+      .replace(/^(\+|00)?20(?=1)/, '0');
+    ok = /^01[0125]\d{8}$/.test(value);
+  }
+
+  if (field.name === 'email') {
+    ok = /^[^\s@]+@((gmail|yahoo|hotmail|outlook|live|icloud)\.com|([a-z0-9-]+\.)+edu\.eg)$/i.test(value);
+  }
+
+  field.value = value;
+  field.setCustomValidity(ok ? '' : 'invalid');
+}
+
     function validateOrbitStep(step) {
       const container = document.getElementById(`signinStep${step}`);
       let valid = true;
@@ -2531,6 +2317,7 @@
         if (error) error.classList.toggle('hidden', fieldValid);
       });
       container.querySelectorAll('[required]').forEach(field => {
+        applyRules(field);
         let fieldValid = field.checkValidity();
         if (field.type === 'radio') {
           fieldValid = !!container.querySelector(`input[name="${field.name}"]:checked`);
@@ -2567,7 +2354,10 @@
     function saveOrbitProfile(form) {
       const data = Object.fromEntries(new FormData(form).entries());
       localStorage.setItem(ORBIT_PROFILE_KEY, JSON.stringify(data));
+      hasOrbitProfile = true;
+      updateLandingCta();
       document.getElementById('headerUserName').textContent = data.fullName || UI_COPY[currentLanguage].signIn;
+      updateHeaderProfileState();
       document.getElementById('badgePlayerName').textContent = data.fullName || 'Eliter Explorer';
       document.getElementById('playerNameInput').value = data.fullName || '';
     }
@@ -2683,6 +2473,7 @@
         const raw = localStorage.getItem(ORBIT_PROFILE_KEY);
         if (!raw) return false;
         const data = JSON.parse(raw);
+        hasOrbitProfile = true;
         const form = document.getElementById('orbitSignInForm');
         for (const [key, value] of Object.entries(data)) {
           const field = form.elements[key];
@@ -2695,6 +2486,7 @@
         }
         toggleOtherUniversity(data.university || '');
         document.getElementById('headerUserName').textContent = data.fullName || UI_COPY[currentLanguage].signIn;
+        updateHeaderProfileState();
         document.getElementById('badgePlayerName').textContent = data.fullName || 'Eliter Explorer';
         document.getElementById('playerNameInput').value = data.fullName || '';
         closeSignIn();
@@ -2737,10 +2529,8 @@
 
     function openContinent(continentId) {
       startTimer();
-      hideTooltip();
       sfx.zoom();
       currentContinent = continentId;
-      document.getElementById('bg-continent').style.backgroundImage = customImages[continentId] ? `url(${customImages[continentId]})` : 'none';
       renderCloseUp(continentId);
       switchView('continentView');
     }
@@ -2750,35 +2540,6 @@
       currentContinent = null;
       switchView('worldMapView');
       updateAllProgressUI();
-    }
-
-    // ============================================================
-    // 7. TOOLTIP HANDLERS
-    // ============================================================
-    function showTooltip(e, continentId) {
-      sfx.hover();
-      const c = WORLD_DATA[continentId];
-      const done = c.landmarks.filter(l => unlocked.has(l.id)).length;
-      const cc = CONTINENT_COPY[currentLanguage][continentId];
-      document.getElementById('tooltipTitleEn').textContent = c.nameEn;
-      document.getElementById('tooltipTitleAr').textContent = cc[0];
-      document.getElementById('tooltipProgress').textContent = currentLanguage === 'ar'
-        ? `التقدم: ${done} / 3 معالم`
-        : `Progress: ${done} / 3 landmarks`;
-      const tt = document.getElementById('mapTooltip');
-      tt.classList.remove('hidden');
-      moveTooltip(e);
-    }
-
-    function moveTooltip(e) {
-      const tt = document.getElementById('mapTooltip');
-      tt.style.insetInlineStart = Math.min(window.innerWidth - 200, e.clientX + 16) + 'px';
-      tt.style.insetInlineEnd = 'auto';
-      tt.style.top = Math.min(window.innerHeight - 90, e.clientY + 16) + 'px';
-    }
-
-    function hideTooltip() {
-      document.getElementById('mapTooltip').classList.add('hidden');
     }
 
     // ============================================================
@@ -2794,59 +2555,6 @@
       document.getElementById('closeUpTitleAr').textContent = cc[0];
       document.getElementById('closeUpLore').textContent = cc[1];
       document.getElementById('closeUpBadge').textContent = `${doneCount} / 3 ${currentLanguage === 'ar' ? 'إشارات مفتوحة' : 'SIGNALS UNLOCKED'}`;
-
-      const svg = document.getElementById('closeUpSvg');
-      const [l1, l2, l3] = c.landmarks;
-      const hasCustomImg = Boolean(customImages[continentId]);
-
-      svg.innerHTML = `
-        <defs>
-          <radialGradient id="cuGrad" cx="50%" cy="50%" r="60%">
-            <stop offset="0%" stop-color="${c.primary}" stop-opacity="${hasCustomImg ? '0.12' : '0.28'}" />
-            <stop offset="100%" stop-color="${c.secondary}" stop-opacity="${hasCustomImg ? '0.04' : '0.08'}" />
-          </radialGradient>
-          <filter id="cuGlow" x="-40%" y="-40%" width="180%" height="180%">
-            <feGaussianBlur stdDeviation="6" result="b" />
-            <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
-          </filter>
-        </defs>
-
-        <!-- Tactical Grid inside Close-Up -->
-        <g stroke="${c.secondary}" stroke-width="1" opacity="0.12">
-          ${Array.from({ length: 18 }, (_, i) => `<line x1="${i * 55}" y1="0" x2="${i * 55}" y2="460" />`).join('')}
-          ${Array.from({ length: 9 }, (_, i) => `<line x1="0" y1="${i * 55}" x2="900" y2="${i * 55}" />`).join('')}
-        </g>
-
-        <!-- Continent Terrain Silhouette -->
-        <path d="${c.shapePath}" fill="url(#cuGrad)" stroke="${c.primary}" stroke-width="3" opacity="${hasCustomImg ? '0.5' : '1'}" filter="url(#cuGlow)" />
-
-        ${hasCustomImg ? '' : c.decorSvg}
-
-        <!-- Energy Connections Between the 3 Landmarks -->
-        <line x1="${l1.x}" y1="${l1.y}" x2="${l2.x}" y2="${l2.y}" stroke="${c.secondary}" stroke-width="2.5" class="energy-line-fast" opacity="0.75" />
-        <line x1="${l2.x}" y1="${l2.y}" x2="${l3.x}" y2="${l3.y}" stroke="${c.primary}" stroke-width="2.5" class="energy-line-fast" opacity="0.75" />
-        <line x1="${l1.x}" y1="${l1.y}" x2="${l3.x}" y2="${l3.y}" stroke="${c.secondary}" stroke-width="1.5" stroke-dasharray="6 6" opacity="0.35" />
-
-        <!-- Landmark Nodes -->
-        ${c.landmarks.map((lm, idx) => {
-          const isDone = unlocked.has(lm.id);
-          const color = isDone ? '#10b981' : c.primary;
-          const localized = landmarkText(lm.id);
-          const localizedName = localized ? localized[currentLanguage === 'ar' ? 0 : 1] : lm.nameAr;
-          return `
-            <g class="cursor-pointer" onclick="openLandmark('${lm.id}')" onmouseenter="sfx.hover()">
-              ${!isDone ? `<circle cx="${lm.x}" cy="${lm.y}" r="22" fill="none" stroke="${color}" stroke-width="2.5" class="node-pulse-ring" />` : ''}
-              <circle cx="${lm.x}" cy="${lm.y}" r="20" fill="#0b0a0a" stroke="${color}" stroke-width="3" filter="url(#cuGlow)" />
-              <text x="${lm.x}" y="${lm.y + 6}" text-anchor="middle" fill="${isDone ? '#34d399' : '#ffffff'}" font-family="Space Grotesk" font-weight="700" font-size="16">
-                ${isDone ? '✓' : idx + 1}
-              </text>
-              <rect x="${lm.x - 76}" y="${lm.y + 28}" width="152" height="38" rx="9" fill="rgba(11,10,18,0.92)" stroke="${color}" stroke-width="1.2" />
-              <text x="${lm.x}" y="${lm.y + 45}" text-anchor="middle" fill="#ffffff" font-family="Cairo" font-weight="700" font-size="12">${localizedName}</text>
-              <text x="${lm.x}" y="${lm.y + 59}" text-anchor="middle" fill="${color}" font-family="Space Grotesk" font-weight="600" font-size="9.5">${localized ? localized[1] : lm.nameEn}</text>
-            </g>
-          `;
-        }).join('')}
-      `;
 
       // Render Accessible Buttons Row Below Map
       const row = document.getElementById('landmarkButtonsRow');
@@ -2902,9 +2610,15 @@
 
       const opts = document.getElementById('modalOptions');
       const localizedOptions = localized ? localized[4] : lm.options;
-      opts.innerHTML = localizedOptions.map((opt, idx) => `
+      const shuffledOptions = localizedOptions.map((text, index) => ({ text, correct: index === lm.correct }));
+      for (let index = shuffledOptions.length - 1; index > 0; index--) {
+        const swapIndex = Math.floor(Math.random() * (index + 1));
+        [shuffledOptions[index], shuffledOptions[swapIndex]] = [shuffledOptions[swapIndex], shuffledOptions[index]];
+      }
+      currentCorrectIndex = shuffledOptions.findIndex(option => option.correct);
+      opts.innerHTML = shuffledOptions.map((option, idx) => `
         <button onclick="submitAnswer(${idx})" class="w-full p-3 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-white/15 hover:border-cyan-400/60 text-start text-sm font-semibold text-slate-100 transition">
-          ${opt}
+          ${option.text}
         </button>
       `).join('');
 
@@ -2925,9 +2639,10 @@
       const fb = document.getElementById('modalFeedback');
       fb.classList.remove('hidden');
 
-      if (index === currentLandmark.correct) {
+      if (index === currentCorrectIndex) {
         sfx.correct();
         unlocked.add(currentLandmark.id);
+        if (unlocked.size === 12) stopTimer();
         fb.className = 'p-3 rounded-xl text-xs sm:text-sm font-bold text-center bg-emerald-500/20 text-emerald-300 border border-emerald-400/40';
         fb.textContent = `${UI_COPY[currentLanguage].correct} ✓`;
         card.classList.remove('animate-success');
@@ -2970,8 +2685,6 @@
       Object.keys(WORLD_DATA).forEach(key => {
         const c = WORLD_DATA[key];
         const done = c.landmarks.filter(l => unlocked.has(l.id)).length;
-        const mapEl = document.getElementById(`map-prog-${key}`);
-        if (mapEl) mapEl.textContent = done === 3 ? `3 / 3 ✓` : `${done} / 3`;
         const cardEl = document.getElementById(`card-prog-${key}`);
         if (cardEl) cardEl.textContent = done === 3 ? `3/3 ✓` : `${done}/3`;
 
@@ -3008,17 +2721,109 @@
       document.getElementById('badgePlayerName').textContent = val.trim() || 'Eliter Explorer';
     }
 
+    function showBadgeDownloadError(error) {
+      const status = document.getElementById('badgeDownloadStatus');
+      status.textContent = UI_COPY[currentLanguage].downloadBadgeError;
+      status.classList.remove('hidden');
+      console.error('Explorer badge PNG export failed.', error);
+    }
+
+    function downloadExplorerBadge() {
+      document.getElementById('badgeDownloadStatus').classList.add('hidden');
+      const escapeXml = value => String(value).replace(/[&<>"']/g, character => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&apos;'
+      })[character]);
+      const language = currentLanguage;
+      const title = escapeXml(UI_COPY[language].victoryBadgeTitle);
+      const eyebrow = escapeXml(UI_COPY[language].achievementEyebrow);
+      const playerName = escapeXml(document.getElementById('badgePlayerName').textContent.trim().slice(0, 40));
+      const time = escapeXml(`${UI_COPY[language].victoryTimeLabel} ${formatElapsedTime()}`);
+      const score = language === 'ar' ? 'الإشارات المفتوحة: 12 / 12' : '12 / 12 signals explored';
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="720" height="820" viewBox="0 0 720 820">
+        <defs>
+          <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#132638"/>
+            <stop offset="1" stop-color="#101026"/>
+          </linearGradient>
+          <linearGradient id="insignia" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#155e75"/>
+            <stop offset=".55" stop-color="#111827"/>
+            <stop offset="1" stop-color="#312e81"/>
+          </linearGradient>
+          <radialGradient id="light">
+            <stop stop-color="#67e8f9" stop-opacity=".2"/>
+            <stop offset="1" stop-color="#67e8f9" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="720" height="820" rx="36" fill="#080f1c"/>
+        <rect x="22" y="22" width="676" height="776" rx="30" fill="url(#panel)" stroke="#67e8f9" stroke-opacity=".42" stroke-width="2"/>
+        <text x="360" y="112" text-anchor="middle" direction="${language === 'ar' ? 'rtl' : 'ltr'}" fill="#a5f3fc" font-family="Cairo,Arial,sans-serif" font-size="18" letter-spacing="3">${eyebrow}</text>
+        <text x="360" y="168" text-anchor="middle" direction="${language === 'ar' ? 'rtl' : 'ltr'}" fill="#f8fafc" font-family="Cairo,Arial,sans-serif" font-size="34" font-weight="700">${title}</text>
+        <path d="M360 220 466 258 496 346 472 441 412 490 308 490 248 441 224 346 254 258Z" fill="url(#insignia)" stroke="#a5f3fc" stroke-opacity=".75" stroke-width="3"/>
+        <circle cx="360" cy="350" r="96" fill="url(#light)" stroke="#a5f3fc" stroke-opacity=".8" stroke-width="2"/>
+        <circle cx="360" cy="350" r="72" fill="none" stroke="#c4b5fd" stroke-opacity=".52" stroke-width="2"/>
+        <path d="M360 286v128M296 350h128" stroke="#a5f3fc" stroke-opacity=".38" stroke-width="2" stroke-dasharray="4 8"/>
+        <path d="m360 300 23 50-23 51-23-51 23-50Z" fill="#22d3ee" fill-opacity=".2" stroke="#cffafe" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M306 390h36m36 0h36" stroke="#c4b5fd" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="360" cy="350" r="8" fill="#fff" stroke="#67e8f9" stroke-width="4"/>
+        <text x="360" y="568" text-anchor="middle" direction="${language === 'ar' ? 'rtl' : 'ltr'}" fill="#cffafe" font-family="Cairo,Arial,sans-serif" font-size="30" font-weight="700">${playerName}</text>
+        <text x="360" y="636" text-anchor="middle" direction="${language === 'ar' ? 'rtl' : 'ltr'}" fill="#cbd5e1" font-family="Cairo,Arial,sans-serif" font-size="20">${score}</text>
+        <text x="360" y="690" text-anchor="middle" direction="${language === 'ar' ? 'rtl' : 'ltr'}" fill="#a5f3fc" font-family="Cairo,Arial,sans-serif" font-size="18">${time}</text>
+        <path d="M180 730h360" stroke="#67e8f9" stroke-opacity=".24"/>
+        <text x="360" y="766" text-anchor="middle" fill="#94a3b8" font-family="Arial,sans-serif" font-size="13" letter-spacing="2">PLANET OF THE ELITERS</text>
+      </svg>`;
+      const svgUrl = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }));
+      const image = new Image();
+      image.onload = () => {
+        URL.revokeObjectURL(svgUrl);
+        const canvas = document.createElement('canvas');
+        const scale = 2;
+        canvas.width = 720 * scale;
+        canvas.height = 820 * scale;
+        const context = canvas.getContext('2d');
+        if (!context) {
+          showBadgeDownloadError(new Error('Canvas 2D context is unavailable.'));
+          return;
+        }
+        context.scale(scale, scale);
+        context.drawImage(image, 0, 0, 720, 820);
+        canvas.toBlob(png => {
+          if (!png) {
+            showBadgeDownloadError(new Error('The browser could not encode the badge as PNG.'));
+            return;
+          }
+          const pngUrl = URL.createObjectURL(png);
+          const link = document.createElement('a');
+          link.href = pngUrl;
+          link.download = 'planet-explorer-badge.png';
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+          window.setTimeout(() => URL.revokeObjectURL(pngUrl), 1000);
+        }, 'image/png');
+      };
+      image.onerror = () => {
+        URL.revokeObjectURL(svgUrl);
+        showBadgeDownloadError(new Error('The browser could not render the badge artwork.'));
+      };
+      image.src = svgUrl;
+    }
+
     function restartGame() {
       sfx.click();
       unlocked.clear();
       victoryShown = false;
+      stopTimer();
       elapsedSeconds = 0;
-      document.getElementById('timerDisplay').textContent = '00:00';
-      document.getElementById('playerNameInput').value = '';
-      document.getElementById('badgePlayerName').textContent = 'Eliter Explorer';
+      updateTimerDisplay();
       closeVictoryModal();
       updateAllProgressUI();
       if (currentContinent) backToWorldMap();
+      startTimer();
     }
   </script>
 <script src="js/assets.js"></script>
