@@ -1112,10 +1112,10 @@
           class="w-10 h-10 rounded-xl object-contain select-none" />
         <div>
           <h1 id="headerTitle"
-            class="font-en font-bold text-sm sm:text-base tracking-wider text-cyan-200 leading-tight">
-            PLANET OF THE ELITERS
+            class="font-bold text-sm sm:text-base tracking-wider text-cyan-200 leading-tight">
+            كوكب الإيليترز
           </h1>
-          <p id="subtitle" class="text-[11px] sm:text-xs text-slate-300 font-semibold">خريطة كوكب الإيليترز</p>
+          <p id="subtitle" class="text-[11px] sm:text-xs text-slate-300 font-semibold">استكشف القارات الأربع ومعالمها</p>
         </div>
       </div>
 
@@ -1131,7 +1131,7 @@
         </div>
       </div>
 
-      <!-- Right Controls: Badges, Custom Images, Sound -->
+      <!-- Right Controls: Badges and Language -->
       <div id="headerControls" class="flex items-center gap-2">
         <button id="languageToggle" type="button" onclick="toggleLanguage()"
           class="p-2 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-white/15 text-cyan-300 transition text-xs font-en font-bold"
@@ -1165,16 +1165,17 @@
           <span id="headerUserName" class="sr-only">Sign in</span>
         </button>
 
-        <button id="soundToggle" onclick="toggleSound()"
-          class="p-2 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-cyan-500/30 text-cyan-300 transition flex items-center gap-1.5 text-xs font-semibold"
-          title="تشغيل/كتم الصوت">
-          <svg id="soundIconOn" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <button id="soundToggle" type="button" onclick="toggleSound()"
+          class="p-2 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-cyan-500/30 text-cyan-300 transition flex items-center justify-center"
+          aria-label="كتم الصوت" title="كتم الصوت">
+          <svg id="soundIconOn" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+            aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"></path>
             <path stroke-linecap="round" stroke-linejoin="round"
               d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"></path>
           </svg>
           <svg id="soundIconOff" class="w-4 h-4 hidden text-rose-400" fill="none" stroke="currentColor" stroke-width="2"
-            viewBox="0 0 24 24">
+            viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"></path>
             <path stroke-linecap="round" stroke-linejoin="round" d="M23 9l-6 6M17 9l6 6"></path>
           </svg>
@@ -1736,6 +1737,10 @@
       isMuted = !isMuted;
       document.getElementById('soundIconOn').classList.toggle('hidden', isMuted);
       document.getElementById('soundIconOff').classList.toggle('hidden', !isMuted);
+      const label = UI_COPY[currentLanguage][isMuted ? 'unmuteSound' : 'muteSound'];
+      const button = document.getElementById('soundToggle');
+      button.setAttribute('aria-label', label);
+      button.title = label;
     }
 
     // ============================================================
@@ -2131,9 +2136,12 @@
     const UI_COPY = {
       ar: {
         pageTitle: 'Planet of the Eliters | خريطة كوكب الإيليترز',
-        subtitle: 'خريطة كوكب الإيليترز',
+        headerTitle: 'كوكب الإيليترز',
+        subtitle: 'خريطة تفاعلية',
         progressLabel: 'تقدم الاستكشاف',
         signIn: 'تسجيل الدخول',
+        muteSound: 'كتم الصوت',
+        unmuteSound: 'تشغيل الصوت',
         welcome: 'أهلًا بيك في Elite Accountants',
         welcomeDescription: 'سجّل بياناتك للانضمام إلى Atlasia، وخليك جاهز لاستكشاف المعالم داخل الكوكب.',
         start: 'ابدأ التسجيل',
@@ -2196,9 +2204,12 @@
       },
       en: {
         pageTitle: 'Planet of the Eliters | Lore Map',
-        subtitle: 'Planet of the Eliters Map',
+        headerTitle: 'PLANET OF THE ELITERS',
+        subtitle: 'Interactive map',
         progressLabel: 'Exploration Progress',
         signIn: 'Sign in',
+        muteSound: 'Mute sound',
+        unmuteSound: 'Turn sound on',
         welcome: 'Welcome to Elite Accountants',
         welcomeDescription: 'Register for Atlasia and get ready to explore the 12 landmarks across the planet.',
         start: 'Start Registration',
@@ -2294,9 +2305,12 @@
       dom.getElementById('languageToggleText').textContent = language === 'ar' ? 'EN' : 'AR';
       dom.getElementById('languageToggle').setAttribute('aria-label', language === 'ar' ? 'Switch to English' : 'التبديل إلى العربية');
       dom.getElementById('languageToggle').title = language === 'ar' ? 'Switch to English' : 'التبديل إلى العربية';
+      const soundLabel = copy[isMuted ? 'unmuteSound' : 'muteSound'];
+      dom.getElementById('soundToggle').setAttribute('aria-label', soundLabel);
+      dom.getElementById('soundToggle').title = soundLabel;
 
       const textMap = {
-        subtitle: 'subtitle', progressLabel: 'progressLabel',
+        headerTitle: 'headerTitle', subtitle: 'subtitle', progressLabel: 'progressLabel',
         landingTitle: 'landingTitle', landingSubtitle: 'landingSubtitle', landingDescription: 'landingDescription',
         orbitWelcomeTitle: 'welcome', orbitWelcomeDescription: 'welcomeDescription',
         orbitStartButton: 'start', signinStepText: 'step1', signinStepTitle: 'step1',
