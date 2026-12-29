@@ -6,6 +6,9 @@
 .planet-art>img{box-shadow:none;-webkit-mask-image:radial-gradient(closest-side,#000 72%,transparent);mask-image:radial-gradient(closest-side,#000 72%,transparent);animation:float 7s ease-in-out infinite;cursor:pointer;transition:filter .3s}
 .planet-art>img:hover{filter:brightness(1.18)}
 #headerBrand>img{width:40px;height:40px;object-fit:contain;-webkit-user-drag:none;user-select:none}
+#headerBrand>div:last-child{min-width:0}
+#headerTitle,#subtitle{white-space:normal;overflow-wrap:anywhere}
+#mainHeaderInner{background:rgba(8,18,38,.24);border-color:rgba(148,180,220,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.08);backdrop-filter:blur(10px) saturate(120%);-webkit-backdrop-filter:blur(10px) saturate(120%)}
 #orbitWelcome>img{width:80px;height:80px;object-fit:contain;-webkit-user-drag:none;user-select:none}
 @keyframes float{50%{translate:0 -10px}}
 .region{fill:transparent;stroke:transparent;stroke-width:3;cursor:pointer;outline:none;transition:.3s}
@@ -27,22 +30,21 @@
   #worldMapView>div,#continentView>div{padding-inline:8px}
   #mainHeader{padding-inline:8px}
   #mainHeader>div{padding-inline:10px}
-  #mainHeader .font-en.tracking-wider{font-size:12px}
+  #mainHeader #headerTitle.tracking-wider{font-size:12px}
   .signin-card{border-radius:18px;padding:14px}
   .signin-card form{gap:10px}
   .signin-field{min-height:46px;font-size:14px}
   button,.spot{touch-action:manipulation}
   #orbitSignIn{padding:8px}
   #orbitSignIn .signin-card{max-height:calc(100dvh - 16px)}
-  #mainHeaderInner{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 10px}
+  #mainHeaderInner{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;padding-block:6px}
   #headerBrand{min-width:0;grid-column:1;grid-row:1}
-  #headerBrand>div:last-child{min-width:0}
-  #headerBrand h1{max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #headerBrand #headerTitle,#headerBrand #subtitle{max-width:100%;overflow:visible;text-overflow:clip}
   #headerProgress{grid-column:1/-1;grid-row:2;width:100%;max-width:none;min-width:0;margin:0}
   #headerControls{grid-column:2;grid-row:1}
   #headerBadges{display:none!important}
   #headerControls #headerUserName{max-width:72px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  #languageToggle,#soundToggle,#headerControls>button{width:40px;height:40px;min-height:40px;padding:8px;justify-content:center}
+  #languageToggle,#headerControls>button{width:40px;height:40px;min-height:40px;padding:8px;justify-content:center}
   #headerControls{gap:6px}
 }
 @media(max-width:360px){
