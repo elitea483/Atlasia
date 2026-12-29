@@ -1,8 +1,15 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KCRKNDDJ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+  </script>
   <title>Planet of the Eliters | كوكب الإيليترز</title>
   <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg" />
   <!-- Tailwind CSS -->
@@ -10,8 +17,11 @@
   <!-- Google Fonts: Cairo (Arabic) & Space Grotesk (Sci-Fi English) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;700;800&display=swap"
+    rel="stylesheet">
 
   <style>
     :root {
@@ -60,10 +70,12 @@
       overflow-x: hidden;
       user-select: none;
     }
+
     html[lang="ar"] body,
     html[lang="ar"] .signin-card {
       font-family: 'Cairo', 'Noto Kufi Arabic', 'Segoe UI', sans-serif;
     }
+
     html[lang="en"] body,
     html[lang="en"] .signin-card {
       font-family: 'Space Grotesk', 'Segoe UI', sans-serif;
@@ -89,13 +101,14 @@
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid rgba(0, 240, 255, 0.28);
-      box-shadow: 0 0 28px rgba(0, 240, 255, 0.08), inset 0 1px 0 rgba(255,255,255,0.08);
+      box-shadow: 0 0 28px rgba(0, 240, 255, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
     /* View Transitions */
     .view-section {
       transition: opacity 0.4s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
+
     .view-hidden {
       opacity: 0;
       pointer-events: none;
@@ -104,6 +117,7 @@
       inset: 0;
       visibility: hidden;
     }
+
     .view-active {
       opacity: 1;
       pointer-events: auto;
@@ -114,20 +128,53 @@
 
     /* Shake & Success Animations */
     @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-8px); }
-      40% { transform: translateX(8px); }
-      60% { transform: translateX(-6px); }
-      80% { transform: translateX(6px); }
+
+      0%,
+      100% {
+        transform: translateX(0);
+      }
+
+      20% {
+        transform: translateX(-8px);
+      }
+
+      40% {
+        transform: translateX(8px);
+      }
+
+      60% {
+        transform: translateX(-6px);
+      }
+
+      80% {
+        transform: translateX(6px);
+      }
     }
-    .animate-shake { animation: shake 0.42s ease-in-out; }
+
+    .animate-shake {
+      animation: shake 0.42s ease-in-out;
+    }
 
     @keyframes successPop {
-      0% { transform: scale(0.96); box-shadow: 0 0 0 rgba(16, 185, 129, 0); }
-      50% { transform: scale(1.02); box-shadow: 0 0 36px rgba(16, 185, 129, 0.65); }
-      100% { transform: scale(1); box-shadow: 0 0 18px rgba(16, 185, 129, 0.3); }
+      0% {
+        transform: scale(0.96);
+        box-shadow: 0 0 0 rgba(16, 185, 129, 0);
+      }
+
+      50% {
+        transform: scale(1.02);
+        box-shadow: 0 0 36px rgba(16, 185, 129, 0.65);
+      }
+
+      100% {
+        transform: scale(1);
+        box-shadow: 0 0 18px rgba(16, 185, 129, 0.3);
+      }
     }
-    .animate-success { animation: successPop 0.55s ease-out; }
+
+    .animate-success {
+      animation: successPop 0.55s ease-out;
+    }
 
     /* Glow Button */
     .btn-neon-enter {
@@ -136,6 +183,7 @@
       transition: all 0.35s ease;
       box-shadow: 0 0 26px rgba(0, 240, 255, 0.35), 0 0 42px rgba(255, 0, 170, 0.25);
     }
+
     .btn-neon-enter:hover {
       background-position: right center;
       transform: translateY(-2px) scale(1.03);
@@ -147,6 +195,7 @@
       position: relative;
       -webkit-tap-highlight-color: transparent;
     }
+
     button:focus-visible,
     input:focus-visible,
     select:focus-visible,
@@ -155,6 +204,7 @@
       outline: 2px solid #67e8f9;
       outline-offset: 3px;
     }
+
     .btn-neon-enter {
       min-height: 48px;
       border: 1px solid rgba(34, 211, 238, 0.48);
@@ -166,14 +216,17 @@
       letter-spacing: 0;
       box-shadow: 0 8px 22px rgba(8, 145, 178, 0.22);
     }
+
     .btn-neon-enter:hover {
       background: #075985;
       box-shadow: 0 10px 26px rgba(8, 145, 178, 0.28);
     }
+
     .btn-neon-enter:active {
       transform: translateY(1px) scale(0.985);
       box-shadow: 0 5px 16px rgba(109, 40, 217, 0.22);
     }
+
     .btn-neon-enter:disabled,
     button:disabled {
       cursor: not-allowed;
@@ -198,6 +251,7 @@
         transform .14s ease,
         filter .18s ease;
     }
+
     button:not(.custom-select-option):not(.spot):not(.custom-select-trigger)::before {
       content: "";
       position: absolute;
@@ -206,10 +260,11 @@
       border-radius: inherit;
       pointer-events: none;
       background:
-        linear-gradient(145deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,.06) 28%, transparent 46%),
-        radial-gradient(circle at 18% 0%, rgba(255,255,255,.18), transparent 38%);
+        linear-gradient(145deg, rgba(255, 255, 255, .16) 0%, rgba(255, 255, 255, .06) 28%, transparent 46%),
+        radial-gradient(circle at 18% 0%, rgba(255, 255, 255, .18), transparent 38%);
       opacity: .72;
     }
+
     button:not(.custom-select-option):not(.spot):not(.custom-select-trigger):hover:not(:disabled) {
       box-shadow:
         0 14px 30px rgba(2, 6, 23, 0.32),
@@ -217,6 +272,7 @@
         0 0 0 1px rgba(103, 232, 249, 0.10);
       filter: brightness(1.06) saturate(1.04);
     }
+
     button:not(.custom-select-option):not(.spot):not(.custom-select-trigger):active:not(:disabled) {
       transform: translateY(1px) scale(.988);
       box-shadow:
@@ -224,21 +280,24 @@
         inset 0 2px 5px rgba(2, 6, 23, 0.16),
         inset 0 1px 0 rgba(255, 255, 255, 0.18);
     }
+
     .btn-neon-enter {
       background:
         linear-gradient(135deg, rgba(34, 211, 238, 0.24), rgba(8, 145, 178, 0.34)),
         rgba(14, 116, 144, 0.54) !important;
       border-color: rgba(165, 243, 252, 0.48) !important;
     }
+
     .btn-neon-enter:hover:not(:disabled) {
       background:
         linear-gradient(135deg, rgba(103, 232, 249, 0.30), rgba(14, 165, 233, 0.38)),
         rgba(14, 116, 144, 0.66) !important;
       border-color: rgba(207, 250, 254, 0.62) !important;
     }
+
     #languageToggle,
     #soundToggle,
-    #headerControls > button:not(.btn-neon-enter),
+    #headerControls>button:not(.btn-neon-enter),
     #showPlanetButton,
     #signinPrev,
     #closeSignIn,
@@ -251,12 +310,14 @@
       backdrop-filter: blur(16px) saturate(125%);
       -webkit-backdrop-filter: blur(16px) saturate(125%);
     }
+
     #worldMapView button,
     #continentView button,
     #landmarkModal button,
     #victoryModal button {
       background-color: rgba(15, 23, 42, 0.48) !important;
     }
+
     #languageToggle,
     #soundToggle,
     #showPlanetButton,
@@ -266,16 +327,19 @@
       border-radius: 12px;
       font-weight: 700;
     }
+
     #signinPrev {
       background: rgba(15, 23, 42, 0.88);
       border: 1px solid rgba(148, 163, 184, 0.24);
       color: #e2e8f0;
     }
+
     #signinPrev:not(:disabled):hover {
       border-color: rgba(103, 232, 249, 0.48);
       background: rgba(30, 41, 59, 0.92);
       color: #67e8f9;
     }
+
     #backToWorldMapText,
     #mainHeader button,
     #worldMapView button,
@@ -289,17 +353,20 @@
       background: linear-gradient(90deg, #0891b2 0%, #8b5cf6 100%);
       box-shadow: 0 0 10px rgba(34, 211, 238, 0.14);
     }
+
     #progressText {
       min-width: 42px;
       text-align: end;
       font-variant-numeric: tabular-nums;
     }
+
     #headerProgressTrack {
       height: 10px;
       padding: 0;
       background: #111827;
       border: 1px solid rgba(34, 211, 238, 0.28);
     }
+
     #signinProgress {
       background: linear-gradient(90deg, #0891b2 0%, #8b5cf6 100%);
       box-shadow: 0 0 10px rgba(139, 92, 246, 0.18);
@@ -320,13 +387,18 @@
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
     }
-    .orbit-signin.hidden { display: none; }
+
+    .orbit-signin.hidden {
+      display: none;
+    }
+
     .signin-card {
       width: min(720px, 100%);
       max-height: calc(100vh - 28px);
       overflow-y: auto;
       direction: rtl;
     }
+
     .signin-field {
       width: 100%;
       min-height: 44px;
@@ -338,22 +410,29 @@
       outline: none;
       transition: border-color .2s, box-shadow .2s;
     }
+
     .signin-field:focus {
       border-color: var(--brand-primary);
       box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.10);
     }
-    .signin-field option { background: #0f172a; }
+
+    .signin-field option {
+      background: #0f172a;
+    }
+
     .signin-select-shell {
       position: relative;
       display: block;
       margin-top: 0.25rem;
     }
+
     .signin-select-shell select {
       appearance: none;
       -webkit-appearance: none;
       padding-inline-end: 42px;
       cursor: pointer;
     }
+
     .signin-select-shell::after {
       content: "";
       position: absolute;
@@ -367,20 +446,25 @@
       pointer-events: none;
       transition: border-color .2s, transform .2s;
     }
+
     html[dir="rtl"] .signin-select-shell::after {
       transform: translateY(-70%) rotate(45deg);
     }
+
     .signin-select-shell:focus-within::after {
       border-color: #67e8f9;
     }
+
     .signin-select-shell:has(select option:checked:not([value=""]))::after {
       border-color: #67e8f9;
     }
+
     .custom-select {
       position: relative;
       display: block;
       margin-top: 0.25rem;
     }
+
     .custom-select-trigger {
       width: 100%;
       min-height: 46px;
@@ -406,9 +490,11 @@
       overflow: hidden;
       isolation: isolate;
     }
+
     .custom-select-trigger.placeholder {
       color: #94a3b8;
     }
+
     .custom-select-trigger::before {
       content: "";
       position: absolute;
@@ -417,15 +503,17 @@
       border-radius: inherit;
       pointer-events: none;
       background:
-        linear-gradient(145deg, rgba(255,255,255,.12), transparent 42%),
-        radial-gradient(circle at 12% 0%, rgba(103,232,249,.12), transparent 34%);
+        linear-gradient(145deg, rgba(255, 255, 255, .12), transparent 42%),
+        radial-gradient(circle at 12% 0%, rgba(103, 232, 249, .12), transparent 34%);
     }
+
     .custom-select-trigger:focus-visible,
     .custom-select.open .custom-select-trigger {
       border-color: #22d3ee;
       outline: none;
       box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.10);
     }
+
     .custom-select-trigger::after {
       content: "";
       position: absolute;
@@ -438,11 +526,13 @@
       transform: rotate(45deg);
       transition: transform .18s ease, border-color .18s ease;
     }
+
     .custom-select.open .custom-select-trigger::after {
       top: calc(50% - 2px);
       transform: rotate(225deg);
       border-color: #67e8f9;
     }
+
     .custom-select-menu {
       position: absolute;
       z-index: 30;
@@ -458,9 +548,10 @@
       -webkit-backdrop-filter: blur(22px) saturate(130%);
       box-shadow:
         0 18px 44px rgba(2, 6, 23, 0.58),
-        inset 0 1px 0 rgba(255,255,255,.12);
+        inset 0 1px 0 rgba(255, 255, 255, .12);
       display: none;
     }
+
     .custom-select-menu.fixed-position {
       position: absolute;
       z-index: 100;
@@ -470,10 +561,12 @@
       display: grid;
       gap: 3px;
     }
+
     .custom-select.open .custom-select-menu {
       display: grid;
       gap: 3px;
     }
+
     .custom-select-option {
       min-height: 42px;
       width: 100%;
@@ -490,6 +583,7 @@
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
     }
+
     .custom-select-option:hover,
     .custom-select-option.active,
     .custom-select-option:focus-visible {
@@ -497,20 +591,24 @@
       color: #f8fafc;
       outline: none;
     }
+
     .custom-select-option.selected {
       background: #0c4a6e;
       color: #ffffff;
     }
+
     .custom-select.error .custom-select-trigger {
       border-color: #fb7185;
       box-shadow: 0 0 0 3px rgba(251, 113, 133, 0.10);
     }
+
     select.signin-field:disabled {
       color: #64748b;
       background: #111827;
       cursor: not-allowed;
       opacity: 0.72;
     }
+
     .signin-stepper {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -520,6 +618,7 @@
       list-style: none;
       direction: inherit;
     }
+
     .signin-stepper-item {
       position: relative;
       display: flex;
@@ -530,6 +629,7 @@
       color: #94a3b8;
       text-align: center;
     }
+
     .signin-stepper-item:not(:last-child)::before {
       content: "";
       position: absolute;
@@ -540,10 +640,12 @@
       background: #334155;
       transition: background .25s ease;
     }
+
     .signin-stepper-item.completed:not(:last-child)::before,
     .signin-stepper-item.current:not(:last-child)::before {
       background: #0891b2;
     }
+
     .signin-stepper-circle {
       position: relative;
       z-index: 1;
@@ -561,23 +663,27 @@
       font-variant-numeric: tabular-nums;
       box-sizing: border-box;
     }
+
     .signin-stepper-item.current .signin-stepper-circle {
       border-color: #22d3ee;
       background: #0c4a6e;
       color: #ffffff;
       box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.10);
     }
+
     .signin-stepper-item.completed .signin-stepper-circle {
       border-color: #34d399;
       background: #064e3b;
       color: #d1fae5;
     }
+
     .signin-stepper-label {
       max-width: 98px;
       font-size: 11px;
       line-height: 1.35;
       font-weight: 700;
     }
+
     .signin-intro-number {
       width: 24px;
       height: 24px;
@@ -590,31 +696,57 @@
       font: 700 11px/1 'Space Grotesk', 'Cairo', sans-serif;
       font-variant-numeric: tabular-nums;
     }
+
     .signin-stepper-item.current .signin-stepper-label {
       color: #67e8f9;
     }
-    .signin-radio:checked + span {
+
+    .signin-radio:checked+span {
       border-color: rgba(0, 240, 255, 0.75);
       background: rgba(0, 240, 255, 0.12);
       color: #67e8f9;
     }
-    .signin-step { display: none; animation: rise .32s cubic-bezier(.22,1,.36,1); }
-    .signin-step.active { display: grid; }
-    .signin-progress-fill { transition: width .35s cubic-bezier(.22,1,.36,1); }
-    .signin-nav-btn:disabled { opacity: .45; cursor: not-allowed; }
-    .signin-field-error { border-color: rgba(251,113,133,.85) !important; box-shadow: 0 0 0 3px rgba(251,113,133,.08) !important; }
-    .field-error-copy { color: #fda4af; font-size: 11px; margin-top: 5px; }
+
+    .signin-step {
+      display: none;
+      animation: rise .32s cubic-bezier(.22, 1, .36, 1);
+    }
+
+    .signin-step.active {
+      display: grid;
+    }
+
+    .signin-progress-fill {
+      transition: width .35s cubic-bezier(.22, 1, .36, 1);
+    }
+
+    .signin-nav-btn:disabled {
+      opacity: .45;
+      cursor: not-allowed;
+    }
+
+    .signin-field-error {
+      border-color: rgba(251, 113, 133, .85) !important;
+      box-shadow: 0 0 0 3px rgba(251, 113, 133, .08) !important;
+    }
+
+    .field-error-copy {
+      color: #fda4af;
+      font-size: 11px;
+      margin-top: 5px;
+    }
 
     /* Color-system overrides: clean hierarchy, controlled accents */
     #languageToggle,
     #soundToggle,
-    #headerControls > button:not(.btn-neon-enter),
+    #headerControls>button:not(.btn-neon-enter),
     #showPlanetButton {
       background: rgba(30, 41, 59, 0.46) !important;
       border-color: rgba(165, 243, 252, 0.32);
       color: #e2e8f0;
     }
-    #headerControls > button:not(.btn-neon-enter):hover,
+
+    #headerControls>button:not(.btn-neon-enter):hover,
     #languageToggle:hover,
     #soundToggle:hover,
     #showPlanetButton:hover {
@@ -622,55 +754,67 @@
       border-color: rgba(34, 211, 238, 0.58);
       color: #ffffff;
     }
+
     #closeSignIn {
       background: #1e293b;
       border-color: var(--border-default);
       color: var(--text-secondary);
     }
+
     #closeSignIn:hover,
     #closeSignIn:focus-visible {
       background: #334155;
       border-color: rgba(34, 211, 238, 0.48);
       color: #ffffff;
     }
+
     #signinProgress {
       background: linear-gradient(90deg, #0369a1 0%, #7c3aed 100%);
     }
+
     #progressBar {
       background: linear-gradient(90deg, #0369a1 0%, #7c3aed 100%);
     }
+
     .signin-field-error {
       border-color: #fb7185 !important;
       box-shadow: 0 0 0 3px rgba(251, 113, 133, 0.10) !important;
     }
+
     .field-error-copy {
       color: #fecdd3;
     }
+
     #signinSubmitError {
       background: rgba(159, 18, 57, 0.24);
       border-color: rgba(251, 113, 133, 0.48);
       color: #fecdd3;
     }
+
     #victoryModal .hud-glass {
       background: rgba(8, 15, 28, 0.94);
       border-color: rgba(103, 232, 249, 0.26);
       box-shadow: 0 24px 70px rgba(2, 6, 23, 0.62), 0 0 42px rgba(34, 211, 238, 0.08);
     }
+
     #victoryTitle {
       background: none;
       color: #f8fafc;
       -webkit-text-fill-color: #f8fafc;
     }
+
     #languageToggle {
       display: inline-flex;
       align-items: center;
       justify-content: center;
     }
+
     #languageToggleText {
       display: block;
       line-height: 1;
       text-align: center;
     }
+
     #headerSignIn {
       width: 40px;
       height: 40px;
@@ -678,25 +822,34 @@
       padding: 8px;
       text-align: center;
     }
+
     #playerNameInput:focus {
       border-color: #67e8f9;
       box-shadow: 0 0 0 3px rgba(34, 211, 238, .16);
     }
+
     #playerNameInput:focus-visible {
       outline: 2px solid #67e8f9;
       outline-offset: 3px;
     }
+
     .achievement-card {
       max-height: calc(100dvh - 28px);
       overflow-y: auto;
       animation: achievementReveal .55s cubic-bezier(.22, 1, .36, 1) both;
     }
+
     .achievement-kicker {
       color: #a5f3fc;
       font-size: 10px;
       letter-spacing: .2em;
     }
-    .achievement-kicker span { color: #64748b; padding-inline: .35em; }
+
+    .achievement-kicker span {
+      color: #64748b;
+      padding-inline: .35em;
+    }
+
     .explorer-achievement {
       position: relative;
       isolation: isolate;
@@ -711,10 +864,11 @@
       background:
         radial-gradient(ellipse at 50% 0%, rgba(34, 211, 238, .12), transparent 58%),
         linear-gradient(155deg, rgba(30, 41, 59, .66), rgba(8, 15, 28, .82));
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 16px 34px rgba(2,6,23,.28);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 16px 34px rgba(2, 6, 23, .28);
       backdrop-filter: blur(18px) saturate(120%);
       -webkit-backdrop-filter: blur(18px) saturate(120%);
     }
+
     .explorer-achievement::after {
       content: "";
       position: absolute;
@@ -723,9 +877,10 @@
       width: 28%;
       pointer-events: none;
       transform: rotate(20deg);
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,.12), transparent);
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .12), transparent);
       animation: badgeReflection 5.5s ease-in-out 1s infinite;
     }
+
     .explorer-mark {
       position: relative;
       isolation: isolate;
@@ -741,6 +896,7 @@
         linear-gradient(155deg, #155e75 0%, #111827 47%, #312e81 100%);
       filter: drop-shadow(0 10px 22px rgba(34, 211, 238, .18));
     }
+
     .explorer-mark::before {
       content: "";
       position: absolute;
@@ -751,19 +907,49 @@
       background:
         radial-gradient(circle at 50% 38%, rgba(165, 243, 252, .18), transparent 48%),
         linear-gradient(145deg, rgba(15, 23, 42, .24), rgba(15, 23, 42, .82));
-      box-shadow: inset 0 0 18px rgba(165, 243, 252, .16), inset 0 2px 3px rgba(255,255,255,.3);
+      box-shadow: inset 0 0 18px rgba(165, 243, 252, .16), inset 0 2px 3px rgba(255, 255, 255, .3);
     }
+
     .explorer-mark svg {
       width: 80px;
       height: 80px;
       overflow: visible;
       filter: drop-shadow(0 0 7px rgba(103, 232, 249, .32));
     }
-    .mark-axis { fill: none; stroke: rgba(165,243,252,.32); stroke-width: 1; stroke-dasharray: 2 4; }
-    .mark-orbit { fill: rgba(8,47,73,.48); stroke: #a5f3fc; stroke-width: 1.4; }
-    .mark-compass { fill: rgba(34,211,238,.18); stroke: #cffafe; stroke-width: 1.7; stroke-linejoin: round; }
-    .mark-horizon { fill: none; stroke: #c4b5fd; stroke-width: 1.7; stroke-linecap: round; }
-    .mark-core { fill: #fff; stroke: #67e8f9; stroke-width: 2; }
+
+    .mark-axis {
+      fill: none;
+      stroke: rgba(165, 243, 252, .32);
+      stroke-width: 1;
+      stroke-dasharray: 2 4;
+    }
+
+    .mark-orbit {
+      fill: rgba(8, 47, 73, .48);
+      stroke: #a5f3fc;
+      stroke-width: 1.4;
+    }
+
+    .mark-compass {
+      fill: rgba(34, 211, 238, .18);
+      stroke: #cffafe;
+      stroke-width: 1.7;
+      stroke-linejoin: round;
+    }
+
+    .mark-horizon {
+      fill: none;
+      stroke: #c4b5fd;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+    }
+
+    .mark-core {
+      fill: #fff;
+      stroke: #67e8f9;
+      stroke-width: 2;
+    }
+
     .explorer-mark-orbit {
       position: absolute;
       inset: 16px;
@@ -771,7 +957,11 @@
       border-radius: 50%;
       transform: rotate(-24deg) scaleX(.76);
     }
-    .explorer-badge-copy { text-align: center; }
+
+    .explorer-badge-copy {
+      text-align: center;
+    }
+
     .badge-download-button {
       position: absolute;
       inset-block-start: 12px;
@@ -788,37 +978,95 @@
       border-color: rgba(165, 243, 252, .3) !important;
       transition: background-color .18s ease, border-color .18s ease, color .18s ease;
     }
+
     .badge-download-button:hover {
       border-color: rgba(165, 243, 252, .65) !important;
       color: #fff;
     }
-    .achievement-stats { font-variant-numeric: tabular-nums; }
+
+    .achievement-stats {
+      font-variant-numeric: tabular-nums;
+    }
+
     @keyframes achievementReveal {
-      from { opacity: 0; transform: translateY(12px) scale(.985); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+      from {
+        opacity: 0;
+        transform: translateY(12px) scale(.985);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
     }
+
     @keyframes badgeReflection {
-      0%, 28% { left: -45%; opacity: 0; }
-      40% { opacity: .8; }
-      64%, 100% { left: 125%; opacity: 0; }
+
+      0%,
+      28% {
+        left: -45%;
+        opacity: 0;
+      }
+
+      40% {
+        opacity: .8;
+      }
+
+      64%,
+      100% {
+        left: 125%;
+        opacity: 0;
+      }
     }
+
     @media (max-width: 600px) {
-      main.relative.z-20 { justify-content: flex-start; padding-top: 4px; }
-      #landingView > div { padding: 16px 12px !important; }
-      #landingView .relative.z-10.flex.flex-col.items-center.justify-center { padding-block: 0; }
-      .achievement-card { padding: 18px 14px; }
-      .explorer-achievement { padding: 15px 10px; }
-      .explorer-mark { width: 120px; height: 120px; }
-      .explorer-mark svg { width: 74px; height: 74px; }
+      main.relative.z-20 {
+        justify-content: flex-start;
+        padding-top: 4px;
+      }
+
+      #landingView>div {
+        padding: 16px 12px !important;
+      }
+
+      #landingView .relative.z-10.flex.flex-col.items-center.justify-center {
+        padding-block: 0;
+      }
+
+      .achievement-card {
+        padding: 18px 14px;
+      }
+
+      .explorer-achievement {
+        padding: 15px 10px;
+      }
+
+      .explorer-mark {
+        width: 120px;
+        height: 120px;
+      }
+
+      .explorer-mark svg {
+        width: 74px;
+        height: 74px;
+      }
     }
+
     @media (prefers-reduced-motion: reduce) {
-      .achievement-card, .explorer-achievement::after { animation: none; }
+
+      .achievement-card,
+      .explorer-achievement::after {
+        animation: none;
+      }
     }
+
     #landmarkModalCard {
       background: var(--surface);
       border-color: var(--border-brand);
     }
+
     @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+
       button:not(.spot):not(.custom-select-option),
       .custom-select-trigger,
       .custom-select-menu {
@@ -828,13 +1076,27 @@
     }
 
     /* Custom Scrollbar */
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #0b0a0a; }
-    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #00f0ff; }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #0b0a0a;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 999px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #00f0ff;
+    }
   </style>
-<link rel="stylesheet" href="css/enhance.css">
+  <link rel="stylesheet" href="css/enhance.css">
 </head>
+
 <body class="flex flex-col min-h-screen">
 
   <!-- Background Layers -->
@@ -842,13 +1104,15 @@
 
   <!-- Top HUD Navigation Bar -->
   <header id="mainHeader" class="relative z-30 w-full px-3 sm:px-6 pt-3 pb-2">
-    <div id="mainHeaderInner" class="hud-glass rounded-2xl max-w-7xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+    <div id="mainHeaderInner"
+      class="hud-glass rounded-2xl max-w-7xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
       <!-- Brand / Title -->
       <div id="headerBrand" class="flex items-center gap-3 cursor-pointer" onclick="goToLanding()">
         <img src="assets/images/logo.png" alt="Elite Accountants logo" draggable="false"
-             class="w-10 h-10 rounded-xl object-contain select-none" />
+          class="w-10 h-10 rounded-xl object-contain select-none" />
         <div>
-          <h1 id="headerTitle" class="font-en font-bold text-sm sm:text-base tracking-wider text-cyan-200 leading-tight">
+          <h1 id="headerTitle"
+            class="font-en font-bold text-sm sm:text-base tracking-wider text-cyan-200 leading-tight">
             PLANET OF THE ELITERS
           </h1>
           <p id="subtitle" class="text-[11px] sm:text-xs text-slate-300 font-semibold">خريطة كوكب الإيليترز</p>
@@ -861,36 +1125,56 @@
           <span id="progressLabel" class="text-cyan-300 font-semibold">تقدم الاستكشاف</span>
           <span id="progressText" class="font-en font-bold text-white">0 / 12</span>
         </div>
-        <div id="headerProgressTrack" class="w-full h-2.5 bg-slate-950/90 rounded-full overflow-hidden border border-cyan-400/30">
+        <div id="headerProgressTrack"
+          class="w-full h-2.5 bg-slate-950/90 rounded-full overflow-hidden border border-cyan-400/30">
           <div id="progressBar" class="h-full rounded-full transition-all duration-500" style="width: 0%;"></div>
         </div>
       </div>
 
       <!-- Right Controls: Badges, Custom Images, Sound -->
       <div id="headerControls" class="flex items-center gap-2">
-        <button id="languageToggle" type="button" onclick="toggleLanguage()" class="p-2 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-white/15 text-cyan-300 transition text-xs font-en font-bold" aria-label="Switch language" title="Switch language">
+        <button id="languageToggle" type="button" onclick="toggleLanguage()"
+          class="p-2 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-white/15 text-cyan-300 transition text-xs font-en font-bold"
+          aria-label="Switch language" title="Switch language">
           <span id="languageToggleText">EN</span>
         </button>
-        <div id="headerBadges" class="hidden lg:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-950/75 border border-white/10">
-          <span id="badge-accounting" class="w-6 h-6 rounded-lg flex items-center justify-center text-[10px] font-en font-bold bg-slate-800/90 text-slate-500 border border-slate-700 transition-all" title="Accounting">AC</span>
-          <span id="badge-hr" class="w-6 h-6 rounded-lg flex items-center justify-center text-[10px] font-en font-bold bg-slate-800/90 text-slate-500 border border-slate-700 transition-all" title="HR">HR</span>
-          <span id="badge-marketing" class="w-6 h-6 rounded-lg flex items-center justify-center text-[10px] font-en font-bold bg-slate-800/90 text-slate-500 border border-slate-700 transition-all" title="Marketing">MK</span>
-          <span id="badge-pr" class="w-6 h-6 rounded-lg flex items-center justify-center text-[10px] font-en font-bold bg-slate-800/90 text-slate-500 border border-slate-700 transition-all" title="PR">PR</span>
+        <div id="headerBadges"
+          class="hidden lg:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-950/75 border border-white/10">
+          <span id="badge-accounting"
+            class="w-6 h-6 rounded-lg flex items-center justify-center text-[10px] font-en font-bold bg-slate-800/90 text-slate-500 border border-slate-700 transition-all"
+            title="Accounting">AC</span>
+          <span id="badge-hr"
+            class="w-6 h-6 rounded-lg flex items-center justify-center text-[10px] font-en font-bold bg-slate-800/90 text-slate-500 border border-slate-700 transition-all"
+            title="HR">HR</span>
+          <span id="badge-marketing"
+            class="w-6 h-6 rounded-lg flex items-center justify-center text-[10px] font-en font-bold bg-slate-800/90 text-slate-500 border border-slate-700 transition-all"
+            title="Marketing">MK</span>
+          <span id="badge-pr"
+            class="w-6 h-6 rounded-lg flex items-center justify-center text-[10px] font-en font-bold bg-slate-800/90 text-slate-500 border border-slate-700 transition-all"
+            title="PR">PR</span>
         </div>
 
-        <button id="headerSignIn" type="button" onclick="openSignIn()" class="p-2 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-purple-500/30 text-purple-200 transition flex items-center justify-center" aria-label="Sign in" title="Sign in">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2m6-10a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm8-1v6m-3-3h6"/>
+        <button id="headerSignIn" type="button" onclick="openSignIn()"
+          class="p-2 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-purple-500/30 text-purple-200 transition flex items-center justify-center"
+          aria-label="Sign in" title="Sign in">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"
+            aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2m6-10a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm8-1v6m-3-3h6" />
           </svg>
           <span id="headerUserName" class="sr-only">Sign in</span>
         </button>
 
-        <button id="soundToggle" onclick="toggleSound()" class="p-2 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-cyan-500/30 text-cyan-300 transition flex items-center gap-1.5 text-xs font-semibold" title="تشغيل/كتم الصوت">
+        <button id="soundToggle" onclick="toggleSound()"
+          class="p-2 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-cyan-500/30 text-cyan-300 transition flex items-center gap-1.5 text-xs font-semibold"
+          title="تشغيل/كتم الصوت">
           <svg id="soundIconOn" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"></path>
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"></path>
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"></path>
           </svg>
-          <svg id="soundIconOff" class="w-4 h-4 hidden text-rose-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <svg id="soundIconOff" class="w-4 h-4 hidden text-rose-400" fill="none" stroke="currentColor" stroke-width="2"
+            viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"></path>
             <path stroke-linecap="round" stroke-linejoin="round" d="M23 9l-6 6M17 9l6 6"></path>
           </svg>
@@ -909,26 +1193,36 @@
             Atlasia // ACCESS
           </div>
         </div>
-        <button id="closeSignIn" type="button" onclick="closeSignIn()" class="hidden w-9 h-9 shrink-0 rounded-xl bg-slate-950/80 border border-white/10 text-slate-300 hover:text-white">×</button>
+        <button id="closeSignIn" type="button" onclick="closeSignIn()"
+          class="hidden w-9 h-9 shrink-0 rounded-xl bg-slate-950/80 border border-white/10 text-slate-300 hover:text-white">×</button>
       </div>
 
       <section id="orbitWelcome" class="text-center py-2 sm:py-5">
         <img src="assets/images/logo.png" alt="Elite Accountants logo" draggable="false"
-             class="w-20 h-20 mx-auto mb-5 rounded-3xl object-contain select-none" />
-        <h2 id="orbitWelcomeTitle" class="text-2xl sm:text-3xl font-extrabold text-white">أهلًا بيك في Elite Accountants 💜</h2>
-        <p id="orbitWelcomeDescription" class="text-sm sm:text-base text-slate-300 max-w-lg mx-auto mt-3 leading-relaxed">سجّل بياناتك للانضمام إلى Atlasia، وخليك جاهز لاستكشاف المعالم داخل الكوكب.</p>
-        <ol id="orbitWelcomeSteps" class="grid grid-cols-3 gap-2 max-w-md mx-auto mt-5 mb-6 list-none p-0" aria-label="خطوات التسجيل">
-          <li class="rounded-xl bg-slate-950/60 border border-cyan-400/20 py-2 px-1 text-[11px] text-cyan-300 font-bold flex items-center justify-center gap-1.5">
+          class="w-20 h-20 mx-auto mb-5 rounded-3xl object-contain select-none" />
+        <h2 id="orbitWelcomeTitle" class="text-2xl sm:text-3xl font-extrabold text-white">أهلًا بيك في Elite Accountants
+          💜</h2>
+        <p id="orbitWelcomeDescription"
+          class="text-sm sm:text-base text-slate-300 max-w-lg mx-auto mt-3 leading-relaxed">سجّل بياناتك للانضمام إلى
+          Atlasia، وخليك جاهز لاستكشاف المعالم داخل الكوكب.</p>
+        <ol id="orbitWelcomeSteps" class="grid grid-cols-3 gap-2 max-w-md mx-auto mt-5 mb-6 list-none p-0"
+          aria-label="خطوات التسجيل">
+          <li
+            class="rounded-xl bg-slate-950/60 border border-cyan-400/20 py-2 px-1 text-[11px] text-cyan-300 font-bold flex items-center justify-center gap-1.5">
             <span class="signin-intro-number">1</span><span>بياناتك</span>
           </li>
-          <li class="rounded-xl bg-slate-950/60 border border-purple-400/20 py-2 px-1 text-[11px] text-slate-300 font-bold flex items-center justify-center gap-1.5">
+          <li
+            class="rounded-xl bg-slate-950/60 border border-purple-400/20 py-2 px-1 text-[11px] text-slate-300 font-bold flex items-center justify-center gap-1.5">
             <span class="signin-intro-number">2</span><span>اختيار القارة</span>
           </li>
-          <li class="rounded-xl bg-slate-950/60 border border-pink-400/20 py-2 px-1 text-[11px] text-slate-300 font-bold flex items-center justify-center gap-1.5">
+          <li
+            class="rounded-xl bg-slate-950/60 border border-pink-400/20 py-2 px-1 text-[11px] text-slate-300 font-bold flex items-center justify-center gap-1.5">
             <span class="signin-intro-number">3</span><span>التوقعات والتقييم</span>
           </li>
         </ol>
-        <button id="orbitStartButton" type="button" onclick="startOrbitRegistration()" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl btn-neon-enter text-white font-extrabold text-sm">ابدأ التسجيل</button>
+        <button id="orbitStartButton" type="button" onclick="startOrbitRegistration()"
+          class="w-full sm:w-auto px-8 py-3.5 rounded-2xl btn-neon-enter text-white font-extrabold text-sm">ابدأ
+          التسجيل</button>
       </section>
 
       <section id="orbitRegistration" class="hidden">
@@ -952,43 +1246,56 @@
             <span id="signinStepTitle" class="text-slate-300 font-bold">بياناتك</span>
           </div>
           <div class="w-full h-2 rounded-full bg-slate-950/90 border border-cyan-400/20 overflow-hidden">
-            <div id="signinProgress" class="signin-progress-fill h-full rounded-full bg-gradient-to-r from-cyan-400 via-purple-500 to-pink-500" style="width:33.333%"></div>
+            <div id="signinProgress"
+              class="signin-progress-fill h-full rounded-full bg-gradient-to-r from-cyan-400 via-purple-500 to-pink-500"
+              style="width:33.333%"></div>
           </div>
         </div>
 
         <form id="orbitSignInForm" novalidate>
           <div id="signinStep1" class="signin-step active grid-cols-1 sm:grid-cols-2 gap-3">
             <label class="text-xs text-slate-300 font-bold">الإسم ثلاثي *
-              <input name="fullName" class="signin-field mt-1" required autocomplete="name" dir="auto" placeholder="اكتب اسمك الثلاثي"><span class="field-error-copy hidden">اكتب الإسم الثلاثي.</span>
+              <input name="fullName" class="signin-field mt-1" required autocomplete="name" dir="auto"
+                placeholder="اكتب اسمك الثلاثي"><span class="field-error-copy hidden">اكتب الإسم الثلاثي.</span>
             </label>
             <label class="text-xs text-slate-300 font-bold">الجامعة *
-              <div class="custom-select" data-custom-select data-name="university" data-placeholder-ar="اختار الجامعة" data-placeholder-en="Choose a university" data-required="true">
+              <div class="custom-select" data-custom-select data-name="university" data-placeholder-ar="اختار الجامعة"
+                data-placeholder-en="Choose a university" data-required="true">
                 <input type="hidden" name="university" value="">
-                <button type="button" class="custom-select-trigger placeholder" role="combobox" aria-haspopup="listbox" aria-expanded="false">
+                <button type="button" class="custom-select-trigger placeholder" role="combobox" aria-haspopup="listbox"
+                  aria-expanded="false">
                   <span class="custom-select-value">اختار الجامعة</span>
                 </button>
                 <div class="custom-select-menu" role="listbox">
-                  <button type="button" class="custom-select-option" role="option" data-value="Al-Azhar University" data-label-ar="Al-Azhar University" data-label-en="Al-Azhar University">Al-Azhar University</button>
-                  <button type="button" class="custom-select-option" role="option" data-value="__other_option__" data-label-ar="أخرى" data-label-en="Other">أخرى</button>
+                  <button type="button" class="custom-select-option" role="option" data-value="Al-Azhar University"
+                    data-label-ar="Al-Azhar University" data-label-en="Al-Azhar University">Al-Azhar University</button>
+                  <button type="button" class="custom-select-option" role="option" data-value="__other_option__"
+                    data-label-ar="أخرى" data-label-en="Other">أخرى</button>
                 </div>
               </div><span class="field-error-copy hidden">اختار الجامعة.</span>
             </label>
             <label id="otherUniversityLabel" class="hidden text-xs text-slate-300 font-bold sm:col-span-2">اسم الجامعة *
-              <input id="otherUniversityInput" name="otherUniversity" class="signin-field mt-1" dir="auto" autocomplete="organization" placeholder="اكتب اسم الجامعة"><span class="field-error-copy hidden">اكتب اسم الجامعة.</span>
+              <input id="otherUniversityInput" name="otherUniversity" class="signin-field mt-1" dir="auto"
+                autocomplete="organization" placeholder="اكتب اسم الجامعة"><span class="field-error-copy hidden">اكتب
+                اسم الجامعة.</span>
             </label>
             <label class="text-xs text-slate-300 font-bold">الكلية *
-              <input name="faculty" class="signin-field mt-1" required dir="auto" placeholder="مثال: التجارة"><span class="field-error-copy hidden">اكتب اسم الكلية.</span>
+              <input name="faculty" class="signin-field mt-1" required dir="auto" placeholder="مثال: التجارة"><span
+                class="field-error-copy hidden">اكتب اسم الكلية.</span>
             </label>
             <label class="text-xs text-slate-300 font-bold">السنة الدراسية *
-              <div class="custom-select" data-custom-select data-name="year" data-placeholder-ar="اختيار" data-placeholder-en="Choose" data-required="true">
+              <div class="custom-select" data-custom-select data-name="year" data-placeholder-ar="اختيار"
+                data-placeholder-en="Choose" data-required="true">
                 <input type="hidden" name="year" value="">
-                <button type="button" class="custom-select-trigger placeholder" role="combobox" aria-haspopup="listbox" aria-expanded="false"><span class="custom-select-value">اختيار</span></button>
+                <button type="button" class="custom-select-trigger placeholder" role="combobox" aria-haspopup="listbox"
+                  aria-expanded="false"><span class="custom-select-value">اختيار</span></button>
                 <div class="custom-select-menu" role="listbox">
                   <button type="button" class="custom-select-option" role="option" data-value="1st">1st</button>
                   <button type="button" class="custom-select-option" role="option" data-value="2nd">2nd</button>
                   <button type="button" class="custom-select-option" role="option" data-value="3rd">3rd</button>
                   <button type="button" class="custom-select-option" role="option" data-value="4th">4th</button>
-                  <button type="button" class="custom-select-option" role="option" data-value="Graduate">Graduate</button>
+                  <button type="button" class="custom-select-option" role="option"
+                    data-value="Graduate">Graduate</button>
                 </div>
               </div><span class="field-error-copy hidden">اختار السنة الدراسية.</span>
             </label>
@@ -996,25 +1303,33 @@
 
           <div id="signinStep2" class="signin-step grid-cols-1 sm:grid-cols-2 gap-3">
             <label class="text-xs text-slate-300 font-bold">رقم الموبايل (واتساب) *
-              <input name="phone" class="signin-field mt-1" required inputmode="tel" dir="ltr" autocomplete="tel" placeholder="01xxxxxxxxx"><span class="field-error-copy hidden">اكتب رقم واتساب صحيح.</span>
+              <input name="phone" class="signin-field mt-1" required inputmode="tel" dir="ltr" autocomplete="tel"
+                placeholder="01xxxxxxxxx"><span class="field-error-copy hidden">اكتب رقم واتساب صحيح.</span>
             </label>
             <label class="text-xs text-slate-300 font-bold">الميل
-              <input name="email" class="signin-field mt-1" type="email" required dir="ltr" autocomplete="email" placeholder="name@example.com"><span class="field-error-copy hidden">اكتب ميلًا صحيحًا.</span>
+              <input name="email" class="signin-field mt-1" type="email" required dir="ltr" autocomplete="email"
+                placeholder="name@example.com"><span class="field-error-copy hidden">اكتب ميلًا صحيحًا.</span>
             </label>
             <label class="text-xs text-slate-300 font-bold sm:col-span-2">حابب تستكشف قارة إيه؟ *
-              <div class="custom-select" data-custom-select data-name="continent" data-placeholder-ar="اختيار" data-placeholder-en="Choose" data-required="true">
+              <div class="custom-select" data-custom-select data-name="continent" data-placeholder-ar="اختيار"
+                data-placeholder-en="Choose" data-required="true">
                 <input type="hidden" name="continent" value="">
-                <button type="button" class="custom-select-trigger placeholder" role="combobox" aria-haspopup="listbox" aria-expanded="false"><span class="custom-select-value">اختيار</span></button>
+                <button type="button" class="custom-select-trigger placeholder" role="combobox" aria-haspopup="listbox"
+                  aria-expanded="false"><span class="custom-select-value">اختيار</span></button>
                 <div class="custom-select-menu" role="listbox">
-                  <button type="button" class="custom-select-option" role="option" data-value="Accounting">Accounting</button>
+                  <button type="button" class="custom-select-option" role="option"
+                    data-value="Accounting">Accounting</button>
                   <button type="button" class="custom-select-option" role="option" data-value="HR">HR</button>
-                  <button type="button" class="custom-select-option" role="option" data-value="Marketing">Marketing</button>
+                  <button type="button" class="custom-select-option" role="option"
+                    data-value="Marketing">Marketing</button>
                   <button type="button" class="custom-select-option" role="option" data-value="PR">PR</button>
                 </div>
               </div><span class="field-error-copy hidden">اختار القارة اللي حابب تستكشفها.</span>
             </label>
             <label class="text-xs text-slate-300 font-bold sm:col-span-2">ليه اختارت القارة دي؟ *
-              <textarea name="why" class="signin-field mt-1 min-h-[84px] resize-y" required dir="auto" placeholder="اكتب السبب بإيجاز"></textarea><span class="field-error-copy hidden">اكتب سبب اختيارك للقارة.</span>
+              <textarea name="why" class="signin-field mt-1 min-h-[84px] resize-y" required dir="auto"
+                placeholder="اكتب السبب بإيجاز"></textarea><span class="field-error-copy hidden">اكتب سبب اختيارك
+                للقارة.</span>
             </label>
           </div>
 
@@ -1022,38 +1337,63 @@
             <fieldset>
               <legend id="ratingLabel" class="text-xs text-slate-300 font-bold mb-2">تقييم معلوماتك عن القارة *</legend>
               <div class="grid grid-cols-5 gap-2">
-                <label class="cursor-pointer text-center"><input class="signin-radio sr-only" type="radio" name="rating" value="1" required><span class="flex min-h-11 items-center justify-center rounded-xl border border-white/10 bg-slate-950/70 text-sm font-en font-bold text-slate-300 transition">1</span></label>
-                <label class="cursor-pointer text-center"><input class="signin-radio sr-only" type="radio" name="rating" value="2" required><span class="flex min-h-11 items-center justify-center rounded-xl border border-white/10 bg-slate-950/70 text-sm font-en font-bold text-slate-300 transition">2</span></label>
-                <label class="cursor-pointer text-center"><input class="signin-radio sr-only" type="radio" name="rating" value="3" required><span class="flex min-h-11 items-center justify-center rounded-xl border border-white/10 bg-slate-950/70 text-sm font-en font-bold text-slate-300 transition">3</span></label>
-                <label class="cursor-pointer text-center"><input class="signin-radio sr-only" type="radio" name="rating" value="4" required><span class="flex min-h-11 items-center justify-center rounded-xl border border-white/10 bg-slate-950/70 text-sm font-en font-bold text-slate-300 transition">4</span></label>
-                <label class="cursor-pointer text-center"><input class="signin-radio sr-only" type="radio" name="rating" value="5" required><span class="flex min-h-11 items-center justify-center rounded-xl border border-white/10 bg-slate-950/70 text-sm font-en font-bold text-slate-300 transition">5</span></label>
+                <label class="cursor-pointer text-center"><input class="signin-radio sr-only" type="radio" name="rating"
+                    value="1" required><span
+                    class="flex min-h-11 items-center justify-center rounded-xl border border-white/10 bg-slate-950/70 text-sm font-en font-bold text-slate-300 transition">1</span></label>
+                <label class="cursor-pointer text-center"><input class="signin-radio sr-only" type="radio" name="rating"
+                    value="2" required><span
+                    class="flex min-h-11 items-center justify-center rounded-xl border border-white/10 bg-slate-950/70 text-sm font-en font-bold text-slate-300 transition">2</span></label>
+                <label class="cursor-pointer text-center"><input class="signin-radio sr-only" type="radio" name="rating"
+                    value="3" required><span
+                    class="flex min-h-11 items-center justify-center rounded-xl border border-white/10 bg-slate-950/70 text-sm font-en font-bold text-slate-300 transition">3</span></label>
+                <label class="cursor-pointer text-center"><input class="signin-radio sr-only" type="radio" name="rating"
+                    value="4" required><span
+                    class="flex min-h-11 items-center justify-center rounded-xl border border-white/10 bg-slate-950/70 text-sm font-en font-bold text-slate-300 transition">4</span></label>
+                <label class="cursor-pointer text-center"><input class="signin-radio sr-only" type="radio" name="rating"
+                    value="5" required><span
+                    class="flex min-h-11 items-center justify-center rounded-xl border border-white/10 bg-slate-950/70 text-sm font-en font-bold text-slate-300 transition">5</span></label>
               </div><span class="field-error-copy hidden">اختار تقييمًا من 1 إلى 5.</span>
             </fieldset>
             <label class="text-xs text-slate-300 font-bold">متوقع تطلع بإيه من الكامب دا؟ *
-              <textarea name="expectation" class="signin-field mt-1 min-h-[84px] resize-y" required dir="auto" placeholder="اكتب توقعاتك"></textarea><span class="field-error-copy hidden">اكتب توقعاتك من الكامب.</span>
+              <textarea name="expectation" class="signin-field mt-1 min-h-[84px] resize-y" required dir="auto"
+                placeholder="اكتب توقعاتك"></textarea><span class="field-error-copy hidden">اكتب توقعاتك من
+                الكامب.</span>
             </label>
             <label class="text-xs text-slate-300 font-bold">حساب لينكد إن (اختياري)
-              <input name="linkedin" class="signin-field mt-1" type="url" dir="ltr" placeholder="https://linkedin.com/in/...">
+              <input name="linkedin" class="signin-field mt-1" type="url" dir="ltr"
+                placeholder="https://linkedin.com/in/...">
             </label>
             <label class="text-xs text-slate-300 font-bold">أي أسئلة؟
               <input name="questions" class="signin-field mt-1" dir="auto" placeholder="اسألنا أي حاجة">
             </label>
           </div>
 
-          <div id="signinSubmitError" class="hidden mt-3 p-3 rounded-xl bg-rose-500/10 border border-rose-400/35 text-rose-200 text-xs text-center"></div>
+          <div id="signinSubmitError"
+            class="hidden mt-3 p-3 rounded-xl bg-rose-500/10 border border-rose-400/35 text-rose-200 text-xs text-center">
+          </div>
           <div class="grid grid-cols-2 gap-2.5 mt-4">
-            <button id="signinPrev" type="button" onclick="previousOrbitStep()" class="signin-nav-btn py-3 rounded-2xl bg-slate-950/80 border border-white/15 text-slate-200 font-bold text-sm" disabled>السابق</button>
-            <button id="signinNext" type="button" onclick="nextOrbitStep()" class="py-3 rounded-2xl btn-neon-enter text-white font-extrabold text-sm">التالي</button>
-            <button id="submitSignIn" type="submit" class="hidden col-span-2 py-3 rounded-2xl btn-neon-enter text-white font-extrabold text-sm">إرسال التسجيل</button>
+            <button id="signinPrev" type="button" onclick="previousOrbitStep()"
+              class="signin-nav-btn py-3 rounded-2xl bg-slate-950/80 border border-white/15 text-slate-200 font-bold text-sm"
+              disabled>السابق</button>
+            <button id="signinNext" type="button" onclick="nextOrbitStep()"
+              class="py-3 rounded-2xl btn-neon-enter text-white font-extrabold text-sm">التالي</button>
+            <button id="submitSignIn" type="submit"
+              class="hidden col-span-2 py-3 rounded-2xl btn-neon-enter text-white font-extrabold text-sm">إرسال
+              التسجيل</button>
           </div>
         </form>
       </section>
 
       <section id="orbitSuccess" class="hidden text-center py-5">
-        <div id="orbitSuccessCheck" class="w-20 h-20 mx-auto mb-5 rounded-full aspect-square bg-emerald-500/15 border border-emerald-400/50 flex items-center justify-center shadow-[0_0_38px_rgba(16,185,129,.24)]"><span class="text-4xl leading-none text-emerald-300">✓</span></div>
+        <div id="orbitSuccessCheck"
+          class="w-20 h-20 mx-auto mb-5 rounded-full aspect-square bg-emerald-500/15 border border-emerald-400/50 flex items-center justify-center shadow-[0_0_38px_rgba(16,185,129,.24)]">
+          <span class="text-4xl leading-none text-emerald-300">✓</span></div>
         <h2 id="orbitSuccessTitle" class="text-2xl font-extrabold text-white">تم استلام تسجيلك</h2>
-        <p id="orbitSuccessCopy" class="text-sm text-slate-300 max-w-md mx-auto mt-3 leading-relaxed">أهلًا بيك في Atlasia. تم استلام بياناتك، وبيتم مراجعتها بواسطة فريق Elite Accountants.</p>
-        <button id="orbitSuccessButton" type="button" onclick="finishOrbitRegistration()" class="mt-6 w-full sm:w-auto px-8 py-3 rounded-2xl btn-neon-enter text-white font-extrabold text-sm">ادخل الكوكب</button>
+        <p id="orbitSuccessCopy" class="text-sm text-slate-300 max-w-md mx-auto mt-3 leading-relaxed">أهلًا بيك في
+          Atlasia. تم استلام بياناتك، وبيتم مراجعتها بواسطة فريق Elite Accountants.</p>
+        <button id="orbitSuccessButton" type="button" onclick="finishOrbitRegistration()"
+          class="mt-6 w-full sm:w-auto px-8 py-3 rounded-2xl btn-neon-enter text-white font-extrabold text-sm">ادخل
+          الكوكب</button>
       </section>
       <iframe id="orbitFormTarget" name="orbitFormTarget" class="hidden" title="Google Form response"></iframe>
     </div>
@@ -1066,7 +1406,8 @@
     <section id="landingView" class="view-section view-active w-full">
       <div class="p-6 sm:p-10 relative text-center">
         <div class="relative z-10 flex flex-col items-center justify-center py-2 sm:py-4">
-          <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-cyan-500/10 border border-cyan-400/35 text-cyan-300 text-xs font-en tracking-widest mb-5">
+          <div
+            class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-cyan-500/10 border border-cyan-400/35 text-cyan-300 text-xs font-en tracking-widest mb-5">
             <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
             <span id="landingBadge">التسجيل في Atlasia متاح دلوقتي</span>
           </div>
@@ -1081,12 +1422,14 @@
             كوكب الإيليترز
           </p>
           <p id="landingDescription" class="text-xs sm:text-sm text-slate-300 max-w-xl mx-auto leading-relaxed mb-7">
-            استكشف 4 قارات متكاملة (الحسابات، الموارد البشرية، التسويق، والعلاقات العامة)، افتح جميع الـ 12 معلمًا مضيئًا، وأثبت جدارتك لتحصل على وسام مستكشف الكوكب.
+            استكشف 4 قارات متكاملة (الحسابات، الموارد البشرية، التسويق، والعلاقات العامة)، افتح جميع الـ 12 معلمًا
+            مضيئًا، وأثبت جدارتك لتحصل على وسام مستكشف الكوكب.
           </p>
 
           <!-- Enter Map CTA Button -->
-          <button onclick="enterWorldMap()" class="btn-neon-enter px-8 sm:px-10 py-3.5 sm:py-4 rounded-2xl text-white font-extrabold text-sm sm:text-base flex items-center gap-3 cursor-pointer border border-white/25">
-            <span id="enterMapText">ادخل الخريطة  </span>
+          <button onclick="enterWorldMap()"
+            class="btn-neon-enter px-8 sm:px-10 py-3.5 sm:py-4 rounded-2xl text-white font-extrabold text-sm sm:text-base flex items-center gap-3 cursor-pointer border border-white/25">
+            <span id="enterMapText">ادخل الخريطة </span>
           </button>
         </div>
       </div>
@@ -1102,10 +1445,12 @@
             اضغط على أي قارة لعمل Zoom-in واستكشاف معالمها
           </span>
           <div class="flex items-center gap-2">
-            <button id="showPlanetButton" onclick="goToLanding()" class="text-[11px] font-bold text-slate-300 hover:text-cyan-300 bg-slate-900/80 px-2.5 py-1 rounded-lg border border-white/10 transition">
+            <button id="showPlanetButton" onclick="goToLanding()"
+              class="text-[11px] font-bold text-slate-300 hover:text-cyan-300 bg-slate-900/80 px-2.5 py-1 rounded-lg border border-white/10 transition">
               عرض الكوكب
             </button>
-            <span id="timerDisplay" class="font-en text-xs text-cyan-300 bg-slate-900/80 px-3 py-1 rounded-lg border border-cyan-500/30">00:00</span>
+            <span id="timerDisplay"
+              class="font-en text-xs text-cyan-300 bg-slate-900/80 px-3 py-1 rounded-lg border border-cyan-500/30">00:00</span>
           </div>
         </div>
 
@@ -1113,36 +1458,44 @@
 
         <!-- Quick Continent Cards (Mobile Friendly) -->
         <div class="relative z-10 grid grid-cols-2 lg:grid-cols-4 gap-2.5 mt-2 px-1 pb-1">
-          <button onclick="openContinent('accounting')" class="p-2.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-400/35 transition text-start flex items-center justify-between">
+          <button onclick="openContinent('accounting')"
+            class="p-2.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-400/35 transition text-start flex items-center justify-between">
             <div>
               <div class="font-en font-bold text-xs text-amber-300">Accounting</div>
               <div id="quickAccountingName" class="text-xs text-slate-200 font-semibold">قارة الحسابات</div>
             </div>
-            <span id="card-prog-accounting" class="font-en text-xs font-bold px-2 py-0.5 rounded-md bg-slate-950/85 text-cyan-300">0/3</span>
+            <span id="card-prog-accounting"
+              class="font-en text-xs font-bold px-2 py-0.5 rounded-md bg-slate-950/85 text-cyan-300">0/3</span>
           </button>
 
-          <button onclick="openContinent('hr')" class="p-2.5 rounded-xl bg-purple-500/10 hover:bg-purple-500/20 border border-purple-400/35 transition text-start flex items-center justify-between">
+          <button onclick="openContinent('hr')"
+            class="p-2.5 rounded-xl bg-purple-500/10 hover:bg-purple-500/20 border border-purple-400/35 transition text-start flex items-center justify-between">
             <div>
               <div class="font-en font-bold text-xs text-purple-300">HR</div>
               <div id="quickHrName" class="text-xs text-slate-200 font-semibold">الموارد البشرية</div>
             </div>
-            <span id="card-prog-hr" class="font-en text-xs font-bold px-2 py-0.5 rounded-md bg-slate-950/85 text-cyan-300">0/3</span>
+            <span id="card-prog-hr"
+              class="font-en text-xs font-bold px-2 py-0.5 rounded-md bg-slate-950/85 text-cyan-300">0/3</span>
           </button>
 
-          <button onclick="openContinent('marketing')" class="p-2.5 rounded-xl bg-pink-500/10 hover:bg-pink-500/20 border border-pink-400/35 transition text-start flex items-center justify-between">
+          <button onclick="openContinent('marketing')"
+            class="p-2.5 rounded-xl bg-pink-500/10 hover:bg-pink-500/20 border border-pink-400/35 transition text-start flex items-center justify-between">
             <div>
               <div class="font-en font-bold text-xs text-pink-300">Marketing</div>
               <div id="quickMarketingName" class="text-xs text-slate-200 font-semibold">قارة التسويق</div>
             </div>
-            <span id="card-prog-marketing" class="font-en text-xs font-bold px-2 py-0.5 rounded-md bg-slate-950/85 text-blue-300">0/3</span>
+            <span id="card-prog-marketing"
+              class="font-en text-xs font-bold px-2 py-0.5 rounded-md bg-slate-950/85 text-blue-300">0/3</span>
           </button>
 
-          <button onclick="openContinent('pr')" class="p-2.5 rounded-xl bg-fuchsia-500/10 hover:bg-fuchsia-500/20 border border-fuchsia-400/35 transition text-start flex items-center justify-between">
+          <button onclick="openContinent('pr')"
+            class="p-2.5 rounded-xl bg-fuchsia-500/10 hover:bg-fuchsia-500/20 border border-fuchsia-400/35 transition text-start flex items-center justify-between">
             <div>
               <div class="font-en font-bold text-xs text-fuchsia-300">PR</div>
               <div id="quickPrName" class="text-xs text-slate-200 font-semibold">العلاقات العامة</div>
             </div>
-            <span id="card-prog-pr" class="font-en text-xs font-bold px-2 py-0.5 rounded-md bg-slate-950/85 text-pink-300">0/3</span>
+            <span id="card-prog-pr"
+              class="font-en text-xs font-bold px-2 py-0.5 rounded-md bg-slate-950/85 text-pink-300">0/3</span>
           </button>
         </div>
       </div>
@@ -1154,23 +1507,27 @@
         <!-- Top Bar -->
         <div class="relative z-10 flex flex-wrap items-center justify-between gap-3 mb-3">
           <div class="flex items-center gap-3">
-            <button onclick="backToWorldMap()" class="px-4 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-cyan-400/40 text-cyan-300 text-xs sm:text-sm font-bold flex items-center gap-2 transition">
+            <button onclick="backToWorldMap()"
+              class="px-4 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-cyan-400/40 text-cyan-300 text-xs sm:text-sm font-bold flex items-center gap-2 transition">
               <span id="backArrow">←</span>
               <span id="backToWorldMapText">العودة لخريطة الكوكب</span>
             </button>
             <div>
-              <h2 id="closeUpTitleEn" class="font-en font-bold text-lg sm:text-xl tracking-wide text-white leading-tight">ACCOUNTING</h2>
+              <h2 id="closeUpTitleEn"
+                class="font-en font-bold text-lg sm:text-xl tracking-wide text-white leading-tight">ACCOUNTING</h2>
               <p id="closeUpTitleAr" class="text-xs sm:text-sm text-slate-300 font-semibold">قارة الحسابات</p>
             </div>
           </div>
-          <div id="closeUpBadge" class="px-3.5 py-1.5 rounded-xl bg-slate-950/85 border border-white/15 font-en text-xs font-bold text-cyan-300">
+          <div id="closeUpBadge"
+            class="px-3.5 py-1.5 rounded-xl bg-slate-950/85 border border-white/15 font-en text-xs font-bold text-cyan-300">
             0 / 3 SIGNALS UNLOCKED
           </div>
         </div>
 
         <p id="closeUpLore" class="relative z-10 text-xs sm:text-sm text-slate-300 mb-3 max-w-3xl leading-relaxed"></p>
 
-        <div id="continentArtMount" class="relative z-10 w-full rounded-2xl bg-slate-950/70 border border-white/10 overflow-hidden"></div>
+        <div id="continentArtMount"
+          class="relative z-10 w-full rounded-2xl bg-slate-950/70 border border-white/10 overflow-hidden"></div>
 
         <!-- 3 Landmark Quick Buttons Below Map -->
         <div id="landmarkButtonsRow" class="relative z-10 grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4">
@@ -1182,22 +1539,30 @@
   </main>
 
   <!-- ======================= LANDMARK QUIZ MODAL ======================= -->
-  <div id="landmarkModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalTitleAr">
-    <div id="landmarkModalCard" class="hud-glass rounded-3xl w-full max-w-lg p-5 sm:p-6 border border-cyan-400/40 relative">
-      <button onclick="closeLandmarkModal()" class="absolute top-4 end-4 w-8 h-8 rounded-lg bg-slate-900/80 hover:bg-slate-800 border border-white/15 text-slate-300 flex items-center justify-center text-sm" aria-label="Close">&times;</button>
+  <div id="landmarkModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm"
+    role="dialog" aria-modal="true" aria-labelledby="modalTitleAr">
+    <div id="landmarkModalCard"
+      class="hud-glass rounded-3xl w-full max-w-lg p-5 sm:p-6 border border-cyan-400/40 relative">
+      <button onclick="closeLandmarkModal()"
+        class="absolute top-4 end-4 w-8 h-8 rounded-lg bg-slate-900/80 hover:bg-slate-800 border border-white/15 text-slate-300 flex items-center justify-center text-sm"
+        aria-label="Close">&times;</button>
 
       <div class="flex items-center gap-2 mb-1">
-        <span id="modalContinentTag" class="font-en text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-400/30"></span>
-        <span id="modalStatusTag" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300">قيد الاستكشاف</span>
+        <span id="modalContinentTag"
+          class="font-en text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-400/30"></span>
+        <span id="modalStatusTag"
+          class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300">قيد الاستكشاف</span>
       </div>
 
       <h3 id="modalTitleAr" class="text-xl font-extrabold text-white mt-1"></h3>
       <p id="modalTitleEn" class="font-en text-xs text-slate-400 mb-3"></p>
 
-      <div class="p-3.5 rounded-2xl bg-slate-950/75 border border-white/10 text-sm text-slate-200 leading-relaxed mb-4" id="modalLore"></div>
+      <div class="p-3.5 rounded-2xl bg-slate-950/75 border border-white/10 text-sm text-slate-200 leading-relaxed mb-4"
+        id="modalLore"></div>
 
       <div class="mb-3">
-        <p id="landmarkChallengeTitle" class="text-xs font-bold text-cyan-300 mb-1">تحدي فتح الإشارة (Mini-Challenge):</p>
+        <p id="landmarkChallengeTitle" class="text-xs font-bold text-cyan-300 mb-1">تحدي فتح الإشارة (Mini-Challenge):
+        </p>
         <p id="modalQuestion" class="text-sm sm:text-base font-bold text-white"></p>
       </div>
 
@@ -1208,26 +1573,31 @@
   </div>
 
   <!-- ======================= VICTORY / EXPLORER BADGE MODAL ======================= -->
-  <div id="victoryModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="victoryTitle">
-    <div class="achievement-card hud-glass rounded-3xl w-full max-w-md p-5 sm:p-7 border border-cyan-300/30 text-center relative overflow-hidden">
+  <div id="victoryModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md"
+    role="dialog" aria-modal="true" aria-labelledby="victoryTitle">
+    <div
+      class="achievement-card hud-glass rounded-3xl w-full max-w-md p-5 sm:p-7 border border-cyan-300/30 text-center relative overflow-hidden">
       <div id="achievementKicker" class="achievement-kicker font-en">اكتملت الرحلة • 12 / 12</div>
       <h2 id="victoryTitle" class="text-2xl font-extrabold text-white mt-2">اكتملت الرحلة</h2>
-      <p id="victoryMessage" class="text-sm text-slate-300 max-w-sm mx-auto mt-2 mb-5 leading-relaxed">فتحت كل الإشارات وأكملت استكشاف خريطة الكوكب.</p>
+      <p id="victoryMessage" class="text-sm text-slate-300 max-w-sm mx-auto mt-2 mb-5 leading-relaxed">فتحت كل الإشارات
+        وأكملت استكشاف خريطة الكوكب.</p>
 
       <div class="explorer-achievement mb-5">
-        <button id="downloadBadgeButton" type="button" onclick="downloadExplorerBadge()" class="badge-download-button rounded-full text-cyan-100" aria-label="تحميل الوسام" title="تحميل الوسام">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3"/>
+        <button id="downloadBadgeButton" type="button" onclick="downloadExplorerBadge()"
+          class="badge-download-button rounded-full text-cyan-100" aria-label="تحميل الوسام" title="تحميل الوسام">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"
+            aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3" />
           </svg>
         </button>
         <div class="explorer-mark" role="img" aria-label="Explorer compass insignia">
           <span class="explorer-mark-orbit"></span>
           <svg viewBox="0 0 100 100" aria-hidden="true">
-            <path class="mark-axis" d="M50 17v66M17 50h66"/>
-            <circle class="mark-orbit" cx="50" cy="50" r="29"/>
-            <path class="mark-compass" d="m50 27 8 21-8 25-8-25 8-21Z"/>
-            <path class="mark-horizon" d="M28 66h13m18 0h13"/>
-            <circle class="mark-core" cx="50" cy="50" r="3.5"/>
+            <path class="mark-axis" d="M50 17v66M17 50h66" />
+            <circle class="mark-orbit" cx="50" cy="50" r="29" />
+            <path class="mark-compass" d="m50 27 8 21-8 25-8-25 8-21Z" />
+            <path class="mark-horizon" d="M28 66h13m18 0h13" />
+            <circle class="mark-core" cx="50" cy="50" r="3.5" />
           </svg>
         </div>
         <div class="explorer-badge-copy">
@@ -1240,21 +1610,25 @@
             <span id="victoryScore">12 / 12 إشارات</span>
           </div>
         </div>
-        <p id="badgeDownloadStatus" class="hidden text-xs text-rose-200 text-center mb-3" role="status" aria-live="polite"></p>
+        <p id="badgeDownloadStatus" class="hidden text-xs text-rose-200 text-center mb-3" role="status"
+          aria-live="polite"></p>
       </div>
 
       <div class="mb-4 text-start">
-        <label id="badgeNameLabel" for="playerNameInput" class="block text-xs text-slate-300 mb-1 font-semibold">اكتب اسمك ليظهر على الوسام:</label>
+        <label id="badgeNameLabel" for="playerNameInput" class="block text-xs text-slate-300 mb-1 font-semibold">اكتب
+          اسمك ليظهر على الوسام:</label>
         <input id="playerNameInput" type="text" maxlength="26" placeholder="مثال: أحمد / سارة"
-               oninput="updateBadgeName(this.value)"
-               class="w-full px-4 py-2.5 rounded-xl bg-slate-950/90 border border-cyan-500/40 text-white text-sm focus:border-cyan-200" />
+          oninput="updateBadgeName(this.value)"
+          class="w-full px-4 py-2.5 rounded-xl bg-slate-950/90 border border-cyan-500/40 text-white text-sm focus:border-cyan-200" />
       </div>
 
       <div class="flex flex-col sm:flex-row gap-2.5">
-        <button id="restartGameText" onclick="restartGame()" class="flex-1 py-3 rounded-2xl btn-neon-enter text-white font-extrabold text-sm">
+        <button id="restartGameText" onclick="restartGame()"
+          class="flex-1 py-3 rounded-2xl btn-neon-enter text-white font-extrabold text-sm">
           إعادة الرحلة
         </button>
-        <button id="continueExploringText" onclick="closeVictoryModal()" class="flex-1 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-white/15 text-slate-200 font-bold text-sm transition">
+        <button id="continueExploringText" onclick="closeVictoryModal()"
+          class="flex-1 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-white/15 text-slate-200 font-bold text-sm transition">
           متابعة الاستكشاف
         </button>
       </div>
@@ -1294,13 +1668,13 @@
         gain.connect(audioCtx.destination);
         osc.start();
         osc.stop(audioCtx.currentTime + duration);
-      } catch (e) {}
+      } catch (e) { }
     }
 
     const sfx = {
       hover: () => playTone(520, 'sine', 0.05, 0.03, 660),
       click: () => playTone(440, 'triangle', 0.09, 0.07, 880),
-      zoom:  () => playTone(260, 'sine', 0.25, 0.08, 680),
+      zoom: () => playTone(260, 'sine', 0.25, 0.08, 680),
       correct: () => {
         playTone(523.25, 'triangle', 0.14, 0.09);
         setTimeout(() => playTone(659.25, 'triangle', 0.14, 0.09), 90);
@@ -2281,27 +2655,27 @@
     }
 
     function applyRules(field) {
-  if (field.type === 'radio') return;
-  let value = field.value.trim();
-  let ok = true;
+      if (field.type === 'radio') return;
+      let value = field.value.trim();
+      let ok = true;
 
-  if (field.name === 'fullName') ok = value.split(/\s+/).length >= 3;
+      if (field.name === 'fullName') ok = value.split(/\s+/).length >= 3;
 
-  if (field.name === 'phone') {
-    value = value
-      .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
-      .replace(/[\s-]/g, '')
-      .replace(/^(\+|00)?20(?=1)/, '0');
-    ok = /^01[0125]\d{8}$/.test(value);
-  }
+      if (field.name === 'phone') {
+        value = value
+          .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+          .replace(/[\s-]/g, '')
+          .replace(/^(\+|00)?20(?=1)/, '0');
+        ok = /^01[0125]\d{8}$/.test(value);
+      }
 
-  if (field.name === 'email') {
-    ok = /^[^\s@]+@((gmail|yahoo|hotmail|outlook|live|icloud)\.com|([a-z0-9-]+\.)+edu\.eg)$/i.test(value);
-  }
+      if (field.name === 'email') {
+        ok = /^[^\s@]+@((gmail|yahoo|hotmail|outlook|live|icloud)\.com|([a-z0-9-]+\.)+edu\.eg)$/i.test(value);
+      }
 
-  field.value = value;
-  field.setCustomValidity(ok ? '' : 'invalid');
-}
+      field.value = value;
+      field.setCustomValidity(ok ? '' : 'invalid');
+    }
 
     function validateOrbitStep(step) {
       const container = document.getElementById(`signinStep${step}`);
@@ -2563,18 +2937,16 @@
         const localized = landmarkText(lm.id);
         const localizedName = localized ? localized[currentLanguage === 'ar' ? 0 : 1] : lm.nameAr;
         return `
-          <button onclick="openLandmark('${lm.id}')" class="p-3 rounded-2xl border transition text-start flex items-center justify-between gap-2 ${
-            isDone
-              ? 'bg-emerald-500/10 border-emerald-400/40 hover:bg-emerald-500/20'
-              : 'bg-slate-900/80 border-white/15 hover:border-cyan-400/60 hover:bg-slate-800/80'
+          <button onclick="openLandmark('${lm.id}')" class="p-3 rounded-2xl border transition text-start flex items-center justify-between gap-2 ${isDone
+            ? 'bg-emerald-500/10 border-emerald-400/40 hover:bg-emerald-500/20'
+            : 'bg-slate-900/80 border-white/15 hover:border-cyan-400/60 hover:bg-slate-800/80'
           }">
             <div>
               <div class="text-sm font-bold text-white">${idx + 1}. ${localizedName}</div>
               <div class="font-en text-[11px] text-slate-400">${localized ? localized[1] : lm.nameEn}</div>
             </div>
-            <span class="px-2.5 py-1 rounded-lg text-xs font-bold ${
-              isDone ? 'bg-emerald-500/20 text-emerald-300' : 'bg-cyan-500/15 text-cyan-300'
-            }">${isDone ? `${UI_COPY[currentLanguage].opened} ✓` : UI_COPY[currentLanguage].explore}</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-bold ${isDone ? 'bg-emerald-500/20 text-emerald-300' : 'bg-cyan-500/15 text-cyan-300'
+          }">${isDone ? `${UI_COPY[currentLanguage].opened} ✓` : UI_COPY[currentLanguage].explore}</span>
           </button>
         `;
       }).join('');
@@ -2826,7 +3198,8 @@
       startTimer();
     }
   </script>
-<script src="js/assets.js"></script>
-<script src="js/enhance.js"></script>
+  <script src="js/assets.js"></script>
+  <script src="js/enhance.js"></script>
 </body>
+
 </html>
