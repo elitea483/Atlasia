@@ -10,13 +10,12 @@ const REGIONS = {
   pr: '640,600 700,560 750,540 830,520 900,540 1010,560 990,640 940,650 900,700 840,730 780,720 740,660 660,640'
 };
 const SPOTS = {
-  accounting: [[525,290],[375,505],[635,420]], hr: [[625,255],[555,410],[380,330]],
-  marketing: [[285,250],[350,440],[735,470]], pr: [[405,345],[655,215],[810,485]]
+  accounting: [[558,285],[408,490],[627,415]], hr: [[625,255],[555,410],[380,330]],
+  marketing: [[321,305],[385,470],[800,560]], pr: [[405,345],[655,215],[810,485]]
 };
 
-const stage = document.querySelector('.planet-stage');
 const planet = el(`<div class="art planet-art"><img src="${ASSETS.planet}" alt="Planet of the Eliters"></div>`);
-stage.before(planet);
+document.getElementById('planetMount').append(planet);
 planet.onclick = () => enterWorldMap();
 
 document.querySelectorAll('.art img').forEach(img => {
@@ -27,15 +26,13 @@ document.querySelectorAll('.art img').forEach(img => {
 
 const world = el(`<div class="art"><img src="${ASSETS.worldMap}" alt="World map"><svg viewBox="0 0 1152 864">${
   Object.entries(REGIONS).map(([id, p]) => `<polygon class="region" tabindex="0" role="button" data-id="${id}" aria-label="${WORLD_DATA[id].nameEn}" points="${p}" style="--c:${WORLD_DATA[id].primary}"/>`).join('')}</svg></div>`);
-document.getElementById('worldSvg').before(world);
-world.parentElement.style.cssText = 'aspect-ratio:auto;max-height:none';
+document.getElementById('worldMapArtMount').append(world);
 world.querySelector('img').draggable = false;
 world.querySelector('img').addEventListener('dragstart', event => event.preventDefault());
 world.querySelector('img').addEventListener('contextmenu', event => event.preventDefault());
 
 const close = el('<div class="art"><img alt=""></div>');
-document.getElementById('closeUpSvg').before(close);
-close.parentElement.style.cssText = 'height:auto;min-height:0;aspect-ratio:auto;max-height:none';
+document.getElementById('continentArtMount').append(close);
 close.querySelector('img').draggable = false;
 close.querySelector('img').addEventListener('dragstart', event => event.preventDefault());
 close.querySelector('img').addEventListener('contextmenu', event => event.preventDefault());
@@ -63,7 +60,7 @@ window.renderCloseUp = id => {
   close.querySelectorAll('.spot').forEach(s => s.remove());
   c.landmarks.forEach((lm, i) => {
     const [x, y] = SPOTS[id][i], done = unlocked.has(lm.id);
-    const name = lm.nameEn || lm.titleEn || '';
+    const name = currentLanguage === 'ar' ? lm.nameAr : lm.nameEn;
     const b = el(`<button class="spot${done ? ' done' : ''}" style="left:${x / 11.52}%;top:${y / 8.64}%;--c:${c.primary}" aria-label="${name}">${done ? '✓' : i + 1}<span>${name}</span></button>`);
     b.onclick = () => openLandmark(lm.id);
     close.append(b);
